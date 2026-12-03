@@ -6,7 +6,6 @@
 | --- | --- |
 | `fc-open-sdk-java` | SDK 源码，坐标 `com.fw199:fc-open-sdk-java` |
 | `fc-open-sdk-java-examples` | 调用示例与联调测试，不随 SDK 发布 |
-| `http-sign-examples` | 不引入 SDK 时的多语言签名与请求示例 |
 
 使用说明见 [`fc-open-sdk-java/README.md`](fc-open-sdk-java/README.md)。
 
