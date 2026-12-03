@@ -46,7 +46,6 @@ Map<String, String> form = SignedForm.build(appId, appSecret, bizParams);
 
 `Signer.sign` 按发送的原始参数值计算签名，不会去掉首尾空白。从文件读入 JSON 时，调用方先去掉末尾空白再放入参数。
 
-不引入 SDK、或其它语言自行拼 HTTP 时，见仓库根目录 [`http-sign-examples/`](../http-sign-examples/)（Java / TypeScript / PHP / Python / Go）。
 
 ## 示例
 
