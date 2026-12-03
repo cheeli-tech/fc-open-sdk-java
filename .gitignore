@@ -1,0 +1,6 @@
+.DS_Store
+.idea/
+.vscode/
+*.iml
+target/
+fc-open-sdk-java-examples/local.properties
