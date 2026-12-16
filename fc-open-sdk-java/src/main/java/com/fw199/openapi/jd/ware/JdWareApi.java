@@ -27,6 +27,9 @@ import java.io.IOException;
 
 
 import com.fw199.openapi.model.JdSkuSearchSkuList200Response;
+import com.fw199.openapi.model.JdWareFindWareById200Response;
+import com.fw199.openapi.model.JdWareSearchWare4Valid200Response;
+import com.fw199.openapi.model.JdWareUpdown200Response;
 
 import java.lang.reflect.Type;
 import java.util.ArrayList;
@@ -81,7 +84,7 @@ public class JdWareApi {
      * @param pageNo （兼容）页码，映射为 page (optional)
      * @param pageSize （兼容）每页条数，映射为 page_size (optional)
      * @param sellerNick 京东店铺 seller_nick（商家编码） (optional)
-     * @param sysid 系统 ID：400 易通；405 好快打单（走 SP-API） (optional)
+     * @param sysid 系统 ID：404 易通打单；405 好快打单 (optional)
      * @param wareId （兼容）商品 ID，映射为 product_id_list (optional)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
@@ -211,7 +214,7 @@ public class JdWareApi {
      * @param pageNo （兼容）页码，映射为 page (optional)
      * @param pageSize （兼容）每页条数，映射为 page_size (optional)
      * @param sellerNick 京东店铺 seller_nick（商家编码） (optional)
-     * @param sysid 系统 ID：400 易通；405 好快打单（走 SP-API） (optional)
+     * @param sysid 系统 ID：404 易通打单；405 好快打单 (optional)
      * @param wareId （兼容）商品 ID，映射为 product_id_list (optional)
      * @return JdSkuSearchSkuList200Response
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -239,7 +242,7 @@ public class JdWareApi {
      * @param pageNo （兼容）页码，映射为 page (optional)
      * @param pageSize （兼容）每页条数，映射为 page_size (optional)
      * @param sellerNick 京东店铺 seller_nick（商家编码） (optional)
-     * @param sysid 系统 ID：400 易通；405 好快打单（走 SP-API） (optional)
+     * @param sysid 系统 ID：404 易通打单；405 好快打单 (optional)
      * @param wareId （兼容）商品 ID，映射为 product_id_list (optional)
      * @return ApiResponse&lt;JdSkuSearchSkuList200Response&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -268,7 +271,7 @@ public class JdWareApi {
      * @param pageNo （兼容）页码，映射为 page (optional)
      * @param pageSize （兼容）每页条数，映射为 page_size (optional)
      * @param sellerNick 京东店铺 seller_nick（商家编码） (optional)
-     * @param sysid 系统 ID：400 易通；405 好快打单（走 SP-API） (optional)
+     * @param sysid 系统 ID：404 易通打单；405 好快打单 (optional)
      * @param wareId （兼容）商品 ID，映射为 product_id_list (optional)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -297,7 +300,7 @@ public class JdWareApi {
      * @param field 返回字段列表，逗号分隔；不传时使用网关默认字段集 (optional)
      * @param scene 业务场景：pop（POP 商品，默认）/ vc（VC 商品） (optional)
      * @param sellerNick 京东店铺 seller_nick（商家编码） (optional)
-     * @param sysid 系统 ID：400 易通；405 好快打单（走 SP-API） (optional)
+     * @param sysid 系统 ID：404 易通打单；405 好快打单 (optional)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -422,8 +425,8 @@ public class JdWareApi {
      * @param field 返回字段列表，逗号分隔；不传时使用网关默认字段集 (optional)
      * @param scene 业务场景：pop（POP 商品，默认）/ vc（VC 商品） (optional)
      * @param sellerNick 京东店铺 seller_nick（商家编码） (optional)
-     * @param sysid 系统 ID：400 易通；405 好快打单（走 SP-API） (optional)
-     * @return JdSkuSearchSkuList200Response
+     * @param sysid 系统 ID：404 易通打单；405 好快打单 (optional)
+     * @return JdWareFindWareById200Response
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -433,8 +436,8 @@ public class JdWareApi {
         <tr><td> 0 </td><td>  </td><td>  -  </td></tr>
      </table>
      */
-    public JdSkuSearchSkuList200Response jdWareFindWareById(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nonnull String wareId, @jakarta.annotation.Nullable String field, @jakarta.annotation.Nullable String scene, @jakarta.annotation.Nullable String sellerNick, @jakarta.annotation.Nullable String sysid) throws ApiException {
-        ApiResponse<JdSkuSearchSkuList200Response> localVarResp = jdWareFindWareByIdWithHttpInfo(appid, sign, timestamp, wareId, field, scene, sellerNick, sysid);
+    public JdWareFindWareById200Response jdWareFindWareById(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nonnull String wareId, @jakarta.annotation.Nullable String field, @jakarta.annotation.Nullable String scene, @jakarta.annotation.Nullable String sellerNick, @jakarta.annotation.Nullable String sysid) throws ApiException {
+        ApiResponse<JdWareFindWareById200Response> localVarResp = jdWareFindWareByIdWithHttpInfo(appid, sign, timestamp, wareId, field, scene, sellerNick, sysid);
         return localVarResp.getData();
     }
 
@@ -448,8 +451,8 @@ public class JdWareApi {
      * @param field 返回字段列表，逗号分隔；不传时使用网关默认字段集 (optional)
      * @param scene 业务场景：pop（POP 商品，默认）/ vc（VC 商品） (optional)
      * @param sellerNick 京东店铺 seller_nick（商家编码） (optional)
-     * @param sysid 系统 ID：400 易通；405 好快打单（走 SP-API） (optional)
-     * @return ApiResponse&lt;JdSkuSearchSkuList200Response&gt;
+     * @param sysid 系统 ID：404 易通打单；405 好快打单 (optional)
+     * @return ApiResponse&lt;JdWareFindWareById200Response&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -459,9 +462,9 @@ public class JdWareApi {
         <tr><td> 0 </td><td>  </td><td>  -  </td></tr>
      </table>
      */
-    public ApiResponse<JdSkuSearchSkuList200Response> jdWareFindWareByIdWithHttpInfo(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nonnull String wareId, @jakarta.annotation.Nullable String field, @jakarta.annotation.Nullable String scene, @jakarta.annotation.Nullable String sellerNick, @jakarta.annotation.Nullable String sysid) throws ApiException {
+    public ApiResponse<JdWareFindWareById200Response> jdWareFindWareByIdWithHttpInfo(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nonnull String wareId, @jakarta.annotation.Nullable String field, @jakarta.annotation.Nullable String scene, @jakarta.annotation.Nullable String sellerNick, @jakarta.annotation.Nullable String sysid) throws ApiException {
         okhttp3.Call localVarCall = jdWareFindWareByIdValidateBeforeCall(appid, sign, timestamp, wareId, field, scene, sellerNick, sysid, null);
-        Type localVarReturnType = new TypeToken<JdSkuSearchSkuList200Response>(){}.getType();
+        Type localVarReturnType = new TypeToken<JdWareFindWareById200Response>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
@@ -475,7 +478,7 @@ public class JdWareApi {
      * @param field 返回字段列表，逗号分隔；不传时使用网关默认字段集 (optional)
      * @param scene 业务场景：pop（POP 商品，默认）/ vc（VC 商品） (optional)
      * @param sellerNick 京东店铺 seller_nick（商家编码） (optional)
-     * @param sysid 系统 ID：400 易通；405 好快打单（走 SP-API） (optional)
+     * @param sysid 系统 ID：404 易通打单；405 好快打单 (optional)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -487,10 +490,10 @@ public class JdWareApi {
         <tr><td> 0 </td><td>  </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call jdWareFindWareByIdAsync(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nonnull String wareId, @jakarta.annotation.Nullable String field, @jakarta.annotation.Nullable String scene, @jakarta.annotation.Nullable String sellerNick, @jakarta.annotation.Nullable String sysid, final ApiCallback<JdSkuSearchSkuList200Response> _callback) throws ApiException {
+    public okhttp3.Call jdWareFindWareByIdAsync(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nonnull String wareId, @jakarta.annotation.Nullable String field, @jakarta.annotation.Nullable String scene, @jakarta.annotation.Nullable String sellerNick, @jakarta.annotation.Nullable String sysid, final ApiCallback<JdWareFindWareById200Response> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = jdWareFindWareByIdValidateBeforeCall(appid, sign, timestamp, wareId, field, scene, sellerNick, sysid, _callback);
-        Type localVarReturnType = new TypeToken<JdSkuSearchSkuList200Response>(){}.getType();
+        Type localVarReturnType = new TypeToken<JdWareFindWareById200Response>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
@@ -505,7 +508,7 @@ public class JdWareApi {
      * @param pageSize （兼容）每页条数，映射为 pageSize (optional)
      * @param searchKey （兼容）按标题搜索，映射为 productName (optional)
      * @param sellerNick 京东店铺 seller_nick（商家编码） (optional)
-     * @param sysid 系统 ID：400 易通；405 好快打单（走 SP-API） (optional)
+     * @param sysid 系统 ID：404 易通打单；405 好快打单 (optional)
      * @param wareId （兼容）商品 ID，映射为 productIdList (optional)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
@@ -640,9 +643,9 @@ public class JdWareApi {
      * @param pageSize （兼容）每页条数，映射为 pageSize (optional)
      * @param searchKey （兼容）按标题搜索，映射为 productName (optional)
      * @param sellerNick 京东店铺 seller_nick（商家编码） (optional)
-     * @param sysid 系统 ID：400 易通；405 好快打单（走 SP-API） (optional)
+     * @param sysid 系统 ID：404 易通打单；405 好快打单 (optional)
      * @param wareId （兼容）商品 ID，映射为 productIdList (optional)
-     * @return JdSkuSearchSkuList200Response
+     * @return JdWareSearchWare4Valid200Response
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -652,8 +655,8 @@ public class JdWareApi {
         <tr><td> 0 </td><td>  </td><td>  -  </td></tr>
      </table>
      */
-    public JdSkuSearchSkuList200Response jdWareSearchWare4Valid(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nullable String field, @jakarta.annotation.Nullable String listProductsRequest, @jakarta.annotation.Nullable String pageNo, @jakarta.annotation.Nullable String pageSize, @jakarta.annotation.Nullable String searchKey, @jakarta.annotation.Nullable String sellerNick, @jakarta.annotation.Nullable String sysid, @jakarta.annotation.Nullable String wareId) throws ApiException {
-        ApiResponse<JdSkuSearchSkuList200Response> localVarResp = jdWareSearchWare4ValidWithHttpInfo(appid, sign, timestamp, field, listProductsRequest, pageNo, pageSize, searchKey, sellerNick, sysid, wareId);
+    public JdWareSearchWare4Valid200Response jdWareSearchWare4Valid(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nullable String field, @jakarta.annotation.Nullable String listProductsRequest, @jakarta.annotation.Nullable String pageNo, @jakarta.annotation.Nullable String pageSize, @jakarta.annotation.Nullable String searchKey, @jakarta.annotation.Nullable String sellerNick, @jakarta.annotation.Nullable String sysid, @jakarta.annotation.Nullable String wareId) throws ApiException {
+        ApiResponse<JdWareSearchWare4Valid200Response> localVarResp = jdWareSearchWare4ValidWithHttpInfo(appid, sign, timestamp, field, listProductsRequest, pageNo, pageSize, searchKey, sellerNick, sysid, wareId);
         return localVarResp.getData();
     }
 
@@ -669,9 +672,9 @@ public class JdWareApi {
      * @param pageSize （兼容）每页条数，映射为 pageSize (optional)
      * @param searchKey （兼容）按标题搜索，映射为 productName (optional)
      * @param sellerNick 京东店铺 seller_nick（商家编码） (optional)
-     * @param sysid 系统 ID：400 易通；405 好快打单（走 SP-API） (optional)
+     * @param sysid 系统 ID：404 易通打单；405 好快打单 (optional)
      * @param wareId （兼容）商品 ID，映射为 productIdList (optional)
-     * @return ApiResponse&lt;JdSkuSearchSkuList200Response&gt;
+     * @return ApiResponse&lt;JdWareSearchWare4Valid200Response&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -681,9 +684,9 @@ public class JdWareApi {
         <tr><td> 0 </td><td>  </td><td>  -  </td></tr>
      </table>
      */
-    public ApiResponse<JdSkuSearchSkuList200Response> jdWareSearchWare4ValidWithHttpInfo(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nullable String field, @jakarta.annotation.Nullable String listProductsRequest, @jakarta.annotation.Nullable String pageNo, @jakarta.annotation.Nullable String pageSize, @jakarta.annotation.Nullable String searchKey, @jakarta.annotation.Nullable String sellerNick, @jakarta.annotation.Nullable String sysid, @jakarta.annotation.Nullable String wareId) throws ApiException {
+    public ApiResponse<JdWareSearchWare4Valid200Response> jdWareSearchWare4ValidWithHttpInfo(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nullable String field, @jakarta.annotation.Nullable String listProductsRequest, @jakarta.annotation.Nullable String pageNo, @jakarta.annotation.Nullable String pageSize, @jakarta.annotation.Nullable String searchKey, @jakarta.annotation.Nullable String sellerNick, @jakarta.annotation.Nullable String sysid, @jakarta.annotation.Nullable String wareId) throws ApiException {
         okhttp3.Call localVarCall = jdWareSearchWare4ValidValidateBeforeCall(appid, sign, timestamp, field, listProductsRequest, pageNo, pageSize, searchKey, sellerNick, sysid, wareId, null);
-        Type localVarReturnType = new TypeToken<JdSkuSearchSkuList200Response>(){}.getType();
+        Type localVarReturnType = new TypeToken<JdWareSearchWare4Valid200Response>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
@@ -699,7 +702,7 @@ public class JdWareApi {
      * @param pageSize （兼容）每页条数，映射为 pageSize (optional)
      * @param searchKey （兼容）按标题搜索，映射为 productName (optional)
      * @param sellerNick 京东店铺 seller_nick（商家编码） (optional)
-     * @param sysid 系统 ID：400 易通；405 好快打单（走 SP-API） (optional)
+     * @param sysid 系统 ID：404 易通打单；405 好快打单 (optional)
      * @param wareId （兼容）商品 ID，映射为 productIdList (optional)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -712,10 +715,10 @@ public class JdWareApi {
         <tr><td> 0 </td><td>  </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call jdWareSearchWare4ValidAsync(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nullable String field, @jakarta.annotation.Nullable String listProductsRequest, @jakarta.annotation.Nullable String pageNo, @jakarta.annotation.Nullable String pageSize, @jakarta.annotation.Nullable String searchKey, @jakarta.annotation.Nullable String sellerNick, @jakarta.annotation.Nullable String sysid, @jakarta.annotation.Nullable String wareId, final ApiCallback<JdSkuSearchSkuList200Response> _callback) throws ApiException {
+    public okhttp3.Call jdWareSearchWare4ValidAsync(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nullable String field, @jakarta.annotation.Nullable String listProductsRequest, @jakarta.annotation.Nullable String pageNo, @jakarta.annotation.Nullable String pageSize, @jakarta.annotation.Nullable String searchKey, @jakarta.annotation.Nullable String sellerNick, @jakarta.annotation.Nullable String sysid, @jakarta.annotation.Nullable String wareId, final ApiCallback<JdWareSearchWare4Valid200Response> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = jdWareSearchWare4ValidValidateBeforeCall(appid, sign, timestamp, field, listProductsRequest, pageNo, pageSize, searchKey, sellerNick, sysid, wareId, _callback);
-        Type localVarReturnType = new TypeToken<JdSkuSearchSkuList200Response>(){}.getType();
+        Type localVarReturnType = new TypeToken<JdWareSearchWare4Valid200Response>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
@@ -728,7 +731,7 @@ public class JdWareApi {
      * @param downReason （兼容）下架原因，映射为 downReason (optional)
      * @param opType （兼容）操作类型：1 上架 / 2 下架，映射为 statusType (optional)
      * @param sellerNick 京东店铺 seller_nick（商家编码） (optional)
-     * @param sysid 系统 ID：400 易通；405 好快打单（走 SP-API） (optional)
+     * @param sysid 系统 ID：404 易通打单；405 好快打单 (optional)
      * @param wareId （兼容）商品 ID，映射为 productIdList (optional)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
@@ -853,9 +856,9 @@ public class JdWareApi {
      * @param downReason （兼容）下架原因，映射为 downReason (optional)
      * @param opType （兼容）操作类型：1 上架 / 2 下架，映射为 statusType (optional)
      * @param sellerNick 京东店铺 seller_nick（商家编码） (optional)
-     * @param sysid 系统 ID：400 易通；405 好快打单（走 SP-API） (optional)
+     * @param sysid 系统 ID：404 易通打单；405 好快打单 (optional)
      * @param wareId （兼容）商品 ID，映射为 productIdList (optional)
-     * @return JdSkuSearchSkuList200Response
+     * @return JdWareUpdown200Response
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -865,8 +868,8 @@ public class JdWareApi {
         <tr><td> 0 </td><td>  </td><td>  -  </td></tr>
      </table>
      */
-    public JdSkuSearchSkuList200Response jdWareUpdown(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nullable String batchPutProductStatesRequest, @jakarta.annotation.Nullable String downReason, @jakarta.annotation.Nullable String opType, @jakarta.annotation.Nullable String sellerNick, @jakarta.annotation.Nullable String sysid, @jakarta.annotation.Nullable String wareId) throws ApiException {
-        ApiResponse<JdSkuSearchSkuList200Response> localVarResp = jdWareUpdownWithHttpInfo(appid, sign, timestamp, batchPutProductStatesRequest, downReason, opType, sellerNick, sysid, wareId);
+    public JdWareUpdown200Response jdWareUpdown(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nullable String batchPutProductStatesRequest, @jakarta.annotation.Nullable String downReason, @jakarta.annotation.Nullable String opType, @jakarta.annotation.Nullable String sellerNick, @jakarta.annotation.Nullable String sysid, @jakarta.annotation.Nullable String wareId) throws ApiException {
+        ApiResponse<JdWareUpdown200Response> localVarResp = jdWareUpdownWithHttpInfo(appid, sign, timestamp, batchPutProductStatesRequest, downReason, opType, sellerNick, sysid, wareId);
         return localVarResp.getData();
     }
 
@@ -880,9 +883,9 @@ public class JdWareApi {
      * @param downReason （兼容）下架原因，映射为 downReason (optional)
      * @param opType （兼容）操作类型：1 上架 / 2 下架，映射为 statusType (optional)
      * @param sellerNick 京东店铺 seller_nick（商家编码） (optional)
-     * @param sysid 系统 ID：400 易通；405 好快打单（走 SP-API） (optional)
+     * @param sysid 系统 ID：404 易通打单；405 好快打单 (optional)
      * @param wareId （兼容）商品 ID，映射为 productIdList (optional)
-     * @return ApiResponse&lt;JdSkuSearchSkuList200Response&gt;
+     * @return ApiResponse&lt;JdWareUpdown200Response&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -892,9 +895,9 @@ public class JdWareApi {
         <tr><td> 0 </td><td>  </td><td>  -  </td></tr>
      </table>
      */
-    public ApiResponse<JdSkuSearchSkuList200Response> jdWareUpdownWithHttpInfo(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nullable String batchPutProductStatesRequest, @jakarta.annotation.Nullable String downReason, @jakarta.annotation.Nullable String opType, @jakarta.annotation.Nullable String sellerNick, @jakarta.annotation.Nullable String sysid, @jakarta.annotation.Nullable String wareId) throws ApiException {
+    public ApiResponse<JdWareUpdown200Response> jdWareUpdownWithHttpInfo(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nullable String batchPutProductStatesRequest, @jakarta.annotation.Nullable String downReason, @jakarta.annotation.Nullable String opType, @jakarta.annotation.Nullable String sellerNick, @jakarta.annotation.Nullable String sysid, @jakarta.annotation.Nullable String wareId) throws ApiException {
         okhttp3.Call localVarCall = jdWareUpdownValidateBeforeCall(appid, sign, timestamp, batchPutProductStatesRequest, downReason, opType, sellerNick, sysid, wareId, null);
-        Type localVarReturnType = new TypeToken<JdSkuSearchSkuList200Response>(){}.getType();
+        Type localVarReturnType = new TypeToken<JdWareUpdown200Response>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
@@ -908,7 +911,7 @@ public class JdWareApi {
      * @param downReason （兼容）下架原因，映射为 downReason (optional)
      * @param opType （兼容）操作类型：1 上架 / 2 下架，映射为 statusType (optional)
      * @param sellerNick 京东店铺 seller_nick（商家编码） (optional)
-     * @param sysid 系统 ID：400 易通；405 好快打单（走 SP-API） (optional)
+     * @param sysid 系统 ID：404 易通打单；405 好快打单 (optional)
      * @param wareId （兼容）商品 ID，映射为 productIdList (optional)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -921,10 +924,10 @@ public class JdWareApi {
         <tr><td> 0 </td><td>  </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call jdWareUpdownAsync(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nullable String batchPutProductStatesRequest, @jakarta.annotation.Nullable String downReason, @jakarta.annotation.Nullable String opType, @jakarta.annotation.Nullable String sellerNick, @jakarta.annotation.Nullable String sysid, @jakarta.annotation.Nullable String wareId, final ApiCallback<JdSkuSearchSkuList200Response> _callback) throws ApiException {
+    public okhttp3.Call jdWareUpdownAsync(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nullable String batchPutProductStatesRequest, @jakarta.annotation.Nullable String downReason, @jakarta.annotation.Nullable String opType, @jakarta.annotation.Nullable String sellerNick, @jakarta.annotation.Nullable String sysid, @jakarta.annotation.Nullable String wareId, final ApiCallback<JdWareUpdown200Response> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = jdWareUpdownValidateBeforeCall(appid, sign, timestamp, batchPutProductStatesRequest, downReason, opType, sellerNick, sysid, wareId, _callback);
-        Type localVarReturnType = new TypeToken<JdSkuSearchSkuList200Response>(){}.getType();
+        Type localVarReturnType = new TypeToken<JdWareUpdown200Response>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }

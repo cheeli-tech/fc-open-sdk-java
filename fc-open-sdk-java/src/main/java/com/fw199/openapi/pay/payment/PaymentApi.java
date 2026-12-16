@@ -26,12 +26,18 @@ import com.google.gson.reflect.TypeToken;
 import java.io.IOException;
 
 
+import com.fw199.openapi.model.CreateAlipayF2FTrade200Response;
+import com.fw199.openapi.model.CreateAlipaySPTrade200Response;
 import com.fw199.openapi.model.CreateAlipayZftAppPay200Response;
+import com.fw199.openapi.model.CreateAlipayZftH5Pay200Response;
+import com.fw199.openapi.model.CreateAlipayZftNativePay200Response;
 import com.fw199.openapi.model.CreateUnifiedTrade200Response;
 import com.fw199.openapi.model.CreateWxJsapiPay200Response;
 import com.fw199.openapi.model.CreateWxSftH5Pay200Response;
 import com.fw199.openapi.model.CreateWxSftJsapiPay200Response;
 import com.fw199.openapi.model.CreateWxSftNativePay200Response;
+import com.fw199.openapi.model.CreateWxStdNativePay200Response;
+import com.fw199.openapi.model.StartAlipayStdPay200Response;
 
 import java.lang.reflect.Type;
 import java.util.ArrayList;
@@ -229,7 +235,7 @@ public class PaymentApi {
      * @param extTradeNo 商户外部订单号 (optional)
      * @param mchId 支付宝商户号 (optional)
      * @param notifyUrl 异步通知 URL (optional)
-     * @return CreateUnifiedTrade200Response
+     * @return CreateAlipayF2FTrade200Response
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -239,8 +245,8 @@ public class PaymentApi {
         <tr><td> 0 </td><td>  </td><td>  -  </td></tr>
      </table>
      */
-    public CreateUnifiedTrade200Response createAlipayF2FTrade(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nonnull Integer amount, @jakarta.annotation.Nullable String agentChannel, @jakarta.annotation.Nullable String attach, @jakarta.annotation.Nullable String body, @jakarta.annotation.Nullable String buyerId, @jakarta.annotation.Nullable String extTradeNo, @jakarta.annotation.Nullable String mchId, @jakarta.annotation.Nullable String notifyUrl) throws ApiException {
-        ApiResponse<CreateUnifiedTrade200Response> localVarResp = createAlipayF2FTradeWithHttpInfo(appid, sign, timestamp, amount, agentChannel, attach, body, buyerId, extTradeNo, mchId, notifyUrl);
+    public CreateAlipayF2FTrade200Response createAlipayF2FTrade(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nonnull Integer amount, @jakarta.annotation.Nullable String agentChannel, @jakarta.annotation.Nullable String attach, @jakarta.annotation.Nullable String body, @jakarta.annotation.Nullable String buyerId, @jakarta.annotation.Nullable String extTradeNo, @jakarta.annotation.Nullable String mchId, @jakarta.annotation.Nullable String notifyUrl) throws ApiException {
+        ApiResponse<CreateAlipayF2FTrade200Response> localVarResp = createAlipayF2FTradeWithHttpInfo(appid, sign, timestamp, amount, agentChannel, attach, body, buyerId, extTradeNo, mchId, notifyUrl);
         return localVarResp.getData();
     }
 
@@ -258,7 +264,7 @@ public class PaymentApi {
      * @param extTradeNo 商户外部订单号 (optional)
      * @param mchId 支付宝商户号 (optional)
      * @param notifyUrl 异步通知 URL (optional)
-     * @return ApiResponse&lt;CreateUnifiedTrade200Response&gt;
+     * @return ApiResponse&lt;CreateAlipayF2FTrade200Response&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -268,9 +274,9 @@ public class PaymentApi {
         <tr><td> 0 </td><td>  </td><td>  -  </td></tr>
      </table>
      */
-    public ApiResponse<CreateUnifiedTrade200Response> createAlipayF2FTradeWithHttpInfo(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nonnull Integer amount, @jakarta.annotation.Nullable String agentChannel, @jakarta.annotation.Nullable String attach, @jakarta.annotation.Nullable String body, @jakarta.annotation.Nullable String buyerId, @jakarta.annotation.Nullable String extTradeNo, @jakarta.annotation.Nullable String mchId, @jakarta.annotation.Nullable String notifyUrl) throws ApiException {
+    public ApiResponse<CreateAlipayF2FTrade200Response> createAlipayF2FTradeWithHttpInfo(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nonnull Integer amount, @jakarta.annotation.Nullable String agentChannel, @jakarta.annotation.Nullable String attach, @jakarta.annotation.Nullable String body, @jakarta.annotation.Nullable String buyerId, @jakarta.annotation.Nullable String extTradeNo, @jakarta.annotation.Nullable String mchId, @jakarta.annotation.Nullable String notifyUrl) throws ApiException {
         okhttp3.Call localVarCall = createAlipayF2FTradeValidateBeforeCall(appid, sign, timestamp, amount, agentChannel, attach, body, buyerId, extTradeNo, mchId, notifyUrl, null);
-        Type localVarReturnType = new TypeToken<CreateUnifiedTrade200Response>(){}.getType();
+        Type localVarReturnType = new TypeToken<CreateAlipayF2FTrade200Response>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
@@ -299,10 +305,10 @@ public class PaymentApi {
         <tr><td> 0 </td><td>  </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createAlipayF2FTradeAsync(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nonnull Integer amount, @jakarta.annotation.Nullable String agentChannel, @jakarta.annotation.Nullable String attach, @jakarta.annotation.Nullable String body, @jakarta.annotation.Nullable String buyerId, @jakarta.annotation.Nullable String extTradeNo, @jakarta.annotation.Nullable String mchId, @jakarta.annotation.Nullable String notifyUrl, final ApiCallback<CreateUnifiedTrade200Response> _callback) throws ApiException {
+    public okhttp3.Call createAlipayF2FTradeAsync(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nonnull Integer amount, @jakarta.annotation.Nullable String agentChannel, @jakarta.annotation.Nullable String attach, @jakarta.annotation.Nullable String body, @jakarta.annotation.Nullable String buyerId, @jakarta.annotation.Nullable String extTradeNo, @jakarta.annotation.Nullable String mchId, @jakarta.annotation.Nullable String notifyUrl, final ApiCallback<CreateAlipayF2FTrade200Response> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = createAlipayF2FTradeValidateBeforeCall(appid, sign, timestamp, amount, agentChannel, attach, body, buyerId, extTradeNo, mchId, notifyUrl, _callback);
-        Type localVarReturnType = new TypeToken<CreateUnifiedTrade200Response>(){}.getType();
+        Type localVarReturnType = new TypeToken<CreateAlipayF2FTrade200Response>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
@@ -453,7 +459,7 @@ public class PaymentApi {
      * @param mchId 支付宝商户号 (optional)
      * @param notifyUrl 异步通知 URL (optional)
      * @param totalFee 订单金额，分 (optional)
-     * @return CreateWxSftNativePay200Response
+     * @return CreateAlipaySPTrade200Response
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -463,8 +469,8 @@ public class PaymentApi {
         <tr><td> 0 </td><td>  </td><td>  -  </td></tr>
      </table>
      */
-    public CreateWxSftNativePay200Response createAlipaySPTrade(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nonnull String channel, @jakarta.annotation.Nullable String body, @jakarta.annotation.Nullable String extTradeNo, @jakarta.annotation.Nullable String extraCommonParam, @jakarta.annotation.Nullable String mchId, @jakarta.annotation.Nullable String notifyUrl, @jakarta.annotation.Nullable Integer totalFee) throws ApiException {
-        ApiResponse<CreateWxSftNativePay200Response> localVarResp = createAlipaySPTradeWithHttpInfo(appid, sign, timestamp, channel, body, extTradeNo, extraCommonParam, mchId, notifyUrl, totalFee);
+    public CreateAlipaySPTrade200Response createAlipaySPTrade(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nonnull String channel, @jakarta.annotation.Nullable String body, @jakarta.annotation.Nullable String extTradeNo, @jakarta.annotation.Nullable String extraCommonParam, @jakarta.annotation.Nullable String mchId, @jakarta.annotation.Nullable String notifyUrl, @jakarta.annotation.Nullable Integer totalFee) throws ApiException {
+        ApiResponse<CreateAlipaySPTrade200Response> localVarResp = createAlipaySPTradeWithHttpInfo(appid, sign, timestamp, channel, body, extTradeNo, extraCommonParam, mchId, notifyUrl, totalFee);
         return localVarResp.getData();
     }
 
@@ -481,7 +487,7 @@ public class PaymentApi {
      * @param mchId 支付宝商户号 (optional)
      * @param notifyUrl 异步通知 URL (optional)
      * @param totalFee 订单金额，分 (optional)
-     * @return ApiResponse&lt;CreateWxSftNativePay200Response&gt;
+     * @return ApiResponse&lt;CreateAlipaySPTrade200Response&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -491,9 +497,9 @@ public class PaymentApi {
         <tr><td> 0 </td><td>  </td><td>  -  </td></tr>
      </table>
      */
-    public ApiResponse<CreateWxSftNativePay200Response> createAlipaySPTradeWithHttpInfo(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nonnull String channel, @jakarta.annotation.Nullable String body, @jakarta.annotation.Nullable String extTradeNo, @jakarta.annotation.Nullable String extraCommonParam, @jakarta.annotation.Nullable String mchId, @jakarta.annotation.Nullable String notifyUrl, @jakarta.annotation.Nullable Integer totalFee) throws ApiException {
+    public ApiResponse<CreateAlipaySPTrade200Response> createAlipaySPTradeWithHttpInfo(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nonnull String channel, @jakarta.annotation.Nullable String body, @jakarta.annotation.Nullable String extTradeNo, @jakarta.annotation.Nullable String extraCommonParam, @jakarta.annotation.Nullable String mchId, @jakarta.annotation.Nullable String notifyUrl, @jakarta.annotation.Nullable Integer totalFee) throws ApiException {
         okhttp3.Call localVarCall = createAlipaySPTradeValidateBeforeCall(appid, sign, timestamp, channel, body, extTradeNo, extraCommonParam, mchId, notifyUrl, totalFee, null);
-        Type localVarReturnType = new TypeToken<CreateWxSftNativePay200Response>(){}.getType();
+        Type localVarReturnType = new TypeToken<CreateAlipaySPTrade200Response>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
@@ -521,10 +527,10 @@ public class PaymentApi {
         <tr><td> 0 </td><td>  </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createAlipaySPTradeAsync(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nonnull String channel, @jakarta.annotation.Nullable String body, @jakarta.annotation.Nullable String extTradeNo, @jakarta.annotation.Nullable String extraCommonParam, @jakarta.annotation.Nullable String mchId, @jakarta.annotation.Nullable String notifyUrl, @jakarta.annotation.Nullable Integer totalFee, final ApiCallback<CreateWxSftNativePay200Response> _callback) throws ApiException {
+    public okhttp3.Call createAlipaySPTradeAsync(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nonnull String channel, @jakarta.annotation.Nullable String body, @jakarta.annotation.Nullable String extTradeNo, @jakarta.annotation.Nullable String extraCommonParam, @jakarta.annotation.Nullable String mchId, @jakarta.annotation.Nullable String notifyUrl, @jakarta.annotation.Nullable Integer totalFee, final ApiCallback<CreateAlipaySPTrade200Response> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = createAlipaySPTradeValidateBeforeCall(appid, sign, timestamp, channel, body, extTradeNo, extraCommonParam, mchId, notifyUrl, totalFee, _callback);
-        Type localVarReturnType = new TypeToken<CreateWxSftNativePay200Response>(){}.getType();
+        Type localVarReturnType = new TypeToken<CreateAlipaySPTrade200Response>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
@@ -927,7 +933,7 @@ public class PaymentApi {
      * @param notifyUrl 支付成功异步回调 URL (optional)
      * @param profitSharing 分账信息 JSON (optional)
      * @param redirectUrl 支付完成后重定向 URL (optional)
-     * @return CreateWxSftH5Pay200Response
+     * @return CreateAlipayZftH5Pay200Response
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -937,8 +943,8 @@ public class PaymentApi {
         <tr><td> 0 </td><td>  </td><td>  -  </td></tr>
      </table>
      */
-    public CreateWxSftH5Pay200Response createAlipayZftH5Pay(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nonnull Integer amount, @jakarta.annotation.Nonnull String body, @jakarta.annotation.Nullable String attach, @jakarta.annotation.Nullable String extBuyer, @jakarta.annotation.Nullable String extTradeNo, @jakarta.annotation.Nullable String mchId, @jakarta.annotation.Nullable String notifyUrl, @jakarta.annotation.Nullable String profitSharing, @jakarta.annotation.Nullable String redirectUrl) throws ApiException {
-        ApiResponse<CreateWxSftH5Pay200Response> localVarResp = createAlipayZftH5PayWithHttpInfo(appid, sign, timestamp, amount, body, attach, extBuyer, extTradeNo, mchId, notifyUrl, profitSharing, redirectUrl);
+    public CreateAlipayZftH5Pay200Response createAlipayZftH5Pay(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nonnull Integer amount, @jakarta.annotation.Nonnull String body, @jakarta.annotation.Nullable String attach, @jakarta.annotation.Nullable String extBuyer, @jakarta.annotation.Nullable String extTradeNo, @jakarta.annotation.Nullable String mchId, @jakarta.annotation.Nullable String notifyUrl, @jakarta.annotation.Nullable String profitSharing, @jakarta.annotation.Nullable String redirectUrl) throws ApiException {
+        ApiResponse<CreateAlipayZftH5Pay200Response> localVarResp = createAlipayZftH5PayWithHttpInfo(appid, sign, timestamp, amount, body, attach, extBuyer, extTradeNo, mchId, notifyUrl, profitSharing, redirectUrl);
         return localVarResp.getData();
     }
 
@@ -957,7 +963,7 @@ public class PaymentApi {
      * @param notifyUrl 支付成功异步回调 URL (optional)
      * @param profitSharing 分账信息 JSON (optional)
      * @param redirectUrl 支付完成后重定向 URL (optional)
-     * @return ApiResponse&lt;CreateWxSftH5Pay200Response&gt;
+     * @return ApiResponse&lt;CreateAlipayZftH5Pay200Response&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -967,9 +973,9 @@ public class PaymentApi {
         <tr><td> 0 </td><td>  </td><td>  -  </td></tr>
      </table>
      */
-    public ApiResponse<CreateWxSftH5Pay200Response> createAlipayZftH5PayWithHttpInfo(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nonnull Integer amount, @jakarta.annotation.Nonnull String body, @jakarta.annotation.Nullable String attach, @jakarta.annotation.Nullable String extBuyer, @jakarta.annotation.Nullable String extTradeNo, @jakarta.annotation.Nullable String mchId, @jakarta.annotation.Nullable String notifyUrl, @jakarta.annotation.Nullable String profitSharing, @jakarta.annotation.Nullable String redirectUrl) throws ApiException {
+    public ApiResponse<CreateAlipayZftH5Pay200Response> createAlipayZftH5PayWithHttpInfo(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nonnull Integer amount, @jakarta.annotation.Nonnull String body, @jakarta.annotation.Nullable String attach, @jakarta.annotation.Nullable String extBuyer, @jakarta.annotation.Nullable String extTradeNo, @jakarta.annotation.Nullable String mchId, @jakarta.annotation.Nullable String notifyUrl, @jakarta.annotation.Nullable String profitSharing, @jakarta.annotation.Nullable String redirectUrl) throws ApiException {
         okhttp3.Call localVarCall = createAlipayZftH5PayValidateBeforeCall(appid, sign, timestamp, amount, body, attach, extBuyer, extTradeNo, mchId, notifyUrl, profitSharing, redirectUrl, null);
-        Type localVarReturnType = new TypeToken<CreateWxSftH5Pay200Response>(){}.getType();
+        Type localVarReturnType = new TypeToken<CreateAlipayZftH5Pay200Response>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
@@ -999,10 +1005,10 @@ public class PaymentApi {
         <tr><td> 0 </td><td>  </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createAlipayZftH5PayAsync(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nonnull Integer amount, @jakarta.annotation.Nonnull String body, @jakarta.annotation.Nullable String attach, @jakarta.annotation.Nullable String extBuyer, @jakarta.annotation.Nullable String extTradeNo, @jakarta.annotation.Nullable String mchId, @jakarta.annotation.Nullable String notifyUrl, @jakarta.annotation.Nullable String profitSharing, @jakarta.annotation.Nullable String redirectUrl, final ApiCallback<CreateWxSftH5Pay200Response> _callback) throws ApiException {
+    public okhttp3.Call createAlipayZftH5PayAsync(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nonnull Integer amount, @jakarta.annotation.Nonnull String body, @jakarta.annotation.Nullable String attach, @jakarta.annotation.Nullable String extBuyer, @jakarta.annotation.Nullable String extTradeNo, @jakarta.annotation.Nullable String mchId, @jakarta.annotation.Nullable String notifyUrl, @jakarta.annotation.Nullable String profitSharing, @jakarta.annotation.Nullable String redirectUrl, final ApiCallback<CreateAlipayZftH5Pay200Response> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = createAlipayZftH5PayValidateBeforeCall(appid, sign, timestamp, amount, body, attach, extBuyer, extTradeNo, mchId, notifyUrl, profitSharing, redirectUrl, _callback);
-        Type localVarReturnType = new TypeToken<CreateWxSftH5Pay200Response>(){}.getType();
+        Type localVarReturnType = new TypeToken<CreateAlipayZftH5Pay200Response>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
@@ -1164,7 +1170,7 @@ public class PaymentApi {
      * @param mchId 二级商户号 (optional)
      * @param notifyUrl 支付成功异步回调 URL (optional)
      * @param profitSharing 分账信息 JSON (optional)
-     * @return CreateWxSftNativePay200Response
+     * @return CreateAlipayZftNativePay200Response
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -1174,8 +1180,8 @@ public class PaymentApi {
         <tr><td> 0 </td><td>  </td><td>  -  </td></tr>
      </table>
      */
-    public CreateWxSftNativePay200Response createAlipayZftNativePay(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nonnull Integer amount, @jakarta.annotation.Nonnull String body, @jakarta.annotation.Nullable String attach, @jakarta.annotation.Nullable String extBuyer, @jakarta.annotation.Nullable String extTradeNo, @jakarta.annotation.Nullable String mchId, @jakarta.annotation.Nullable String notifyUrl, @jakarta.annotation.Nullable String profitSharing) throws ApiException {
-        ApiResponse<CreateWxSftNativePay200Response> localVarResp = createAlipayZftNativePayWithHttpInfo(appid, sign, timestamp, amount, body, attach, extBuyer, extTradeNo, mchId, notifyUrl, profitSharing);
+    public CreateAlipayZftNativePay200Response createAlipayZftNativePay(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nonnull Integer amount, @jakarta.annotation.Nonnull String body, @jakarta.annotation.Nullable String attach, @jakarta.annotation.Nullable String extBuyer, @jakarta.annotation.Nullable String extTradeNo, @jakarta.annotation.Nullable String mchId, @jakarta.annotation.Nullable String notifyUrl, @jakarta.annotation.Nullable String profitSharing) throws ApiException {
+        ApiResponse<CreateAlipayZftNativePay200Response> localVarResp = createAlipayZftNativePayWithHttpInfo(appid, sign, timestamp, amount, body, attach, extBuyer, extTradeNo, mchId, notifyUrl, profitSharing);
         return localVarResp.getData();
     }
 
@@ -1193,7 +1199,7 @@ public class PaymentApi {
      * @param mchId 二级商户号 (optional)
      * @param notifyUrl 支付成功异步回调 URL (optional)
      * @param profitSharing 分账信息 JSON (optional)
-     * @return ApiResponse&lt;CreateWxSftNativePay200Response&gt;
+     * @return ApiResponse&lt;CreateAlipayZftNativePay200Response&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -1203,9 +1209,9 @@ public class PaymentApi {
         <tr><td> 0 </td><td>  </td><td>  -  </td></tr>
      </table>
      */
-    public ApiResponse<CreateWxSftNativePay200Response> createAlipayZftNativePayWithHttpInfo(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nonnull Integer amount, @jakarta.annotation.Nonnull String body, @jakarta.annotation.Nullable String attach, @jakarta.annotation.Nullable String extBuyer, @jakarta.annotation.Nullable String extTradeNo, @jakarta.annotation.Nullable String mchId, @jakarta.annotation.Nullable String notifyUrl, @jakarta.annotation.Nullable String profitSharing) throws ApiException {
+    public ApiResponse<CreateAlipayZftNativePay200Response> createAlipayZftNativePayWithHttpInfo(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nonnull Integer amount, @jakarta.annotation.Nonnull String body, @jakarta.annotation.Nullable String attach, @jakarta.annotation.Nullable String extBuyer, @jakarta.annotation.Nullable String extTradeNo, @jakarta.annotation.Nullable String mchId, @jakarta.annotation.Nullable String notifyUrl, @jakarta.annotation.Nullable String profitSharing) throws ApiException {
         okhttp3.Call localVarCall = createAlipayZftNativePayValidateBeforeCall(appid, sign, timestamp, amount, body, attach, extBuyer, extTradeNo, mchId, notifyUrl, profitSharing, null);
-        Type localVarReturnType = new TypeToken<CreateWxSftNativePay200Response>(){}.getType();
+        Type localVarReturnType = new TypeToken<CreateAlipayZftNativePay200Response>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
@@ -1234,10 +1240,10 @@ public class PaymentApi {
         <tr><td> 0 </td><td>  </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createAlipayZftNativePayAsync(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nonnull Integer amount, @jakarta.annotation.Nonnull String body, @jakarta.annotation.Nullable String attach, @jakarta.annotation.Nullable String extBuyer, @jakarta.annotation.Nullable String extTradeNo, @jakarta.annotation.Nullable String mchId, @jakarta.annotation.Nullable String notifyUrl, @jakarta.annotation.Nullable String profitSharing, final ApiCallback<CreateWxSftNativePay200Response> _callback) throws ApiException {
+    public okhttp3.Call createAlipayZftNativePayAsync(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nonnull Integer amount, @jakarta.annotation.Nonnull String body, @jakarta.annotation.Nullable String attach, @jakarta.annotation.Nullable String extBuyer, @jakarta.annotation.Nullable String extTradeNo, @jakarta.annotation.Nullable String mchId, @jakarta.annotation.Nullable String notifyUrl, @jakarta.annotation.Nullable String profitSharing, final ApiCallback<CreateAlipayZftNativePay200Response> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = createAlipayZftNativePayValidateBeforeCall(appid, sign, timestamp, amount, body, attach, extBuyer, extTradeNo, mchId, notifyUrl, profitSharing, _callback);
-        Type localVarReturnType = new TypeToken<CreateWxSftNativePay200Response>(){}.getType();
+        Type localVarReturnType = new TypeToken<CreateAlipayZftNativePay200Response>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
@@ -2585,7 +2591,7 @@ public class PaymentApi {
      * @param mchId 微信子商户号 (optional)
      * @param notifyUrl 异步通知 URL (optional)
      * @param totalFee 订单金额，分 (optional)
-     * @return CreateWxSftNativePay200Response
+     * @return CreateWxStdNativePay200Response
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -2595,8 +2601,8 @@ public class PaymentApi {
         <tr><td> 0 </td><td>  </td><td>  -  </td></tr>
      </table>
      */
-    public CreateWxSftNativePay200Response createWxStdNativePay(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nullable String body, @jakarta.annotation.Nullable String channel, @jakarta.annotation.Nullable String extTradeNo, @jakarta.annotation.Nullable String extraCommonParam, @jakarta.annotation.Nullable String mchId, @jakarta.annotation.Nullable String notifyUrl, @jakarta.annotation.Nullable Integer totalFee) throws ApiException {
-        ApiResponse<CreateWxSftNativePay200Response> localVarResp = createWxStdNativePayWithHttpInfo(appid, sign, timestamp, body, channel, extTradeNo, extraCommonParam, mchId, notifyUrl, totalFee);
+    public CreateWxStdNativePay200Response createWxStdNativePay(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nullable String body, @jakarta.annotation.Nullable String channel, @jakarta.annotation.Nullable String extTradeNo, @jakarta.annotation.Nullable String extraCommonParam, @jakarta.annotation.Nullable String mchId, @jakarta.annotation.Nullable String notifyUrl, @jakarta.annotation.Nullable Integer totalFee) throws ApiException {
+        ApiResponse<CreateWxStdNativePay200Response> localVarResp = createWxStdNativePayWithHttpInfo(appid, sign, timestamp, body, channel, extTradeNo, extraCommonParam, mchId, notifyUrl, totalFee);
         return localVarResp.getData();
     }
 
@@ -2613,7 +2619,7 @@ public class PaymentApi {
      * @param mchId 微信子商户号 (optional)
      * @param notifyUrl 异步通知 URL (optional)
      * @param totalFee 订单金额，分 (optional)
-     * @return ApiResponse&lt;CreateWxSftNativePay200Response&gt;
+     * @return ApiResponse&lt;CreateWxStdNativePay200Response&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -2623,9 +2629,9 @@ public class PaymentApi {
         <tr><td> 0 </td><td>  </td><td>  -  </td></tr>
      </table>
      */
-    public ApiResponse<CreateWxSftNativePay200Response> createWxStdNativePayWithHttpInfo(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nullable String body, @jakarta.annotation.Nullable String channel, @jakarta.annotation.Nullable String extTradeNo, @jakarta.annotation.Nullable String extraCommonParam, @jakarta.annotation.Nullable String mchId, @jakarta.annotation.Nullable String notifyUrl, @jakarta.annotation.Nullable Integer totalFee) throws ApiException {
+    public ApiResponse<CreateWxStdNativePay200Response> createWxStdNativePayWithHttpInfo(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nullable String body, @jakarta.annotation.Nullable String channel, @jakarta.annotation.Nullable String extTradeNo, @jakarta.annotation.Nullable String extraCommonParam, @jakarta.annotation.Nullable String mchId, @jakarta.annotation.Nullable String notifyUrl, @jakarta.annotation.Nullable Integer totalFee) throws ApiException {
         okhttp3.Call localVarCall = createWxStdNativePayValidateBeforeCall(appid, sign, timestamp, body, channel, extTradeNo, extraCommonParam, mchId, notifyUrl, totalFee, null);
-        Type localVarReturnType = new TypeToken<CreateWxSftNativePay200Response>(){}.getType();
+        Type localVarReturnType = new TypeToken<CreateWxStdNativePay200Response>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
@@ -2653,10 +2659,10 @@ public class PaymentApi {
         <tr><td> 0 </td><td>  </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createWxStdNativePayAsync(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nullable String body, @jakarta.annotation.Nullable String channel, @jakarta.annotation.Nullable String extTradeNo, @jakarta.annotation.Nullable String extraCommonParam, @jakarta.annotation.Nullable String mchId, @jakarta.annotation.Nullable String notifyUrl, @jakarta.annotation.Nullable Integer totalFee, final ApiCallback<CreateWxSftNativePay200Response> _callback) throws ApiException {
+    public okhttp3.Call createWxStdNativePayAsync(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nullable String body, @jakarta.annotation.Nullable String channel, @jakarta.annotation.Nullable String extTradeNo, @jakarta.annotation.Nullable String extraCommonParam, @jakarta.annotation.Nullable String mchId, @jakarta.annotation.Nullable String notifyUrl, @jakarta.annotation.Nullable Integer totalFee, final ApiCallback<CreateWxStdNativePay200Response> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = createWxStdNativePayValidateBeforeCall(appid, sign, timestamp, body, channel, extTradeNo, extraCommonParam, mchId, notifyUrl, totalFee, _callback);
-        Type localVarReturnType = new TypeToken<CreateWxSftNativePay200Response>(){}.getType();
+        Type localVarReturnType = new TypeToken<CreateWxStdNativePay200Response>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
@@ -2801,7 +2807,7 @@ public class PaymentApi {
      * @param extraCommonParam 附加参数 (optional)
      * @param notifyUrl 异步通知 URL (optional)
      * @param tbSellerNick 淘宝卖家昵称 (optional)
-     * @return CreateWxSftNativePay200Response
+     * @return StartAlipayStdPay200Response
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -2811,8 +2817,8 @@ public class PaymentApi {
         <tr><td> 0 </td><td>  </td><td>  -  </td></tr>
      </table>
      */
-    public CreateWxSftNativePay200Response startAlipayStdPay(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nonnull String amount, @jakarta.annotation.Nullable String body, @jakarta.annotation.Nullable String extTradeNo, @jakarta.annotation.Nullable String extraCommonParam, @jakarta.annotation.Nullable String notifyUrl, @jakarta.annotation.Nullable String tbSellerNick) throws ApiException {
-        ApiResponse<CreateWxSftNativePay200Response> localVarResp = startAlipayStdPayWithHttpInfo(appid, sign, timestamp, amount, body, extTradeNo, extraCommonParam, notifyUrl, tbSellerNick);
+    public StartAlipayStdPay200Response startAlipayStdPay(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nonnull String amount, @jakarta.annotation.Nullable String body, @jakarta.annotation.Nullable String extTradeNo, @jakarta.annotation.Nullable String extraCommonParam, @jakarta.annotation.Nullable String notifyUrl, @jakarta.annotation.Nullable String tbSellerNick) throws ApiException {
+        ApiResponse<StartAlipayStdPay200Response> localVarResp = startAlipayStdPayWithHttpInfo(appid, sign, timestamp, amount, body, extTradeNo, extraCommonParam, notifyUrl, tbSellerNick);
         return localVarResp.getData();
     }
 
@@ -2828,7 +2834,7 @@ public class PaymentApi {
      * @param extraCommonParam 附加参数 (optional)
      * @param notifyUrl 异步通知 URL (optional)
      * @param tbSellerNick 淘宝卖家昵称 (optional)
-     * @return ApiResponse&lt;CreateWxSftNativePay200Response&gt;
+     * @return ApiResponse&lt;StartAlipayStdPay200Response&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -2838,9 +2844,9 @@ public class PaymentApi {
         <tr><td> 0 </td><td>  </td><td>  -  </td></tr>
      </table>
      */
-    public ApiResponse<CreateWxSftNativePay200Response> startAlipayStdPayWithHttpInfo(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nonnull String amount, @jakarta.annotation.Nullable String body, @jakarta.annotation.Nullable String extTradeNo, @jakarta.annotation.Nullable String extraCommonParam, @jakarta.annotation.Nullable String notifyUrl, @jakarta.annotation.Nullable String tbSellerNick) throws ApiException {
+    public ApiResponse<StartAlipayStdPay200Response> startAlipayStdPayWithHttpInfo(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nonnull String amount, @jakarta.annotation.Nullable String body, @jakarta.annotation.Nullable String extTradeNo, @jakarta.annotation.Nullable String extraCommonParam, @jakarta.annotation.Nullable String notifyUrl, @jakarta.annotation.Nullable String tbSellerNick) throws ApiException {
         okhttp3.Call localVarCall = startAlipayStdPayValidateBeforeCall(appid, sign, timestamp, amount, body, extTradeNo, extraCommonParam, notifyUrl, tbSellerNick, null);
-        Type localVarReturnType = new TypeToken<CreateWxSftNativePay200Response>(){}.getType();
+        Type localVarReturnType = new TypeToken<StartAlipayStdPay200Response>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
@@ -2867,10 +2873,10 @@ public class PaymentApi {
         <tr><td> 0 </td><td>  </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call startAlipayStdPayAsync(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nonnull String amount, @jakarta.annotation.Nullable String body, @jakarta.annotation.Nullable String extTradeNo, @jakarta.annotation.Nullable String extraCommonParam, @jakarta.annotation.Nullable String notifyUrl, @jakarta.annotation.Nullable String tbSellerNick, final ApiCallback<CreateWxSftNativePay200Response> _callback) throws ApiException {
+    public okhttp3.Call startAlipayStdPayAsync(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nonnull String amount, @jakarta.annotation.Nullable String body, @jakarta.annotation.Nullable String extTradeNo, @jakarta.annotation.Nullable String extraCommonParam, @jakarta.annotation.Nullable String notifyUrl, @jakarta.annotation.Nullable String tbSellerNick, final ApiCallback<StartAlipayStdPay200Response> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = startAlipayStdPayValidateBeforeCall(appid, sign, timestamp, amount, body, extTradeNo, extraCommonParam, notifyUrl, tbSellerNick, _callback);
-        Type localVarReturnType = new TypeToken<CreateWxSftNativePay200Response>(){}.getType();
+        Type localVarReturnType = new TypeToken<StartAlipayStdPay200Response>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }

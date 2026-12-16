@@ -26,7 +26,9 @@ import com.google.gson.reflect.TypeToken;
 import java.io.IOException;
 
 
+import com.fw199.openapi.model.PartnerEventUpdate200Response;
 import com.fw199.openapi.model.PartnerGetShopInfo200Response;
+import com.fw199.openapi.model.PartnerUpdateSellerMsgConfig200Response;
 
 import java.lang.reflect.Type;
 import java.util.ArrayList;
@@ -71,6 +73,209 @@ public class PartnerAuthApi {
         this.localCustomBaseUrl = customBaseUrl;
     }
 
+    /**
+     * Build call for partnerEventUpdate
+     * @param appid 合作伙伴 AppId (required)
+     * @param sign 请求签名，算法见接入指南 (required)
+     * @param timestamp Unix 时间戳（秒） (required)
+     * @param op 平台标识：taobao / pdd / jd / ks / dewu / doudian_oms / taobao_daifa 等 (required)
+     * @param sysid 平台应用 sysid，如 300 拼多多九米、101 淘宝云海 (required)
+     * @param sellerNick 商家店铺标识（授权回调中的 seller_nick） (optional)
+     * @param topicList 消息主题 JSON 数组字符串，元素为已开通的消息权限标识/事件名，如 [\\\&quot;pdd_trade_TradeSuccess\\\&quot;,\\\&quot;pdd_refund_RefundCreated\\\&quot;] (optional)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> 业务响应（HTTP 200，以 code 判断成败） </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td>  </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call partnerEventUpdateCall(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nonnull String op, @jakarta.annotation.Nonnull String sysid, @jakarta.annotation.Nullable String sellerNick, @jakarta.annotation.Nullable String topicList, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/partner/event/update";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        if (appid != null) {
+            localVarFormParams.put("appid", appid);
+        }
+
+        if (sign != null) {
+            localVarFormParams.put("sign", sign);
+        }
+
+        if (timestamp != null) {
+            localVarFormParams.put("timestamp", timestamp);
+        }
+
+        if (op != null) {
+            localVarFormParams.put("op", op);
+        }
+
+        if (sellerNick != null) {
+            localVarFormParams.put("seller_nick", sellerNick);
+        }
+
+        if (sysid != null) {
+            localVarFormParams.put("sysid", sysid);
+        }
+
+        if (topicList != null) {
+            localVarFormParams.put("topic_list", topicList);
+        }
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/x-www-form-urlencoded"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call partnerEventUpdateValidateBeforeCall(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nonnull String op, @jakarta.annotation.Nonnull String sysid, @jakarta.annotation.Nullable String sellerNick, @jakarta.annotation.Nullable String topicList, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'appid' is set
+        if (appid == null) {
+            throw new ApiException("Missing the required parameter 'appid' when calling partnerEventUpdate(Async)");
+        }
+
+        // verify the required parameter 'sign' is set
+        if (sign == null) {
+            throw new ApiException("Missing the required parameter 'sign' when calling partnerEventUpdate(Async)");
+        }
+
+        // verify the required parameter 'timestamp' is set
+        if (timestamp == null) {
+            throw new ApiException("Missing the required parameter 'timestamp' when calling partnerEventUpdate(Async)");
+        }
+
+        // verify the required parameter 'op' is set
+        if (op == null) {
+            throw new ApiException("Missing the required parameter 'op' when calling partnerEventUpdate(Async)");
+        }
+
+        // verify the required parameter 'sysid' is set
+        if (sysid == null) {
+            throw new ApiException("Missing the required parameter 'sysid' when calling partnerEventUpdate(Async)");
+        }
+
+        return partnerEventUpdateCall(appid, sign, timestamp, op, sysid, sellerNick, topicList, _callback);
+
+    }
+
+    /**
+     * 更新商家消息事件订阅
+     * 按平台为指定商家覆盖写入消息订阅列表（先删后增），并在淘宝 / 拼多多九米等场景同步上游消息配置。  - **op**：平台标识，如 &#x60;taobao&#x60;、&#x60;pdd&#x60;、&#x60;jd&#x60;、&#x60;ks&#x60;、&#x60;dewu&#x60; - **topic_list**：JSON 数组字符串，元素须为合作伙伴已开通的消息权限标识（与 &#x60;open_msg_event.event&#x60; 一致） - **sysid**：业务应用标识；拼多多九米（&#x60;300&#x60;）会额外调上游 &#x60;seller/p1/seller/updatemsg&#x60; - 成功时 &#x60;data&#x60; 为字符串 &#x60;操作成功&#x60;  注意：本接口会覆盖该开发者下该店铺原有订阅，请传入完整主题列表。
+     * @param appid 合作伙伴 AppId (required)
+     * @param sign 请求签名，算法见接入指南 (required)
+     * @param timestamp Unix 时间戳（秒） (required)
+     * @param op 平台标识：taobao / pdd / jd / ks / dewu / doudian_oms / taobao_daifa 等 (required)
+     * @param sysid 平台应用 sysid，如 300 拼多多九米、101 淘宝云海 (required)
+     * @param sellerNick 商家店铺标识（授权回调中的 seller_nick） (optional)
+     * @param topicList 消息主题 JSON 数组字符串，元素为已开通的消息权限标识/事件名，如 [\\\&quot;pdd_trade_TradeSuccess\\\&quot;,\\\&quot;pdd_refund_RefundCreated\\\&quot;] (optional)
+     * @return PartnerEventUpdate200Response
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> 业务响应（HTTP 200，以 code 判断成败） </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td>  </td><td>  -  </td></tr>
+     </table>
+     */
+    public PartnerEventUpdate200Response partnerEventUpdate(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nonnull String op, @jakarta.annotation.Nonnull String sysid, @jakarta.annotation.Nullable String sellerNick, @jakarta.annotation.Nullable String topicList) throws ApiException {
+        ApiResponse<PartnerEventUpdate200Response> localVarResp = partnerEventUpdateWithHttpInfo(appid, sign, timestamp, op, sysid, sellerNick, topicList);
+        return localVarResp.getData();
+    }
+
+    /**
+     * 更新商家消息事件订阅
+     * 按平台为指定商家覆盖写入消息订阅列表（先删后增），并在淘宝 / 拼多多九米等场景同步上游消息配置。  - **op**：平台标识，如 &#x60;taobao&#x60;、&#x60;pdd&#x60;、&#x60;jd&#x60;、&#x60;ks&#x60;、&#x60;dewu&#x60; - **topic_list**：JSON 数组字符串，元素须为合作伙伴已开通的消息权限标识（与 &#x60;open_msg_event.event&#x60; 一致） - **sysid**：业务应用标识；拼多多九米（&#x60;300&#x60;）会额外调上游 &#x60;seller/p1/seller/updatemsg&#x60; - 成功时 &#x60;data&#x60; 为字符串 &#x60;操作成功&#x60;  注意：本接口会覆盖该开发者下该店铺原有订阅，请传入完整主题列表。
+     * @param appid 合作伙伴 AppId (required)
+     * @param sign 请求签名，算法见接入指南 (required)
+     * @param timestamp Unix 时间戳（秒） (required)
+     * @param op 平台标识：taobao / pdd / jd / ks / dewu / doudian_oms / taobao_daifa 等 (required)
+     * @param sysid 平台应用 sysid，如 300 拼多多九米、101 淘宝云海 (required)
+     * @param sellerNick 商家店铺标识（授权回调中的 seller_nick） (optional)
+     * @param topicList 消息主题 JSON 数组字符串，元素为已开通的消息权限标识/事件名，如 [\\\&quot;pdd_trade_TradeSuccess\\\&quot;,\\\&quot;pdd_refund_RefundCreated\\\&quot;] (optional)
+     * @return ApiResponse&lt;PartnerEventUpdate200Response&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> 业务响应（HTTP 200，以 code 判断成败） </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td>  </td><td>  -  </td></tr>
+     </table>
+     */
+    public ApiResponse<PartnerEventUpdate200Response> partnerEventUpdateWithHttpInfo(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nonnull String op, @jakarta.annotation.Nonnull String sysid, @jakarta.annotation.Nullable String sellerNick, @jakarta.annotation.Nullable String topicList) throws ApiException {
+        okhttp3.Call localVarCall = partnerEventUpdateValidateBeforeCall(appid, sign, timestamp, op, sysid, sellerNick, topicList, null);
+        Type localVarReturnType = new TypeToken<PartnerEventUpdate200Response>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * 更新商家消息事件订阅 (asynchronously)
+     * 按平台为指定商家覆盖写入消息订阅列表（先删后增），并在淘宝 / 拼多多九米等场景同步上游消息配置。  - **op**：平台标识，如 &#x60;taobao&#x60;、&#x60;pdd&#x60;、&#x60;jd&#x60;、&#x60;ks&#x60;、&#x60;dewu&#x60; - **topic_list**：JSON 数组字符串，元素须为合作伙伴已开通的消息权限标识（与 &#x60;open_msg_event.event&#x60; 一致） - **sysid**：业务应用标识；拼多多九米（&#x60;300&#x60;）会额外调上游 &#x60;seller/p1/seller/updatemsg&#x60; - 成功时 &#x60;data&#x60; 为字符串 &#x60;操作成功&#x60;  注意：本接口会覆盖该开发者下该店铺原有订阅，请传入完整主题列表。
+     * @param appid 合作伙伴 AppId (required)
+     * @param sign 请求签名，算法见接入指南 (required)
+     * @param timestamp Unix 时间戳（秒） (required)
+     * @param op 平台标识：taobao / pdd / jd / ks / dewu / doudian_oms / taobao_daifa 等 (required)
+     * @param sysid 平台应用 sysid，如 300 拼多多九米、101 淘宝云海 (required)
+     * @param sellerNick 商家店铺标识（授权回调中的 seller_nick） (optional)
+     * @param topicList 消息主题 JSON 数组字符串，元素为已开通的消息权限标识/事件名，如 [\\\&quot;pdd_trade_TradeSuccess\\\&quot;,\\\&quot;pdd_refund_RefundCreated\\\&quot;] (optional)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> 业务响应（HTTP 200，以 code 判断成败） </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td>  </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call partnerEventUpdateAsync(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nonnull String op, @jakarta.annotation.Nonnull String sysid, @jakarta.annotation.Nullable String sellerNick, @jakarta.annotation.Nullable String topicList, final ApiCallback<PartnerEventUpdate200Response> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = partnerEventUpdateValidateBeforeCall(appid, sign, timestamp, op, sysid, sellerNick, topicList, _callback);
+        Type localVarReturnType = new TypeToken<PartnerEventUpdate200Response>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
     /**
      * Build call for partnerGetShopInfo
      * @param appid 合作伙伴 AppId (required)
@@ -266,6 +471,201 @@ public class PartnerAuthApi {
 
         okhttp3.Call localVarCall = partnerGetShopInfoValidateBeforeCall(appid, sign, timestamp, sysid, shopCode, shopName, stateId, _callback);
         Type localVarReturnType = new TypeToken<PartnerGetShopInfo200Response>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for partnerUpdateSellerMsgConfig
+     * @param appid 合作伙伴 AppId (required)
+     * @param sign 请求签名，算法见接入指南 (required)
+     * @param timestamp Unix 时间戳（秒） (required)
+     * @param events 要开通的消息事件名，逗号分隔（须为合作伙伴已开通权限的 ResourceKey）；全量覆盖，空串表示关闭。不同平台取值不同；拼多多见 https://docs.fw199.com/open-platform/pdd-message-push/ (required)
+     * @param sysid 平台应用 sysid，如 101 淘宝云海、204/205 抖店、300 拼多多九米 (required)
+     * @param sellerNick 商家店铺标识（授权回调中的 seller_nick）；子账号会按主账号落库 (optional)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> 业务响应（HTTP 200，以 code 判断成败） </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td>  </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call partnerUpdateSellerMsgConfigCall(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nonnull String events, @jakarta.annotation.Nonnull String sysid, @jakarta.annotation.Nullable String sellerNick, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/partner/seller/update/msgconfig";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        if (appid != null) {
+            localVarFormParams.put("appid", appid);
+        }
+
+        if (sign != null) {
+            localVarFormParams.put("sign", sign);
+        }
+
+        if (timestamp != null) {
+            localVarFormParams.put("timestamp", timestamp);
+        }
+
+        if (events != null) {
+            localVarFormParams.put("events", events);
+        }
+
+        if (sellerNick != null) {
+            localVarFormParams.put("seller_nick", sellerNick);
+        }
+
+        if (sysid != null) {
+            localVarFormParams.put("sysid", sysid);
+        }
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/x-www-form-urlencoded"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call partnerUpdateSellerMsgConfigValidateBeforeCall(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nonnull String events, @jakarta.annotation.Nonnull String sysid, @jakarta.annotation.Nullable String sellerNick, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'appid' is set
+        if (appid == null) {
+            throw new ApiException("Missing the required parameter 'appid' when calling partnerUpdateSellerMsgConfig(Async)");
+        }
+
+        // verify the required parameter 'sign' is set
+        if (sign == null) {
+            throw new ApiException("Missing the required parameter 'sign' when calling partnerUpdateSellerMsgConfig(Async)");
+        }
+
+        // verify the required parameter 'timestamp' is set
+        if (timestamp == null) {
+            throw new ApiException("Missing the required parameter 'timestamp' when calling partnerUpdateSellerMsgConfig(Async)");
+        }
+
+        // verify the required parameter 'events' is set
+        if (events == null) {
+            throw new ApiException("Missing the required parameter 'events' when calling partnerUpdateSellerMsgConfig(Async)");
+        }
+
+        // verify the required parameter 'sysid' is set
+        if (sysid == null) {
+            throw new ApiException("Missing the required parameter 'sysid' when calling partnerUpdateSellerMsgConfig(Async)");
+        }
+
+        return partnerUpdateSellerMsgConfigCall(appid, sign, timestamp, events, sysid, sellerNick, _callback);
+
+    }
+
+    /**
+     * 更新商家消息推送配置
+     * 按 &#x60;sysid&#x60; 对应应用覆盖写入该商家的消息推送配置（先删后增），并按平台同步上游。  **权限**：&#x60;fc_update_seller_msg_config&#x60;  - **seller_nick**：店铺标识；子账号会归一为主账号再落库 - **sysid**：平台应用；决定平台与上游同步逻辑 - **events**：逗号分隔的事件名（合作伙伴已开通的 ResourceKey），传入完整列表；空串关闭该商家消息 - **events 取值因平台而异**：拼多多见 [拼多多消息通知](https://docs.fw199.com/open-platform/pdd-message-push/)  **平台同步**  | sysid | 说明 | |-------|------| | 淘宝云海 / 通天 | 同步 TMC 许可与消息组；无订阅时关闭消息组 | | 抖店 OMS / ERP | 按已订阅事件编码调用 &#x60;update_seller_tmc_config&#x60; | | 300 拼多多九米 | 调上游 &#x60;seller/p1/seller/updatemsg&#x60; |  与 &#x60;/partner/event/update&#x60; 的区别：本接口用 &#x60;events&#x60;（逗号分隔）且不传 &#x60;op&#x60;，&#x60;op&#x60; 由 &#x60;sysid&#x60; 对应应用路由决定。
+     * @param appid 合作伙伴 AppId (required)
+     * @param sign 请求签名，算法见接入指南 (required)
+     * @param timestamp Unix 时间戳（秒） (required)
+     * @param events 要开通的消息事件名，逗号分隔（须为合作伙伴已开通权限的 ResourceKey）；全量覆盖，空串表示关闭。不同平台取值不同；拼多多见 https://docs.fw199.com/open-platform/pdd-message-push/ (required)
+     * @param sysid 平台应用 sysid，如 101 淘宝云海、204/205 抖店、300 拼多多九米 (required)
+     * @param sellerNick 商家店铺标识（授权回调中的 seller_nick）；子账号会按主账号落库 (optional)
+     * @return PartnerUpdateSellerMsgConfig200Response
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> 业务响应（HTTP 200，以 code 判断成败） </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td>  </td><td>  -  </td></tr>
+     </table>
+     */
+    public PartnerUpdateSellerMsgConfig200Response partnerUpdateSellerMsgConfig(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nonnull String events, @jakarta.annotation.Nonnull String sysid, @jakarta.annotation.Nullable String sellerNick) throws ApiException {
+        ApiResponse<PartnerUpdateSellerMsgConfig200Response> localVarResp = partnerUpdateSellerMsgConfigWithHttpInfo(appid, sign, timestamp, events, sysid, sellerNick);
+        return localVarResp.getData();
+    }
+
+    /**
+     * 更新商家消息推送配置
+     * 按 &#x60;sysid&#x60; 对应应用覆盖写入该商家的消息推送配置（先删后增），并按平台同步上游。  **权限**：&#x60;fc_update_seller_msg_config&#x60;  - **seller_nick**：店铺标识；子账号会归一为主账号再落库 - **sysid**：平台应用；决定平台与上游同步逻辑 - **events**：逗号分隔的事件名（合作伙伴已开通的 ResourceKey），传入完整列表；空串关闭该商家消息 - **events 取值因平台而异**：拼多多见 [拼多多消息通知](https://docs.fw199.com/open-platform/pdd-message-push/)  **平台同步**  | sysid | 说明 | |-------|------| | 淘宝云海 / 通天 | 同步 TMC 许可与消息组；无订阅时关闭消息组 | | 抖店 OMS / ERP | 按已订阅事件编码调用 &#x60;update_seller_tmc_config&#x60; | | 300 拼多多九米 | 调上游 &#x60;seller/p1/seller/updatemsg&#x60; |  与 &#x60;/partner/event/update&#x60; 的区别：本接口用 &#x60;events&#x60;（逗号分隔）且不传 &#x60;op&#x60;，&#x60;op&#x60; 由 &#x60;sysid&#x60; 对应应用路由决定。
+     * @param appid 合作伙伴 AppId (required)
+     * @param sign 请求签名，算法见接入指南 (required)
+     * @param timestamp Unix 时间戳（秒） (required)
+     * @param events 要开通的消息事件名，逗号分隔（须为合作伙伴已开通权限的 ResourceKey）；全量覆盖，空串表示关闭。不同平台取值不同；拼多多见 https://docs.fw199.com/open-platform/pdd-message-push/ (required)
+     * @param sysid 平台应用 sysid，如 101 淘宝云海、204/205 抖店、300 拼多多九米 (required)
+     * @param sellerNick 商家店铺标识（授权回调中的 seller_nick）；子账号会按主账号落库 (optional)
+     * @return ApiResponse&lt;PartnerUpdateSellerMsgConfig200Response&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> 业务响应（HTTP 200，以 code 判断成败） </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td>  </td><td>  -  </td></tr>
+     </table>
+     */
+    public ApiResponse<PartnerUpdateSellerMsgConfig200Response> partnerUpdateSellerMsgConfigWithHttpInfo(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nonnull String events, @jakarta.annotation.Nonnull String sysid, @jakarta.annotation.Nullable String sellerNick) throws ApiException {
+        okhttp3.Call localVarCall = partnerUpdateSellerMsgConfigValidateBeforeCall(appid, sign, timestamp, events, sysid, sellerNick, null);
+        Type localVarReturnType = new TypeToken<PartnerUpdateSellerMsgConfig200Response>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * 更新商家消息推送配置 (asynchronously)
+     * 按 &#x60;sysid&#x60; 对应应用覆盖写入该商家的消息推送配置（先删后增），并按平台同步上游。  **权限**：&#x60;fc_update_seller_msg_config&#x60;  - **seller_nick**：店铺标识；子账号会归一为主账号再落库 - **sysid**：平台应用；决定平台与上游同步逻辑 - **events**：逗号分隔的事件名（合作伙伴已开通的 ResourceKey），传入完整列表；空串关闭该商家消息 - **events 取值因平台而异**：拼多多见 [拼多多消息通知](https://docs.fw199.com/open-platform/pdd-message-push/)  **平台同步**  | sysid | 说明 | |-------|------| | 淘宝云海 / 通天 | 同步 TMC 许可与消息组；无订阅时关闭消息组 | | 抖店 OMS / ERP | 按已订阅事件编码调用 &#x60;update_seller_tmc_config&#x60; | | 300 拼多多九米 | 调上游 &#x60;seller/p1/seller/updatemsg&#x60; |  与 &#x60;/partner/event/update&#x60; 的区别：本接口用 &#x60;events&#x60;（逗号分隔）且不传 &#x60;op&#x60;，&#x60;op&#x60; 由 &#x60;sysid&#x60; 对应应用路由决定。
+     * @param appid 合作伙伴 AppId (required)
+     * @param sign 请求签名，算法见接入指南 (required)
+     * @param timestamp Unix 时间戳（秒） (required)
+     * @param events 要开通的消息事件名，逗号分隔（须为合作伙伴已开通权限的 ResourceKey）；全量覆盖，空串表示关闭。不同平台取值不同；拼多多见 https://docs.fw199.com/open-platform/pdd-message-push/ (required)
+     * @param sysid 平台应用 sysid，如 101 淘宝云海、204/205 抖店、300 拼多多九米 (required)
+     * @param sellerNick 商家店铺标识（授权回调中的 seller_nick）；子账号会按主账号落库 (optional)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> 业务响应（HTTP 200，以 code 判断成败） </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td>  </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call partnerUpdateSellerMsgConfigAsync(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nonnull String events, @jakarta.annotation.Nonnull String sysid, @jakarta.annotation.Nullable String sellerNick, final ApiCallback<PartnerUpdateSellerMsgConfig200Response> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = partnerUpdateSellerMsgConfigValidateBeforeCall(appid, sign, timestamp, events, sysid, sellerNick, _callback);
+        Type localVarReturnType = new TypeToken<PartnerUpdateSellerMsgConfig200Response>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }

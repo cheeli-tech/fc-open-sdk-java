@@ -27,6 +27,10 @@ import java.io.IOException;
 
 
 import com.fw199.openapi.model.TaobaoPictureCategoryAdd200Response;
+import com.fw199.openapi.model.TaobaoPictureCategoryGet200Response;
+import com.fw199.openapi.model.TaobaoPictureCategoryUpdate200Response;
+import com.fw199.openapi.model.TaobaoPictureGet200Response;
+import com.fw199.openapi.model.TaobaoPictureUpdate200Response;
 
 import java.lang.reflect.Type;
 import java.util.ArrayList;
@@ -388,7 +392,7 @@ public class PictureApi {
      * @param sysid 系统 ID，默认 101（云海） (optional)
      * @param tbSellerNick 淘宝店铺 nick (optional)
      * @param type 分类类型：sys-fixture / sys-auction / user-define (optional)
-     * @return TaobaoPictureCategoryAdd200Response
+     * @return TaobaoPictureCategoryGet200Response
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -398,8 +402,8 @@ public class PictureApi {
         <tr><td> 0 </td><td>  </td><td>  -  </td></tr>
      </table>
      */
-    public TaobaoPictureCategoryAdd200Response taobaoPictureCategoryGet(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nullable Integer pictureCategoryId, @jakarta.annotation.Nullable String sysid, @jakarta.annotation.Nullable String tbSellerNick, @jakarta.annotation.Nullable String type) throws ApiException {
-        ApiResponse<TaobaoPictureCategoryAdd200Response> localVarResp = taobaoPictureCategoryGetWithHttpInfo(appid, sign, timestamp, pictureCategoryId, sysid, tbSellerNick, type);
+    public TaobaoPictureCategoryGet200Response taobaoPictureCategoryGet(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nullable Integer pictureCategoryId, @jakarta.annotation.Nullable String sysid, @jakarta.annotation.Nullable String tbSellerNick, @jakarta.annotation.Nullable String type) throws ApiException {
+        ApiResponse<TaobaoPictureCategoryGet200Response> localVarResp = taobaoPictureCategoryGetWithHttpInfo(appid, sign, timestamp, pictureCategoryId, sysid, tbSellerNick, type);
         return localVarResp.getData();
     }
 
@@ -413,7 +417,7 @@ public class PictureApi {
      * @param sysid 系统 ID，默认 101（云海） (optional)
      * @param tbSellerNick 淘宝店铺 nick (optional)
      * @param type 分类类型：sys-fixture / sys-auction / user-define (optional)
-     * @return ApiResponse&lt;TaobaoPictureCategoryAdd200Response&gt;
+     * @return ApiResponse&lt;TaobaoPictureCategoryGet200Response&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -423,9 +427,9 @@ public class PictureApi {
         <tr><td> 0 </td><td>  </td><td>  -  </td></tr>
      </table>
      */
-    public ApiResponse<TaobaoPictureCategoryAdd200Response> taobaoPictureCategoryGetWithHttpInfo(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nullable Integer pictureCategoryId, @jakarta.annotation.Nullable String sysid, @jakarta.annotation.Nullable String tbSellerNick, @jakarta.annotation.Nullable String type) throws ApiException {
+    public ApiResponse<TaobaoPictureCategoryGet200Response> taobaoPictureCategoryGetWithHttpInfo(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nullable Integer pictureCategoryId, @jakarta.annotation.Nullable String sysid, @jakarta.annotation.Nullable String tbSellerNick, @jakarta.annotation.Nullable String type) throws ApiException {
         okhttp3.Call localVarCall = taobaoPictureCategoryGetValidateBeforeCall(appid, sign, timestamp, pictureCategoryId, sysid, tbSellerNick, type, null);
-        Type localVarReturnType = new TypeToken<TaobaoPictureCategoryAdd200Response>(){}.getType();
+        Type localVarReturnType = new TypeToken<TaobaoPictureCategoryGet200Response>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
@@ -450,10 +454,10 @@ public class PictureApi {
         <tr><td> 0 </td><td>  </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call taobaoPictureCategoryGetAsync(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nullable Integer pictureCategoryId, @jakarta.annotation.Nullable String sysid, @jakarta.annotation.Nullable String tbSellerNick, @jakarta.annotation.Nullable String type, final ApiCallback<TaobaoPictureCategoryAdd200Response> _callback) throws ApiException {
+    public okhttp3.Call taobaoPictureCategoryGetAsync(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nullable Integer pictureCategoryId, @jakarta.annotation.Nullable String sysid, @jakarta.annotation.Nullable String tbSellerNick, @jakarta.annotation.Nullable String type, final ApiCallback<TaobaoPictureCategoryGet200Response> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = taobaoPictureCategoryGetValidateBeforeCall(appid, sign, timestamp, pictureCategoryId, sysid, tbSellerNick, type, _callback);
-        Type localVarReturnType = new TypeToken<TaobaoPictureCategoryAdd200Response>(){}.getType();
+        Type localVarReturnType = new TypeToken<TaobaoPictureCategoryGet200Response>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
@@ -587,7 +591,7 @@ public class PictureApi {
      * @param parentId 新父分类 id (optional)
      * @param sysid 系统 ID，默认 101（云海） (optional)
      * @param tbSellerNick 淘宝店铺 nick (optional)
-     * @return TaobaoPictureCategoryAdd200Response
+     * @return TaobaoPictureCategoryUpdate200Response
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -597,8 +601,8 @@ public class PictureApi {
         <tr><td> 0 </td><td>  </td><td>  -  </td></tr>
      </table>
      */
-    public TaobaoPictureCategoryAdd200Response taobaoPictureCategoryUpdate(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nullable Integer categoryId, @jakarta.annotation.Nullable String categoryName, @jakarta.annotation.Nullable Integer parentId, @jakarta.annotation.Nullable String sysid, @jakarta.annotation.Nullable String tbSellerNick) throws ApiException {
-        ApiResponse<TaobaoPictureCategoryAdd200Response> localVarResp = taobaoPictureCategoryUpdateWithHttpInfo(appid, sign, timestamp, categoryId, categoryName, parentId, sysid, tbSellerNick);
+    public TaobaoPictureCategoryUpdate200Response taobaoPictureCategoryUpdate(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nullable Integer categoryId, @jakarta.annotation.Nullable String categoryName, @jakarta.annotation.Nullable Integer parentId, @jakarta.annotation.Nullable String sysid, @jakarta.annotation.Nullable String tbSellerNick) throws ApiException {
+        ApiResponse<TaobaoPictureCategoryUpdate200Response> localVarResp = taobaoPictureCategoryUpdateWithHttpInfo(appid, sign, timestamp, categoryId, categoryName, parentId, sysid, tbSellerNick);
         return localVarResp.getData();
     }
 
@@ -613,7 +617,7 @@ public class PictureApi {
      * @param parentId 新父分类 id (optional)
      * @param sysid 系统 ID，默认 101（云海） (optional)
      * @param tbSellerNick 淘宝店铺 nick (optional)
-     * @return ApiResponse&lt;TaobaoPictureCategoryAdd200Response&gt;
+     * @return ApiResponse&lt;TaobaoPictureCategoryUpdate200Response&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -623,9 +627,9 @@ public class PictureApi {
         <tr><td> 0 </td><td>  </td><td>  -  </td></tr>
      </table>
      */
-    public ApiResponse<TaobaoPictureCategoryAdd200Response> taobaoPictureCategoryUpdateWithHttpInfo(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nullable Integer categoryId, @jakarta.annotation.Nullable String categoryName, @jakarta.annotation.Nullable Integer parentId, @jakarta.annotation.Nullable String sysid, @jakarta.annotation.Nullable String tbSellerNick) throws ApiException {
+    public ApiResponse<TaobaoPictureCategoryUpdate200Response> taobaoPictureCategoryUpdateWithHttpInfo(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nullable Integer categoryId, @jakarta.annotation.Nullable String categoryName, @jakarta.annotation.Nullable Integer parentId, @jakarta.annotation.Nullable String sysid, @jakarta.annotation.Nullable String tbSellerNick) throws ApiException {
         okhttp3.Call localVarCall = taobaoPictureCategoryUpdateValidateBeforeCall(appid, sign, timestamp, categoryId, categoryName, parentId, sysid, tbSellerNick, null);
-        Type localVarReturnType = new TypeToken<TaobaoPictureCategoryAdd200Response>(){}.getType();
+        Type localVarReturnType = new TypeToken<TaobaoPictureCategoryUpdate200Response>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
@@ -651,10 +655,10 @@ public class PictureApi {
         <tr><td> 0 </td><td>  </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call taobaoPictureCategoryUpdateAsync(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nullable Integer categoryId, @jakarta.annotation.Nullable String categoryName, @jakarta.annotation.Nullable Integer parentId, @jakarta.annotation.Nullable String sysid, @jakarta.annotation.Nullable String tbSellerNick, final ApiCallback<TaobaoPictureCategoryAdd200Response> _callback) throws ApiException {
+    public okhttp3.Call taobaoPictureCategoryUpdateAsync(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nullable Integer categoryId, @jakarta.annotation.Nullable String categoryName, @jakarta.annotation.Nullable Integer parentId, @jakarta.annotation.Nullable String sysid, @jakarta.annotation.Nullable String tbSellerNick, final ApiCallback<TaobaoPictureCategoryUpdate200Response> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = taobaoPictureCategoryUpdateValidateBeforeCall(appid, sign, timestamp, categoryId, categoryName, parentId, sysid, tbSellerNick, _callback);
-        Type localVarReturnType = new TypeToken<TaobaoPictureCategoryAdd200Response>(){}.getType();
+        Type localVarReturnType = new TypeToken<TaobaoPictureCategoryUpdate200Response>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
@@ -800,7 +804,7 @@ public class PictureApi {
      * @param sysid 系统 ID，默认 101（云海） (optional)
      * @param tbSellerNick 淘宝店铺 nick (optional)
      * @param title 图片标题（模糊搜索） (optional)
-     * @return TaobaoPictureCategoryAdd200Response
+     * @return TaobaoPictureGet200Response
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -810,8 +814,8 @@ public class PictureApi {
         <tr><td> 0 </td><td>  </td><td>  -  </td></tr>
      </table>
      */
-    public TaobaoPictureCategoryAdd200Response taobaoPictureGet(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nullable Integer currentPage, @jakarta.annotation.Nullable String orderBy, @jakarta.annotation.Nullable Integer pageSize, @jakarta.annotation.Nullable Integer pictureCategoryId, @jakarta.annotation.Nullable String sysid, @jakarta.annotation.Nullable String tbSellerNick, @jakarta.annotation.Nullable String title) throws ApiException {
-        ApiResponse<TaobaoPictureCategoryAdd200Response> localVarResp = taobaoPictureGetWithHttpInfo(appid, sign, timestamp, currentPage, orderBy, pageSize, pictureCategoryId, sysid, tbSellerNick, title);
+    public TaobaoPictureGet200Response taobaoPictureGet(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nullable Integer currentPage, @jakarta.annotation.Nullable String orderBy, @jakarta.annotation.Nullable Integer pageSize, @jakarta.annotation.Nullable Integer pictureCategoryId, @jakarta.annotation.Nullable String sysid, @jakarta.annotation.Nullable String tbSellerNick, @jakarta.annotation.Nullable String title) throws ApiException {
+        ApiResponse<TaobaoPictureGet200Response> localVarResp = taobaoPictureGetWithHttpInfo(appid, sign, timestamp, currentPage, orderBy, pageSize, pictureCategoryId, sysid, tbSellerNick, title);
         return localVarResp.getData();
     }
 
@@ -828,7 +832,7 @@ public class PictureApi {
      * @param sysid 系统 ID，默认 101（云海） (optional)
      * @param tbSellerNick 淘宝店铺 nick (optional)
      * @param title 图片标题（模糊搜索） (optional)
-     * @return ApiResponse&lt;TaobaoPictureCategoryAdd200Response&gt;
+     * @return ApiResponse&lt;TaobaoPictureGet200Response&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -838,9 +842,9 @@ public class PictureApi {
         <tr><td> 0 </td><td>  </td><td>  -  </td></tr>
      </table>
      */
-    public ApiResponse<TaobaoPictureCategoryAdd200Response> taobaoPictureGetWithHttpInfo(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nullable Integer currentPage, @jakarta.annotation.Nullable String orderBy, @jakarta.annotation.Nullable Integer pageSize, @jakarta.annotation.Nullable Integer pictureCategoryId, @jakarta.annotation.Nullable String sysid, @jakarta.annotation.Nullable String tbSellerNick, @jakarta.annotation.Nullable String title) throws ApiException {
+    public ApiResponse<TaobaoPictureGet200Response> taobaoPictureGetWithHttpInfo(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nullable Integer currentPage, @jakarta.annotation.Nullable String orderBy, @jakarta.annotation.Nullable Integer pageSize, @jakarta.annotation.Nullable Integer pictureCategoryId, @jakarta.annotation.Nullable String sysid, @jakarta.annotation.Nullable String tbSellerNick, @jakarta.annotation.Nullable String title) throws ApiException {
         okhttp3.Call localVarCall = taobaoPictureGetValidateBeforeCall(appid, sign, timestamp, currentPage, orderBy, pageSize, pictureCategoryId, sysid, tbSellerNick, title, null);
-        Type localVarReturnType = new TypeToken<TaobaoPictureCategoryAdd200Response>(){}.getType();
+        Type localVarReturnType = new TypeToken<TaobaoPictureGet200Response>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
@@ -868,10 +872,10 @@ public class PictureApi {
         <tr><td> 0 </td><td>  </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call taobaoPictureGetAsync(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nullable Integer currentPage, @jakarta.annotation.Nullable String orderBy, @jakarta.annotation.Nullable Integer pageSize, @jakarta.annotation.Nullable Integer pictureCategoryId, @jakarta.annotation.Nullable String sysid, @jakarta.annotation.Nullable String tbSellerNick, @jakarta.annotation.Nullable String title, final ApiCallback<TaobaoPictureCategoryAdd200Response> _callback) throws ApiException {
+    public okhttp3.Call taobaoPictureGetAsync(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nullable Integer currentPage, @jakarta.annotation.Nullable String orderBy, @jakarta.annotation.Nullable Integer pageSize, @jakarta.annotation.Nullable Integer pictureCategoryId, @jakarta.annotation.Nullable String sysid, @jakarta.annotation.Nullable String tbSellerNick, @jakarta.annotation.Nullable String title, final ApiCallback<TaobaoPictureGet200Response> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = taobaoPictureGetValidateBeforeCall(appid, sign, timestamp, currentPage, orderBy, pageSize, pictureCategoryId, sysid, tbSellerNick, title, _callback);
-        Type localVarReturnType = new TypeToken<TaobaoPictureCategoryAdd200Response>(){}.getType();
+        Type localVarReturnType = new TypeToken<TaobaoPictureGet200Response>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
@@ -999,7 +1003,7 @@ public class PictureApi {
      * @param pictureId 要更改名字的图片 id (optional)
      * @param sysid 系统 ID，默认 101（云海） (optional)
      * @param tbSellerNick 淘宝店铺 nick (optional)
-     * @return TaobaoPictureCategoryAdd200Response
+     * @return TaobaoPictureUpdate200Response
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -1009,8 +1013,8 @@ public class PictureApi {
         <tr><td> 0 </td><td>  </td><td>  -  </td></tr>
      </table>
      */
-    public TaobaoPictureCategoryAdd200Response taobaoPictureUpdate(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nullable String newName, @jakarta.annotation.Nullable Integer pictureId, @jakarta.annotation.Nullable String sysid, @jakarta.annotation.Nullable String tbSellerNick) throws ApiException {
-        ApiResponse<TaobaoPictureCategoryAdd200Response> localVarResp = taobaoPictureUpdateWithHttpInfo(appid, sign, timestamp, newName, pictureId, sysid, tbSellerNick);
+    public TaobaoPictureUpdate200Response taobaoPictureUpdate(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nullable String newName, @jakarta.annotation.Nullable Integer pictureId, @jakarta.annotation.Nullable String sysid, @jakarta.annotation.Nullable String tbSellerNick) throws ApiException {
+        ApiResponse<TaobaoPictureUpdate200Response> localVarResp = taobaoPictureUpdateWithHttpInfo(appid, sign, timestamp, newName, pictureId, sysid, tbSellerNick);
         return localVarResp.getData();
     }
 
@@ -1024,7 +1028,7 @@ public class PictureApi {
      * @param pictureId 要更改名字的图片 id (optional)
      * @param sysid 系统 ID，默认 101（云海） (optional)
      * @param tbSellerNick 淘宝店铺 nick (optional)
-     * @return ApiResponse&lt;TaobaoPictureCategoryAdd200Response&gt;
+     * @return ApiResponse&lt;TaobaoPictureUpdate200Response&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -1034,9 +1038,9 @@ public class PictureApi {
         <tr><td> 0 </td><td>  </td><td>  -  </td></tr>
      </table>
      */
-    public ApiResponse<TaobaoPictureCategoryAdd200Response> taobaoPictureUpdateWithHttpInfo(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nullable String newName, @jakarta.annotation.Nullable Integer pictureId, @jakarta.annotation.Nullable String sysid, @jakarta.annotation.Nullable String tbSellerNick) throws ApiException {
+    public ApiResponse<TaobaoPictureUpdate200Response> taobaoPictureUpdateWithHttpInfo(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nullable String newName, @jakarta.annotation.Nullable Integer pictureId, @jakarta.annotation.Nullable String sysid, @jakarta.annotation.Nullable String tbSellerNick) throws ApiException {
         okhttp3.Call localVarCall = taobaoPictureUpdateValidateBeforeCall(appid, sign, timestamp, newName, pictureId, sysid, tbSellerNick, null);
-        Type localVarReturnType = new TypeToken<TaobaoPictureCategoryAdd200Response>(){}.getType();
+        Type localVarReturnType = new TypeToken<TaobaoPictureUpdate200Response>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
@@ -1061,10 +1065,10 @@ public class PictureApi {
         <tr><td> 0 </td><td>  </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call taobaoPictureUpdateAsync(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nullable String newName, @jakarta.annotation.Nullable Integer pictureId, @jakarta.annotation.Nullable String sysid, @jakarta.annotation.Nullable String tbSellerNick, final ApiCallback<TaobaoPictureCategoryAdd200Response> _callback) throws ApiException {
+    public okhttp3.Call taobaoPictureUpdateAsync(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nullable String newName, @jakarta.annotation.Nullable Integer pictureId, @jakarta.annotation.Nullable String sysid, @jakarta.annotation.Nullable String tbSellerNick, final ApiCallback<TaobaoPictureUpdate200Response> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = taobaoPictureUpdateValidateBeforeCall(appid, sign, timestamp, newName, pictureId, sysid, tbSellerNick, _callback);
-        Type localVarReturnType = new TypeToken<TaobaoPictureCategoryAdd200Response>(){}.getType();
+        Type localVarReturnType = new TypeToken<TaobaoPictureUpdate200Response>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }

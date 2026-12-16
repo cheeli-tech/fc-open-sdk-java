@@ -26,7 +26,7 @@ import com.google.gson.reflect.TypeToken;
 import java.io.IOException;
 
 
-import com.fw199.openapi.model.AqfCancelTrade200Response;
+import com.fw199.openapi.model.AqfMerchantSign200Response;
 
 import java.lang.reflect.Type;
 import java.util.ArrayList;
@@ -176,7 +176,7 @@ public class SignApi {
      * @param alipayLogonId 支付宝登录账号 (required)
      * @param sign 签名 MD5(appSecret+pid+alipay_logon_id+notify_url+appSecret) (required)
      * @param notifyUrl 签约完成回调 URL (optional)
-     * @return AqfCancelTrade200Response
+     * @return AqfMerchantSign200Response
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -186,8 +186,8 @@ public class SignApi {
         <tr><td> 0 </td><td>  </td><td>  -  </td></tr>
      </table>
      */
-    public AqfCancelTrade200Response aqfMerchantSign(@jakarta.annotation.Nonnull String pid, @jakarta.annotation.Nonnull String alipayLogonId, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nullable String notifyUrl) throws ApiException {
-        ApiResponse<AqfCancelTrade200Response> localVarResp = aqfMerchantSignWithHttpInfo(pid, alipayLogonId, sign, notifyUrl);
+    public AqfMerchantSign200Response aqfMerchantSign(@jakarta.annotation.Nonnull String pid, @jakarta.annotation.Nonnull String alipayLogonId, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nullable String notifyUrl) throws ApiException {
+        ApiResponse<AqfMerchantSign200Response> localVarResp = aqfMerchantSignWithHttpInfo(pid, alipayLogonId, sign, notifyUrl);
         return localVarResp.getData();
     }
 
@@ -198,7 +198,7 @@ public class SignApi {
      * @param alipayLogonId 支付宝登录账号 (required)
      * @param sign 签名 MD5(appSecret+pid+alipay_logon_id+notify_url+appSecret) (required)
      * @param notifyUrl 签约完成回调 URL (optional)
-     * @return ApiResponse&lt;AqfCancelTrade200Response&gt;
+     * @return ApiResponse&lt;AqfMerchantSign200Response&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -208,9 +208,9 @@ public class SignApi {
         <tr><td> 0 </td><td>  </td><td>  -  </td></tr>
      </table>
      */
-    public ApiResponse<AqfCancelTrade200Response> aqfMerchantSignWithHttpInfo(@jakarta.annotation.Nonnull String pid, @jakarta.annotation.Nonnull String alipayLogonId, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nullable String notifyUrl) throws ApiException {
+    public ApiResponse<AqfMerchantSign200Response> aqfMerchantSignWithHttpInfo(@jakarta.annotation.Nonnull String pid, @jakarta.annotation.Nonnull String alipayLogonId, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nullable String notifyUrl) throws ApiException {
         okhttp3.Call localVarCall = aqfMerchantSignValidateBeforeCall(pid, alipayLogonId, sign, notifyUrl, null);
-        Type localVarReturnType = new TypeToken<AqfCancelTrade200Response>(){}.getType();
+        Type localVarReturnType = new TypeToken<AqfMerchantSign200Response>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
@@ -232,10 +232,10 @@ public class SignApi {
         <tr><td> 0 </td><td>  </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call aqfMerchantSignAsync(@jakarta.annotation.Nonnull String pid, @jakarta.annotation.Nonnull String alipayLogonId, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nullable String notifyUrl, final ApiCallback<AqfCancelTrade200Response> _callback) throws ApiException {
+    public okhttp3.Call aqfMerchantSignAsync(@jakarta.annotation.Nonnull String pid, @jakarta.annotation.Nonnull String alipayLogonId, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nullable String notifyUrl, final ApiCallback<AqfMerchantSign200Response> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = aqfMerchantSignValidateBeforeCall(pid, alipayLogonId, sign, notifyUrl, _callback);
-        Type localVarReturnType = new TypeToken<AqfCancelTrade200Response>(){}.getType();
+        Type localVarReturnType = new TypeToken<AqfMerchantSign200Response>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }

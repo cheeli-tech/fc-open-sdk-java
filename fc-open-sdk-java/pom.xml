@@ -8,7 +8,7 @@
     <version>1.1.0-SNAPSHOT</version>
     <packaging>jar</packaging>
     <name>fc-open-sdk-java</name>
-    <description>蜂巢开放平台 Java SDK：手写内核（Signer/FcClient）+ OpenAPI 生成客户端（按平台.业务分包）。openapi 包勿手改，用 scripts/sync_generated_java_sdk.sh 同步。</description>
+    <description>蜂巢开放平台 Java SDK：手写内核 com.fw199.open.kernel + 手写/生成业务 com.fw199.openapi.*。生成包用 scripts/sync_generated_java_sdk.sh 同步（会保留 sms/rpa/printer）。</description>
     <url>https://github.com/cheeli-tech/fc-open-sdk-java</url>
 
     <properties>

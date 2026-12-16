@@ -29,6 +29,7 @@ import java.io.IOException;
 import com.fw199.openapi.model.AqfCancelTrade200Response;
 import com.fw199.openapi.model.AqfCreateOrder200Response;
 import com.fw199.openapi.model.AqfQueryTrade200Response;
+import com.fw199.openapi.model.AqfTransfer200Response;
 
 import java.lang.reflect.Type;
 import java.util.ArrayList;
@@ -745,7 +746,7 @@ public class OrderApi {
      * @param timestamp Unix 时间戳（秒） (required)
      * @param fcBizNo 蜂巢担保订单号 (optional)
      * @param toUser 收款方 JSON：receiver_alipay_logon_id, receiver_alipay_real_name, trans_amount, order_title (optional)
-     * @return AqfCancelTrade200Response
+     * @return AqfTransfer200Response
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -755,8 +756,8 @@ public class OrderApi {
         <tr><td> 0 </td><td>  </td><td>  -  </td></tr>
      </table>
      */
-    public AqfCancelTrade200Response aqfTransfer(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nullable String fcBizNo, @jakarta.annotation.Nullable String toUser) throws ApiException {
-        ApiResponse<AqfCancelTrade200Response> localVarResp = aqfTransferWithHttpInfo(appid, sign, timestamp, fcBizNo, toUser);
+    public AqfTransfer200Response aqfTransfer(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nullable String fcBizNo, @jakarta.annotation.Nullable String toUser) throws ApiException {
+        ApiResponse<AqfTransfer200Response> localVarResp = aqfTransferWithHttpInfo(appid, sign, timestamp, fcBizNo, toUser);
         return localVarResp.getData();
     }
 
@@ -768,7 +769,7 @@ public class OrderApi {
      * @param timestamp Unix 时间戳（秒） (required)
      * @param fcBizNo 蜂巢担保订单号 (optional)
      * @param toUser 收款方 JSON：receiver_alipay_logon_id, receiver_alipay_real_name, trans_amount, order_title (optional)
-     * @return ApiResponse&lt;AqfCancelTrade200Response&gt;
+     * @return ApiResponse&lt;AqfTransfer200Response&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -778,9 +779,9 @@ public class OrderApi {
         <tr><td> 0 </td><td>  </td><td>  -  </td></tr>
      </table>
      */
-    public ApiResponse<AqfCancelTrade200Response> aqfTransferWithHttpInfo(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nullable String fcBizNo, @jakarta.annotation.Nullable String toUser) throws ApiException {
+    public ApiResponse<AqfTransfer200Response> aqfTransferWithHttpInfo(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nullable String fcBizNo, @jakarta.annotation.Nullable String toUser) throws ApiException {
         okhttp3.Call localVarCall = aqfTransferValidateBeforeCall(appid, sign, timestamp, fcBizNo, toUser, null);
-        Type localVarReturnType = new TypeToken<AqfCancelTrade200Response>(){}.getType();
+        Type localVarReturnType = new TypeToken<AqfTransfer200Response>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
@@ -803,10 +804,10 @@ public class OrderApi {
         <tr><td> 0 </td><td>  </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call aqfTransferAsync(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nullable String fcBizNo, @jakarta.annotation.Nullable String toUser, final ApiCallback<AqfCancelTrade200Response> _callback) throws ApiException {
+    public okhttp3.Call aqfTransferAsync(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nullable String fcBizNo, @jakarta.annotation.Nullable String toUser, final ApiCallback<AqfTransfer200Response> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = aqfTransferValidateBeforeCall(appid, sign, timestamp, fcBizNo, toUser, _callback);
-        Type localVarReturnType = new TypeToken<AqfCancelTrade200Response>(){}.getType();
+        Type localVarReturnType = new TypeToken<AqfTransfer200Response>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }

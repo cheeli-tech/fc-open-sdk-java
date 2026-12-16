@@ -26,10 +26,11 @@ import com.google.gson.reflect.TypeToken;
 import java.io.IOException;
 
 
-import com.fw199.openapi.model.WxstoreDfLogisticsOnline200Response;
-import com.fw199.openapi.model.WxstoreDfSupplyProductList200Response;
 import com.fw199.openapi.model.WxstoreLogisticsOnline200Response;
+import com.fw199.openapi.model.WxstoreOrderDetail200Response;
 import com.fw199.openapi.model.WxstoreOrderList200Response;
+import com.fw199.openapi.model.WxstoreProductDetail200Response;
+import com.fw199.openapi.model.WxstoreProductList200Response;
 
 import java.lang.reflect.Type;
 import java.util.ArrayList;
@@ -377,7 +378,7 @@ public class WxstoreOrderApi {
      * @param orderId 订单号 (optional)
      * @param sellerNick 微信小店店铺 ownerId / username (optional)
      * @param sysid 550 微信小店订单宝；551 微信小店供货商代发 (optional)
-     * @return WxstoreDfLogisticsOnline200Response
+     * @return WxstoreOrderDetail200Response
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -387,8 +388,8 @@ public class WxstoreOrderApi {
         <tr><td> 0 </td><td>  </td><td>  -  </td></tr>
      </table>
      */
-    public WxstoreDfLogisticsOnline200Response wxstoreOrderDetail(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nullable String orderId, @jakarta.annotation.Nullable String sellerNick, @jakarta.annotation.Nullable String sysid) throws ApiException {
-        ApiResponse<WxstoreDfLogisticsOnline200Response> localVarResp = wxstoreOrderDetailWithHttpInfo(appid, sign, timestamp, orderId, sellerNick, sysid);
+    public WxstoreOrderDetail200Response wxstoreOrderDetail(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nullable String orderId, @jakarta.annotation.Nullable String sellerNick, @jakarta.annotation.Nullable String sysid) throws ApiException {
+        ApiResponse<WxstoreOrderDetail200Response> localVarResp = wxstoreOrderDetailWithHttpInfo(appid, sign, timestamp, orderId, sellerNick, sysid);
         return localVarResp.getData();
     }
 
@@ -401,7 +402,7 @@ public class WxstoreOrderApi {
      * @param orderId 订单号 (optional)
      * @param sellerNick 微信小店店铺 ownerId / username (optional)
      * @param sysid 550 微信小店订单宝；551 微信小店供货商代发 (optional)
-     * @return ApiResponse&lt;WxstoreDfLogisticsOnline200Response&gt;
+     * @return ApiResponse&lt;WxstoreOrderDetail200Response&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -411,9 +412,9 @@ public class WxstoreOrderApi {
         <tr><td> 0 </td><td>  </td><td>  -  </td></tr>
      </table>
      */
-    public ApiResponse<WxstoreDfLogisticsOnline200Response> wxstoreOrderDetailWithHttpInfo(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nullable String orderId, @jakarta.annotation.Nullable String sellerNick, @jakarta.annotation.Nullable String sysid) throws ApiException {
+    public ApiResponse<WxstoreOrderDetail200Response> wxstoreOrderDetailWithHttpInfo(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nullable String orderId, @jakarta.annotation.Nullable String sellerNick, @jakarta.annotation.Nullable String sysid) throws ApiException {
         okhttp3.Call localVarCall = wxstoreOrderDetailValidateBeforeCall(appid, sign, timestamp, orderId, sellerNick, sysid, null);
-        Type localVarReturnType = new TypeToken<WxstoreDfLogisticsOnline200Response>(){}.getType();
+        Type localVarReturnType = new TypeToken<WxstoreOrderDetail200Response>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
@@ -437,10 +438,10 @@ public class WxstoreOrderApi {
         <tr><td> 0 </td><td>  </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call wxstoreOrderDetailAsync(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nullable String orderId, @jakarta.annotation.Nullable String sellerNick, @jakarta.annotation.Nullable String sysid, final ApiCallback<WxstoreDfLogisticsOnline200Response> _callback) throws ApiException {
+    public okhttp3.Call wxstoreOrderDetailAsync(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nullable String orderId, @jakarta.annotation.Nullable String sellerNick, @jakarta.annotation.Nullable String sysid, final ApiCallback<WxstoreOrderDetail200Response> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = wxstoreOrderDetailValidateBeforeCall(appid, sign, timestamp, orderId, sellerNick, sysid, _callback);
-        Type localVarReturnType = new TypeToken<WxstoreDfLogisticsOnline200Response>(){}.getType();
+        Type localVarReturnType = new TypeToken<WxstoreOrderDetail200Response>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
@@ -785,7 +786,7 @@ public class WxstoreOrderApi {
      * @param productId 商品 ID，多个用英文逗号分隔，最多 50 个 (optional)
      * @param sellerNick 微信小店店铺 ownerId / username (optional)
      * @param sysid 550 微信小店订单宝；551 微信小店供货商代发 (optional)
-     * @return WxstoreDfLogisticsOnline200Response
+     * @return WxstoreProductDetail200Response
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -795,8 +796,8 @@ public class WxstoreOrderApi {
         <tr><td> 0 </td><td>  </td><td>  -  </td></tr>
      </table>
      */
-    public WxstoreDfLogisticsOnline200Response wxstoreProductDetail(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nullable String dataType, @jakarta.annotation.Nullable String productId, @jakarta.annotation.Nullable String sellerNick, @jakarta.annotation.Nullable String sysid) throws ApiException {
-        ApiResponse<WxstoreDfLogisticsOnline200Response> localVarResp = wxstoreProductDetailWithHttpInfo(appid, sign, timestamp, dataType, productId, sellerNick, sysid);
+    public WxstoreProductDetail200Response wxstoreProductDetail(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nullable String dataType, @jakarta.annotation.Nullable String productId, @jakarta.annotation.Nullable String sellerNick, @jakarta.annotation.Nullable String sysid) throws ApiException {
+        ApiResponse<WxstoreProductDetail200Response> localVarResp = wxstoreProductDetailWithHttpInfo(appid, sign, timestamp, dataType, productId, sellerNick, sysid);
         return localVarResp.getData();
     }
 
@@ -810,7 +811,7 @@ public class WxstoreOrderApi {
      * @param productId 商品 ID，多个用英文逗号分隔，最多 50 个 (optional)
      * @param sellerNick 微信小店店铺 ownerId / username (optional)
      * @param sysid 550 微信小店订单宝；551 微信小店供货商代发 (optional)
-     * @return ApiResponse&lt;WxstoreDfLogisticsOnline200Response&gt;
+     * @return ApiResponse&lt;WxstoreProductDetail200Response&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -820,9 +821,9 @@ public class WxstoreOrderApi {
         <tr><td> 0 </td><td>  </td><td>  -  </td></tr>
      </table>
      */
-    public ApiResponse<WxstoreDfLogisticsOnline200Response> wxstoreProductDetailWithHttpInfo(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nullable String dataType, @jakarta.annotation.Nullable String productId, @jakarta.annotation.Nullable String sellerNick, @jakarta.annotation.Nullable String sysid) throws ApiException {
+    public ApiResponse<WxstoreProductDetail200Response> wxstoreProductDetailWithHttpInfo(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nullable String dataType, @jakarta.annotation.Nullable String productId, @jakarta.annotation.Nullable String sellerNick, @jakarta.annotation.Nullable String sysid) throws ApiException {
         okhttp3.Call localVarCall = wxstoreProductDetailValidateBeforeCall(appid, sign, timestamp, dataType, productId, sellerNick, sysid, null);
-        Type localVarReturnType = new TypeToken<WxstoreDfLogisticsOnline200Response>(){}.getType();
+        Type localVarReturnType = new TypeToken<WxstoreProductDetail200Response>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
@@ -847,10 +848,10 @@ public class WxstoreOrderApi {
         <tr><td> 0 </td><td>  </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call wxstoreProductDetailAsync(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nullable String dataType, @jakarta.annotation.Nullable String productId, @jakarta.annotation.Nullable String sellerNick, @jakarta.annotation.Nullable String sysid, final ApiCallback<WxstoreDfLogisticsOnline200Response> _callback) throws ApiException {
+    public okhttp3.Call wxstoreProductDetailAsync(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nullable String dataType, @jakarta.annotation.Nullable String productId, @jakarta.annotation.Nullable String sellerNick, @jakarta.annotation.Nullable String sysid, final ApiCallback<WxstoreProductDetail200Response> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = wxstoreProductDetailValidateBeforeCall(appid, sign, timestamp, dataType, productId, sellerNick, sysid, _callback);
-        Type localVarReturnType = new TypeToken<WxstoreDfLogisticsOnline200Response>(){}.getType();
+        Type localVarReturnType = new TypeToken<WxstoreProductDetail200Response>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
@@ -984,7 +985,7 @@ public class WxstoreOrderApi {
      * @param sellerNick 微信小店店铺 ownerId / username (optional)
      * @param status 商品状态，不传拉全部；0 初始值，5 上架，6 回收站，11 下架 (optional)
      * @param sysid 550 微信小店订单宝；551 微信小店供货商代发 (optional)
-     * @return WxstoreDfSupplyProductList200Response
+     * @return WxstoreProductList200Response
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -994,8 +995,8 @@ public class WxstoreOrderApi {
         <tr><td> 0 </td><td>  </td><td>  -  </td></tr>
      </table>
      */
-    public WxstoreDfSupplyProductList200Response wxstoreProductList(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nullable String nextKey, @jakarta.annotation.Nullable String pageSize, @jakarta.annotation.Nullable String sellerNick, @jakarta.annotation.Nullable String status, @jakarta.annotation.Nullable String sysid) throws ApiException {
-        ApiResponse<WxstoreDfSupplyProductList200Response> localVarResp = wxstoreProductListWithHttpInfo(appid, sign, timestamp, nextKey, pageSize, sellerNick, status, sysid);
+    public WxstoreProductList200Response wxstoreProductList(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nullable String nextKey, @jakarta.annotation.Nullable String pageSize, @jakarta.annotation.Nullable String sellerNick, @jakarta.annotation.Nullable String status, @jakarta.annotation.Nullable String sysid) throws ApiException {
+        ApiResponse<WxstoreProductList200Response> localVarResp = wxstoreProductListWithHttpInfo(appid, sign, timestamp, nextKey, pageSize, sellerNick, status, sysid);
         return localVarResp.getData();
     }
 
@@ -1010,7 +1011,7 @@ public class WxstoreOrderApi {
      * @param sellerNick 微信小店店铺 ownerId / username (optional)
      * @param status 商品状态，不传拉全部；0 初始值，5 上架，6 回收站，11 下架 (optional)
      * @param sysid 550 微信小店订单宝；551 微信小店供货商代发 (optional)
-     * @return ApiResponse&lt;WxstoreDfSupplyProductList200Response&gt;
+     * @return ApiResponse&lt;WxstoreProductList200Response&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -1020,9 +1021,9 @@ public class WxstoreOrderApi {
         <tr><td> 0 </td><td>  </td><td>  -  </td></tr>
      </table>
      */
-    public ApiResponse<WxstoreDfSupplyProductList200Response> wxstoreProductListWithHttpInfo(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nullable String nextKey, @jakarta.annotation.Nullable String pageSize, @jakarta.annotation.Nullable String sellerNick, @jakarta.annotation.Nullable String status, @jakarta.annotation.Nullable String sysid) throws ApiException {
+    public ApiResponse<WxstoreProductList200Response> wxstoreProductListWithHttpInfo(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nullable String nextKey, @jakarta.annotation.Nullable String pageSize, @jakarta.annotation.Nullable String sellerNick, @jakarta.annotation.Nullable String status, @jakarta.annotation.Nullable String sysid) throws ApiException {
         okhttp3.Call localVarCall = wxstoreProductListValidateBeforeCall(appid, sign, timestamp, nextKey, pageSize, sellerNick, status, sysid, null);
-        Type localVarReturnType = new TypeToken<WxstoreDfSupplyProductList200Response>(){}.getType();
+        Type localVarReturnType = new TypeToken<WxstoreProductList200Response>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
@@ -1048,10 +1049,10 @@ public class WxstoreOrderApi {
         <tr><td> 0 </td><td>  </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call wxstoreProductListAsync(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nullable String nextKey, @jakarta.annotation.Nullable String pageSize, @jakarta.annotation.Nullable String sellerNick, @jakarta.annotation.Nullable String status, @jakarta.annotation.Nullable String sysid, final ApiCallback<WxstoreDfSupplyProductList200Response> _callback) throws ApiException {
+    public okhttp3.Call wxstoreProductListAsync(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nullable String nextKey, @jakarta.annotation.Nullable String pageSize, @jakarta.annotation.Nullable String sellerNick, @jakarta.annotation.Nullable String status, @jakarta.annotation.Nullable String sysid, final ApiCallback<WxstoreProductList200Response> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = wxstoreProductListValidateBeforeCall(appid, sign, timestamp, nextKey, pageSize, sellerNick, status, sysid, _callback);
-        Type localVarReturnType = new TypeToken<WxstoreDfSupplyProductList200Response>(){}.getType();
+        Type localVarReturnType = new TypeToken<WxstoreProductList200Response>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
