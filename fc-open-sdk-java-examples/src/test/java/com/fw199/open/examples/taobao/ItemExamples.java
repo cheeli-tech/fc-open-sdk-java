@@ -4,6 +4,8 @@ import com.fw199.open.examples.ExampleConfig;
 import com.fw199.open.kernel.OpenApiClients;
 import com.fw199.open.kernel.SignedForm;
 import com.fw199.openapi.ApiClient;
+import com.fw199.openapi.model.TaobaoItemQuantityUpdate200Response;
+import com.fw199.openapi.model.TaobaoItemQuantityUpdate200ResponseData;
 import com.fw199.openapi.model.TaobaoItemsOnsaleGet200Response;
 import com.fw199.openapi.model.TaobaoItemsOnsaleGet200ResponseData;
 import com.fw199.openapi.model.TaobaoItemsOnsaleGet200ResponseDataItemsInner;
@@ -23,7 +25,8 @@ import static org.junit.jupiter.api.Assertions.assertNotNull;
  * <p>
  * 配置 {@code local.properties}：{@code FC_APP_ID} / {@code FC_APP_SECRET}。
  * 签名字段必须与实际上送字段一致（不要签了却传 null）；空的 q / cid / seller_cids 不传。
- * 对照 HTTP：{@code POST /gateway/taobao/item/getonsale}
+ * 库存修改还需 {@code FC_TB_NUM_IID}、{@code FC_TB_QUANTITY}，可选 {@code FC_TB_SKU_ID}、{@code FC_TB_TYPE}、{@code FC_TB_SYSID}。
+ * 对照 HTTP：{@code POST /gateway/taobao/item/getonsale}、{@code POST /gateway/taobao/item/updatestock}
  */
 public class ItemExamples {
 
@@ -102,5 +105,69 @@ public class ItemExamples {
                     + " num=" + first.getNum());
         }
         System.out.println("taobaoItemsOnsaleGet raw: " + client.getJSON().serialize(resp));
+    }
+
+    /**
+     * 宝贝/SKU 库存修改（{@code taobao.item.quantity.update}）。
+     * <p>
+     * 成功会真实改库存，请只对测试商品执行。
+     */
+    @Test
+    public void taobaoItemQuantityUpdate() throws Exception {
+        String appId = ExampleConfig.value("FC_APP_ID", "");
+        String appSecret = ExampleConfig.value("FC_APP_SECRET", "");
+        Assumptions.assumeFalse(appId.isEmpty() || appSecret.isEmpty(),
+                "跳过：未配置 FC_APP_ID / FC_APP_SECRET");
+        String tbSellerNick = ExampleConfig.value("FC_TB_SELLER_NICK",
+                ExampleConfig.value("FC_SELLER_NICK", ""));
+        Assumptions.assumeFalse(tbSellerNick.isEmpty(),
+                "跳过：未配置 FC_TB_SELLER_NICK / FC_SELLER_NICK");
+        String numIid = ExampleConfig.value("FC_TB_NUM_IID", "");
+        String quantity = ExampleConfig.value("FC_TB_QUANTITY", "");
+        Assumptions.assumeFalse(numIid.isEmpty() || quantity.isEmpty(),
+                "跳过：未配置 FC_TB_NUM_IID / FC_TB_QUANTITY");
+        String sysid = ExampleConfig.value("FC_TB_SYSID", "101");
+        String skuId = ExampleConfig.value("FC_TB_SKU_ID", "");
+        String type = ExampleConfig.value("FC_TB_TYPE", "1");
+
+        Map<String, String> biz = new LinkedHashMap<String, String>();
+        biz.put("tb_seller_nick", tbSellerNick);
+        biz.put("sysid", sysid);
+        biz.put("num_iid", numIid);
+        biz.put("quantity", quantity);
+        biz.put("type", type);
+        if (!skuId.isEmpty()) {
+            biz.put("sku_id", skuId);
+        }
+        Map<String, String> form = SignedForm.build(appId, appSecret, biz);
+
+        ApiClient client = OpenApiClients.create(ExampleConfig.gateway());
+        TaobaoItemApi api = new TaobaoItemApi(client);
+
+        // 参数顺序：appid, sign, timestamp, quantity, numIid, outerId, skuId, sysid, tbSellerNick, type
+        TaobaoItemQuantityUpdate200Response resp = api.taobaoItemQuantityUpdate(
+                form.get("appid"),
+                form.get("sign"),
+                form.get("timestamp"),
+                quantity,
+                numIid,
+                null,
+                skuId.isEmpty() ? null : skuId,
+                sysid,
+                tbSellerNick,
+                type);
+
+        assertNotNull(resp);
+        assertEquals(Integer.valueOf(0), resp.getCode(),
+                "message=" + resp.getMessage()
+                        + "（请确认已开通 tb_item_update_stock，且店铺 " + tbSellerNick
+                        + " 已在 sysid=" + sysid + " 授权给当前 appid）");
+        TaobaoItemQuantityUpdate200ResponseData data = resp.getData();
+        assertNotNull(data);
+        Long num = data.getItem() == null ? null : data.getItem().getNum();
+        System.out.println("taobaoItemQuantityUpdate ok: sysid=" + sysid
+                + " num_iid=" + numIid
+                + " num=" + num);
+        System.out.println("taobaoItemQuantityUpdate raw: " + client.getJSON().serialize(resp));
     }
 }

@@ -26,6 +26,7 @@ import com.google.gson.reflect.TypeToken;
 import java.io.IOException;
 
 
+import com.fw199.openapi.model.TaobaoTradeMemoUpdate200Response;
 import com.fw199.openapi.model.TaobaoTradesSoldGet200Response;
 
 import java.lang.reflect.Type;
@@ -71,6 +72,228 @@ public class TaobaoTradeApi {
         this.localCustomBaseUrl = customBaseUrl;
     }
 
+    /**
+     * Build call for taobaoTradeMemoUpdate
+     * @param appid 合作伙伴 AppId (required)
+     * @param sign 请求签名，算法见接入指南 (required)
+     * @param timestamp Unix 时间戳（秒） (required)
+     * @param tid 淘宝交易号 (required)
+     * @param flag 卖家旗帜：0 灰 / 1 红 / 2 黄 / 3 绿 / 4 蓝 / 5 紫 (optional)
+     * @param memo 卖家交易备注，最大 1000 字节；reset&#x3D;true 时可空 (optional)
+     * @param reset 是否清空备注：true / false，默认 false (optional)
+     * @param sysid 系统 ID：默认 101 云海；另支持 104 通天快递 / 109 快乐帮手 (optional)
+     * @param tag 备注标签（部分店铺可用） (optional)
+     * @param tbSellerNick 淘宝店铺 nick (optional)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> 业务响应（HTTP 200，以 code 判断成败） </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td>  </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call taobaoTradeMemoUpdateCall(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nonnull String tid, @jakarta.annotation.Nullable String flag, @jakarta.annotation.Nullable String memo, @jakarta.annotation.Nullable String reset, @jakarta.annotation.Nullable String sysid, @jakarta.annotation.Nullable String tag, @jakarta.annotation.Nullable String tbSellerNick, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/taobao/order/updatememo";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        if (appid != null) {
+            localVarFormParams.put("appid", appid);
+        }
+
+        if (sign != null) {
+            localVarFormParams.put("sign", sign);
+        }
+
+        if (timestamp != null) {
+            localVarFormParams.put("timestamp", timestamp);
+        }
+
+        if (flag != null) {
+            localVarFormParams.put("flag", flag);
+        }
+
+        if (memo != null) {
+            localVarFormParams.put("memo", memo);
+        }
+
+        if (reset != null) {
+            localVarFormParams.put("reset", reset);
+        }
+
+        if (sysid != null) {
+            localVarFormParams.put("sysid", sysid);
+        }
+
+        if (tag != null) {
+            localVarFormParams.put("tag", tag);
+        }
+
+        if (tbSellerNick != null) {
+            localVarFormParams.put("tb_seller_nick", tbSellerNick);
+        }
+
+        if (tid != null) {
+            localVarFormParams.put("tid", tid);
+        }
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/x-www-form-urlencoded"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call taobaoTradeMemoUpdateValidateBeforeCall(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nonnull String tid, @jakarta.annotation.Nullable String flag, @jakarta.annotation.Nullable String memo, @jakarta.annotation.Nullable String reset, @jakarta.annotation.Nullable String sysid, @jakarta.annotation.Nullable String tag, @jakarta.annotation.Nullable String tbSellerNick, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'appid' is set
+        if (appid == null) {
+            throw new ApiException("Missing the required parameter 'appid' when calling taobaoTradeMemoUpdate(Async)");
+        }
+
+        // verify the required parameter 'sign' is set
+        if (sign == null) {
+            throw new ApiException("Missing the required parameter 'sign' when calling taobaoTradeMemoUpdate(Async)");
+        }
+
+        // verify the required parameter 'timestamp' is set
+        if (timestamp == null) {
+            throw new ApiException("Missing the required parameter 'timestamp' when calling taobaoTradeMemoUpdate(Async)");
+        }
+
+        // verify the required parameter 'tid' is set
+        if (tid == null) {
+            throw new ApiException("Missing the required parameter 'tid' when calling taobaoTradeMemoUpdate(Async)");
+        }
+
+        return taobaoTradeMemoUpdateCall(appid, sign, timestamp, tid, flag, memo, reset, sysid, tag, tbSellerNick, _callback);
+
+    }
+
+    /**
+     * 修改交易备注
+     * 调用淘宝 &#x60;taobao.trade.memo.update&#x60;，修改或新增卖家交易备注，并可同时改卖家旗帜。可重复调用。  - **sysid**：默认 &#x60;101&#x60; 云海；另支持 &#x60;104&#x60; 通天快递 / &#x60;109&#x60; 快乐帮手 - **tid** 必填；**memo** 最长 1000 字节；**flag** 为 0 灰 / 1 红 / 2 黄 / 3 绿 / 4 蓝 / 5 紫 - **reset**：&#x60;true&#x60; 时清空备注；默认 &#x60;false&#x60; - 权限标识：&#x60;tb_trade_memo_update&#x60; - &#x60;109&#x60;/&#x60;104&#x60; 成功时 &#x60;data.trade&#x60; 含 &#x60;tid&#x60;、&#x60;modified&#x60;；&#x60;101&#x60; 可能返回淘宝 TOP 原文 &#x60;trade_memo_update_response&#x60;  详细说明见 [淘宝开放平台 · 修改交易备注](https://open.taobao.com/api.htm?docId&#x3D;49&amp;docType&#x3D;2)。
+     * @param appid 合作伙伴 AppId (required)
+     * @param sign 请求签名，算法见接入指南 (required)
+     * @param timestamp Unix 时间戳（秒） (required)
+     * @param tid 淘宝交易号 (required)
+     * @param flag 卖家旗帜：0 灰 / 1 红 / 2 黄 / 3 绿 / 4 蓝 / 5 紫 (optional)
+     * @param memo 卖家交易备注，最大 1000 字节；reset&#x3D;true 时可空 (optional)
+     * @param reset 是否清空备注：true / false，默认 false (optional)
+     * @param sysid 系统 ID：默认 101 云海；另支持 104 通天快递 / 109 快乐帮手 (optional)
+     * @param tag 备注标签（部分店铺可用） (optional)
+     * @param tbSellerNick 淘宝店铺 nick (optional)
+     * @return TaobaoTradeMemoUpdate200Response
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> 业务响应（HTTP 200，以 code 判断成败） </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td>  </td><td>  -  </td></tr>
+     </table>
+     */
+    public TaobaoTradeMemoUpdate200Response taobaoTradeMemoUpdate(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nonnull String tid, @jakarta.annotation.Nullable String flag, @jakarta.annotation.Nullable String memo, @jakarta.annotation.Nullable String reset, @jakarta.annotation.Nullable String sysid, @jakarta.annotation.Nullable String tag, @jakarta.annotation.Nullable String tbSellerNick) throws ApiException {
+        ApiResponse<TaobaoTradeMemoUpdate200Response> localVarResp = taobaoTradeMemoUpdateWithHttpInfo(appid, sign, timestamp, tid, flag, memo, reset, sysid, tag, tbSellerNick);
+        return localVarResp.getData();
+    }
+
+    /**
+     * 修改交易备注
+     * 调用淘宝 &#x60;taobao.trade.memo.update&#x60;，修改或新增卖家交易备注，并可同时改卖家旗帜。可重复调用。  - **sysid**：默认 &#x60;101&#x60; 云海；另支持 &#x60;104&#x60; 通天快递 / &#x60;109&#x60; 快乐帮手 - **tid** 必填；**memo** 最长 1000 字节；**flag** 为 0 灰 / 1 红 / 2 黄 / 3 绿 / 4 蓝 / 5 紫 - **reset**：&#x60;true&#x60; 时清空备注；默认 &#x60;false&#x60; - 权限标识：&#x60;tb_trade_memo_update&#x60; - &#x60;109&#x60;/&#x60;104&#x60; 成功时 &#x60;data.trade&#x60; 含 &#x60;tid&#x60;、&#x60;modified&#x60;；&#x60;101&#x60; 可能返回淘宝 TOP 原文 &#x60;trade_memo_update_response&#x60;  详细说明见 [淘宝开放平台 · 修改交易备注](https://open.taobao.com/api.htm?docId&#x3D;49&amp;docType&#x3D;2)。
+     * @param appid 合作伙伴 AppId (required)
+     * @param sign 请求签名，算法见接入指南 (required)
+     * @param timestamp Unix 时间戳（秒） (required)
+     * @param tid 淘宝交易号 (required)
+     * @param flag 卖家旗帜：0 灰 / 1 红 / 2 黄 / 3 绿 / 4 蓝 / 5 紫 (optional)
+     * @param memo 卖家交易备注，最大 1000 字节；reset&#x3D;true 时可空 (optional)
+     * @param reset 是否清空备注：true / false，默认 false (optional)
+     * @param sysid 系统 ID：默认 101 云海；另支持 104 通天快递 / 109 快乐帮手 (optional)
+     * @param tag 备注标签（部分店铺可用） (optional)
+     * @param tbSellerNick 淘宝店铺 nick (optional)
+     * @return ApiResponse&lt;TaobaoTradeMemoUpdate200Response&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> 业务响应（HTTP 200，以 code 判断成败） </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td>  </td><td>  -  </td></tr>
+     </table>
+     */
+    public ApiResponse<TaobaoTradeMemoUpdate200Response> taobaoTradeMemoUpdateWithHttpInfo(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nonnull String tid, @jakarta.annotation.Nullable String flag, @jakarta.annotation.Nullable String memo, @jakarta.annotation.Nullable String reset, @jakarta.annotation.Nullable String sysid, @jakarta.annotation.Nullable String tag, @jakarta.annotation.Nullable String tbSellerNick) throws ApiException {
+        okhttp3.Call localVarCall = taobaoTradeMemoUpdateValidateBeforeCall(appid, sign, timestamp, tid, flag, memo, reset, sysid, tag, tbSellerNick, null);
+        Type localVarReturnType = new TypeToken<TaobaoTradeMemoUpdate200Response>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * 修改交易备注 (asynchronously)
+     * 调用淘宝 &#x60;taobao.trade.memo.update&#x60;，修改或新增卖家交易备注，并可同时改卖家旗帜。可重复调用。  - **sysid**：默认 &#x60;101&#x60; 云海；另支持 &#x60;104&#x60; 通天快递 / &#x60;109&#x60; 快乐帮手 - **tid** 必填；**memo** 最长 1000 字节；**flag** 为 0 灰 / 1 红 / 2 黄 / 3 绿 / 4 蓝 / 5 紫 - **reset**：&#x60;true&#x60; 时清空备注；默认 &#x60;false&#x60; - 权限标识：&#x60;tb_trade_memo_update&#x60; - &#x60;109&#x60;/&#x60;104&#x60; 成功时 &#x60;data.trade&#x60; 含 &#x60;tid&#x60;、&#x60;modified&#x60;；&#x60;101&#x60; 可能返回淘宝 TOP 原文 &#x60;trade_memo_update_response&#x60;  详细说明见 [淘宝开放平台 · 修改交易备注](https://open.taobao.com/api.htm?docId&#x3D;49&amp;docType&#x3D;2)。
+     * @param appid 合作伙伴 AppId (required)
+     * @param sign 请求签名，算法见接入指南 (required)
+     * @param timestamp Unix 时间戳（秒） (required)
+     * @param tid 淘宝交易号 (required)
+     * @param flag 卖家旗帜：0 灰 / 1 红 / 2 黄 / 3 绿 / 4 蓝 / 5 紫 (optional)
+     * @param memo 卖家交易备注，最大 1000 字节；reset&#x3D;true 时可空 (optional)
+     * @param reset 是否清空备注：true / false，默认 false (optional)
+     * @param sysid 系统 ID：默认 101 云海；另支持 104 通天快递 / 109 快乐帮手 (optional)
+     * @param tag 备注标签（部分店铺可用） (optional)
+     * @param tbSellerNick 淘宝店铺 nick (optional)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> 业务响应（HTTP 200，以 code 判断成败） </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td>  </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call taobaoTradeMemoUpdateAsync(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nonnull String tid, @jakarta.annotation.Nullable String flag, @jakarta.annotation.Nullable String memo, @jakarta.annotation.Nullable String reset, @jakarta.annotation.Nullable String sysid, @jakarta.annotation.Nullable String tag, @jakarta.annotation.Nullable String tbSellerNick, final ApiCallback<TaobaoTradeMemoUpdate200Response> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = taobaoTradeMemoUpdateValidateBeforeCall(appid, sign, timestamp, tid, flag, memo, reset, sysid, tag, tbSellerNick, _callback);
+        Type localVarReturnType = new TypeToken<TaobaoTradeMemoUpdate200Response>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
     /**
      * Build call for taobaoTradesSoldGet
      * @param appid 合作伙伴 AppId (required)

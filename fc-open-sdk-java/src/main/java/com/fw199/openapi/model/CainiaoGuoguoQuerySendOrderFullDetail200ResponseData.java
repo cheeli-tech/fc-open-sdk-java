@@ -14,9 +14,6 @@
 package com.fw199.openapi.model;
 
 import java.util.Objects;
-import com.fw199.openapi.model.CainiaoGuoguoQuerySendOrderFullDetail200ResponseDataCourierInfo;
-import com.fw199.openapi.model.CainiaoGuoguoQuerySendOrderFullDetail200ResponseDataPackageInfo;
-import com.fw199.openapi.model.CainiaoGuoguoQuerySendOrderFullDetail200ResponseDataPayInfo;
 import com.fw199.openapi.model.CainiaoGuoguoQuerySendOrderFullDetail200ResponseDataReceiverInfo;
 import com.fw199.openapi.model.CainiaoGuoguoQuerySendOrderFullDetail200ResponseDataSenderInfo;
 import com.google.gson.TypeAdapter;
@@ -55,78 +52,236 @@ import com.fw199.openapi.JSON;
  */
 @jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.22.0")
 public class CainiaoGuoguoQuerySendOrderFullDetail200ResponseData {
-  public static final String SERIALIZED_NAME_APPOINT_GOT_END_TIME = "appointGotEndTime";
+  public static final String SERIALIZED_NAME_ACTUAL_VOLUME = "actual_volume";
+  @SerializedName(SERIALIZED_NAME_ACTUAL_VOLUME)
+  @jakarta.annotation.Nullable
+  private Long actualVolume;
+
+  public static final String SERIALIZED_NAME_ACTUAL_WEIGHT = "actual_weight";
+  @SerializedName(SERIALIZED_NAME_ACTUAL_WEIGHT)
+  @jakarta.annotation.Nullable
+  private Long actualWeight;
+
+  public static final String SERIALIZED_NAME_APPOINT_GOT_END_TIME = "appoint_got_end_time";
   @SerializedName(SERIALIZED_NAME_APPOINT_GOT_END_TIME)
   @jakarta.annotation.Nullable
   private String appointGotEndTime;
 
-  public static final String SERIALIZED_NAME_APPOINT_GOT_START_TIME = "appointGotStartTime";
+  public static final String SERIALIZED_NAME_APPOINT_GOT_START_TIME = "appoint_got_start_time";
   @SerializedName(SERIALIZED_NAME_APPOINT_GOT_START_TIME)
   @jakarta.annotation.Nullable
   private String appointGotStartTime;
 
-  public static final String SERIALIZED_NAME_COURIER_INFO = "courierInfo";
-  @SerializedName(SERIALIZED_NAME_COURIER_INFO)
+  public static final String SERIALIZED_NAME_CHARGE_AMOUNT = "charge_amount";
+  @SerializedName(SERIALIZED_NAME_CHARGE_AMOUNT)
   @jakarta.annotation.Nullable
-  private CainiaoGuoguoQuerySendOrderFullDetail200ResponseDataCourierInfo courierInfo;
+  private Long chargeAmount;
 
-  public static final String SERIALIZED_NAME_EXPECT_GOT_DATE = "expectGotDate";
-  @SerializedName(SERIALIZED_NAME_EXPECT_GOT_DATE)
+  public static final String SERIALIZED_NAME_CHECK_PACKAGE_CODE = "check_package_code";
+  @SerializedName(SERIALIZED_NAME_CHECK_PACKAGE_CODE)
   @jakarta.annotation.Nullable
-  private String expectGotDate;
+  private String checkPackageCode;
 
-  public static final String SERIALIZED_NAME_EXTERNAL_USER_ID = "externalUserId";
+  public static final String SERIALIZED_NAME_CONTINUED_HEAVY = "continued_heavy";
+  @SerializedName(SERIALIZED_NAME_CONTINUED_HEAVY)
+  @jakarta.annotation.Nullable
+  private Long continuedHeavy;
+
+  public static final String SERIALIZED_NAME_CONTINUED_HEAVY_PRICE = "continued_heavy_price";
+  @SerializedName(SERIALIZED_NAME_CONTINUED_HEAVY_PRICE)
+  @jakarta.annotation.Nullable
+  private Long continuedHeavyPrice;
+
+  public static final String SERIALIZED_NAME_CP_CODE = "cp_code";
+  @SerializedName(SERIALIZED_NAME_CP_CODE)
+  @jakarta.annotation.Nullable
+  private String cpCode;
+
+  public static final String SERIALIZED_NAME_CP_NAME = "cp_name";
+  @SerializedName(SERIALIZED_NAME_CP_NAME)
+  @jakarta.annotation.Nullable
+  private String cpName;
+
+  public static final String SERIALIZED_NAME_CREATED_AT = "created_at";
+  @SerializedName(SERIALIZED_NAME_CREATED_AT)
+  @jakarta.annotation.Nullable
+  private String createdAt;
+
+  public static final String SERIALIZED_NAME_ESTIMATE_PRICE = "estimate_price";
+  @SerializedName(SERIALIZED_NAME_ESTIMATE_PRICE)
+  @jakarta.annotation.Nullable
+  private Long estimatePrice;
+
+  public static final String SERIALIZED_NAME_EXTERNAL_USER_ID = "external_user_id";
   @SerializedName(SERIALIZED_NAME_EXTERNAL_USER_ID)
   @jakarta.annotation.Nullable
   private String externalUserId;
 
-  public static final String SERIALIZED_NAME_EXTERNAL_USER_MOBILE = "externalUserMobile";
+  public static final String SERIALIZED_NAME_EXTERNAL_USER_MOBILE = "external_user_mobile";
   @SerializedName(SERIALIZED_NAME_EXTERNAL_USER_MOBILE)
   @jakarta.annotation.Nullable
   private String externalUserMobile;
 
-  public static final String SERIALIZED_NAME_GOT_CODE = "gotCode";
+  public static final String SERIALIZED_NAME_FC_ORDER_NO = "fc_order_no";
+  @SerializedName(SERIALIZED_NAME_FC_ORDER_NO)
+  @jakarta.annotation.Nullable
+  private String fcOrderNo;
+
+  public static final String SERIALIZED_NAME_FREIGHT_AMOUNT = "freight_amount";
+  @SerializedName(SERIALIZED_NAME_FREIGHT_AMOUNT)
+  @jakarta.annotation.Nullable
+  private Long freightAmount;
+
+  public static final String SERIALIZED_NAME_GOT_CODE = "got_code";
   @SerializedName(SERIALIZED_NAME_GOT_CODE)
   @jakarta.annotation.Nullable
   private String gotCode;
 
-  public static final String SERIALIZED_NAME_ORDER_CREATE_TIME = "orderCreateTime";
-  @SerializedName(SERIALIZED_NAME_ORDER_CREATE_TIME)
+  public static final String SERIALIZED_NAME_INSURANCE_FEE = "insurance_fee";
+  @SerializedName(SERIALIZED_NAME_INSURANCE_FEE)
   @jakarta.annotation.Nullable
-  private String orderCreateTime;
+  private Long insuranceFee;
 
-  public static final String SERIALIZED_NAME_ORDER_STATUS_CODE = "orderStatusCode";
-  @SerializedName(SERIALIZED_NAME_ORDER_STATUS_CODE)
+  public static final String SERIALIZED_NAME_INSURANCE_VALUE = "insurance_value";
+  @SerializedName(SERIALIZED_NAME_INSURANCE_VALUE)
   @jakarta.annotation.Nullable
-  private String orderStatusCode;
+  private Long insuranceValue;
 
-  public static final String SERIALIZED_NAME_ORDER_STATUS_DESC = "orderStatusDesc";
+  public static final String SERIALIZED_NAME_ITEM_ID = "item_id";
+  @SerializedName(SERIALIZED_NAME_ITEM_ID)
+  @jakarta.annotation.Nullable
+  private Long itemId;
+
+  public static final String SERIALIZED_NAME_ITEM_TITLE = "item_title";
+  @SerializedName(SERIALIZED_NAME_ITEM_TITLE)
+  @jakarta.annotation.Nullable
+  private String itemTitle;
+
+  public static final String SERIALIZED_NAME_ITEM_TYPE = "item_type";
+  @SerializedName(SERIALIZED_NAME_ITEM_TYPE)
+  @jakarta.annotation.Nullable
+  private String itemType;
+
+  public static final String SERIALIZED_NAME_ITEM_VERSION = "item_version";
+  @SerializedName(SERIALIZED_NAME_ITEM_VERSION)
+  @jakarta.annotation.Nullable
+  private Integer itemVersion;
+
+  public static final String SERIALIZED_NAME_MAIL_NO = "mail_no";
+  @SerializedName(SERIALIZED_NAME_MAIL_NO)
+  @jakarta.annotation.Nullable
+  private String mailNo;
+
+  public static final String SERIALIZED_NAME_ORDER_STATUS = "order_status";
+  @SerializedName(SERIALIZED_NAME_ORDER_STATUS)
+  @jakarta.annotation.Nullable
+  private String orderStatus;
+
+  public static final String SERIALIZED_NAME_ORDER_STATUS_DESC = "order_status_desc";
   @SerializedName(SERIALIZED_NAME_ORDER_STATUS_DESC)
   @jakarta.annotation.Nullable
   private String orderStatusDesc;
 
-  public static final String SERIALIZED_NAME_PACKAGE_INFO = "packageInfo";
-  @SerializedName(SERIALIZED_NAME_PACKAGE_INFO)
+  public static final String SERIALIZED_NAME_OUT_ORDER_NO = "out_order_no";
+  @SerializedName(SERIALIZED_NAME_OUT_ORDER_NO)
   @jakarta.annotation.Nullable
-  private CainiaoGuoguoQuerySendOrderFullDetail200ResponseDataPackageInfo packageInfo;
+  private String outOrderNo;
 
-  public static final String SERIALIZED_NAME_PAY_INFO = "payInfo";
-  @SerializedName(SERIALIZED_NAME_PAY_INFO)
+  public static final String SERIALIZED_NAME_PACKAGE_FEE = "package_fee";
+  @SerializedName(SERIALIZED_NAME_PACKAGE_FEE)
   @jakarta.annotation.Nullable
-  private CainiaoGuoguoQuerySendOrderFullDetail200ResponseDataPayInfo payInfo;
+  private Long packageFee;
 
-  public static final String SERIALIZED_NAME_RECEIVER_INFO = "receiverInfo";
+  public static final String SERIALIZED_NAME_PAY_MSG = "pay_msg";
+  @SerializedName(SERIALIZED_NAME_PAY_MSG)
+  @jakarta.annotation.Nullable
+  private String payMsg;
+
+  public static final String SERIALIZED_NAME_PAY_STATUS = "pay_status";
+  @SerializedName(SERIALIZED_NAME_PAY_STATUS)
+  @jakarta.annotation.Nullable
+  private Integer payStatus;
+
+  public static final String SERIALIZED_NAME_PAY_TIME = "pay_time";
+  @SerializedName(SERIALIZED_NAME_PAY_TIME)
+  @jakarta.annotation.Nullable
+  private String payTime;
+
+  public static final String SERIALIZED_NAME_RECEIVER_INFO = "receiver_info";
   @SerializedName(SERIALIZED_NAME_RECEIVER_INFO)
   @jakarta.annotation.Nullable
   private CainiaoGuoguoQuerySendOrderFullDetail200ResponseDataReceiverInfo receiverInfo;
 
-  public static final String SERIALIZED_NAME_SENDER_INFO = "senderInfo";
+  public static final String SERIALIZED_NAME_SENDER_INFO = "sender_info";
   @SerializedName(SERIALIZED_NAME_SENDER_INFO)
   @jakarta.annotation.Nullable
   private CainiaoGuoguoQuerySendOrderFullDetail200ResponseDataSenderInfo senderInfo;
 
+  public static final String SERIALIZED_NAME_START_PRICE = "start_price";
+  @SerializedName(SERIALIZED_NAME_START_PRICE)
+  @jakarta.annotation.Nullable
+  private Long startPrice;
+
+  public static final String SERIALIZED_NAME_START_WEIGHT = "start_weight";
+  @SerializedName(SERIALIZED_NAME_START_WEIGHT)
+  @jakarta.annotation.Nullable
+  private Long startWeight;
+
+  public static final String SERIALIZED_NAME_TIME_TYPE = "time_type";
+  @SerializedName(SERIALIZED_NAME_TIME_TYPE)
+  @jakarta.annotation.Nullable
+  private Integer timeType;
+
+  public static final String SERIALIZED_NAME_UPDATED_AT = "updated_at";
+  @SerializedName(SERIALIZED_NAME_UPDATED_AT)
+  @jakarta.annotation.Nullable
+  private String updatedAt;
+
+  public static final String SERIALIZED_NAME_USER_REMARK = "user_remark";
+  @SerializedName(SERIALIZED_NAME_USER_REMARK)
+  @jakarta.annotation.Nullable
+  private String userRemark;
+
   public CainiaoGuoguoQuerySendOrderFullDetail200ResponseData() {
   }
+
+  public CainiaoGuoguoQuerySendOrderFullDetail200ResponseData actualVolume(@jakarta.annotation.Nullable Long actualVolume) {
+    this.actualVolume = actualVolume;
+    return this;
+  }
+
+  /**
+   * 核价体积（立方厘米）
+   * @return actualVolume
+   */
+  @jakarta.annotation.Nullable
+  public Long getActualVolume() {
+    return actualVolume;
+  }
+
+  public void setActualVolume(@jakarta.annotation.Nullable Long actualVolume) {
+    this.actualVolume = actualVolume;
+  }
+
+
+  public CainiaoGuoguoQuerySendOrderFullDetail200ResponseData actualWeight(@jakarta.annotation.Nullable Long actualWeight) {
+    this.actualWeight = actualWeight;
+    return this;
+  }
+
+  /**
+   * 核价实重（克）
+   * @return actualWeight
+   */
+  @jakarta.annotation.Nullable
+  public Long getActualWeight() {
+    return actualWeight;
+  }
+
+  public void setActualWeight(@jakarta.annotation.Nullable Long actualWeight) {
+    this.actualWeight = actualWeight;
+  }
+
 
   public CainiaoGuoguoQuerySendOrderFullDetail200ResponseData appointGotEndTime(@jakarta.annotation.Nullable String appointGotEndTime) {
     this.appointGotEndTime = appointGotEndTime;
@@ -166,41 +321,155 @@ public class CainiaoGuoguoQuerySendOrderFullDetail200ResponseData {
   }
 
 
-  public CainiaoGuoguoQuerySendOrderFullDetail200ResponseData courierInfo(@jakarta.annotation.Nullable CainiaoGuoguoQuerySendOrderFullDetail200ResponseDataCourierInfo courierInfo) {
-    this.courierInfo = courierInfo;
+  public CainiaoGuoguoQuerySendOrderFullDetail200ResponseData chargeAmount(@jakarta.annotation.Nullable Long chargeAmount) {
+    this.chargeAmount = chargeAmount;
     return this;
   }
 
   /**
-   * Get courierInfo
-   * @return courierInfo
+   * 应付/实扣总金额（分）&#x3D; 运费 + 包装费 + 保价费
+   * @return chargeAmount
    */
   @jakarta.annotation.Nullable
-  public CainiaoGuoguoQuerySendOrderFullDetail200ResponseDataCourierInfo getCourierInfo() {
-    return courierInfo;
+  public Long getChargeAmount() {
+    return chargeAmount;
   }
 
-  public void setCourierInfo(@jakarta.annotation.Nullable CainiaoGuoguoQuerySendOrderFullDetail200ResponseDataCourierInfo courierInfo) {
-    this.courierInfo = courierInfo;
+  public void setChargeAmount(@jakarta.annotation.Nullable Long chargeAmount) {
+    this.chargeAmount = chargeAmount;
   }
 
 
-  public CainiaoGuoguoQuerySendOrderFullDetail200ResponseData expectGotDate(@jakarta.annotation.Nullable String expectGotDate) {
-    this.expectGotDate = expectGotDate;
+  public CainiaoGuoguoQuerySendOrderFullDetail200ResponseData checkPackageCode(@jakarta.annotation.Nullable String checkPackageCode) {
+    this.checkPackageCode = checkPackageCode;
     return this;
   }
 
   /**
-   * 预计揽收时间
-   * @return expectGotDate
+   * 验包码
+   * @return checkPackageCode
    */
   @jakarta.annotation.Nullable
-  public String getExpectGotDate() {
-    return expectGotDate;
+  public String getCheckPackageCode() {
+    return checkPackageCode;
   }
 
-  public void setExpectGotDate(@jakarta.annotation.Nullable String expectGotDate) {
-    this.expectGotDate = expectGotDate;
+  public void setCheckPackageCode(@jakarta.annotation.Nullable String checkPackageCode) {
+    this.checkPackageCode = checkPackageCode;
+  }
+
+
+  public CainiaoGuoguoQuerySendOrderFullDetail200ResponseData continuedHeavy(@jakarta.annotation.Nullable Long continuedHeavy) {
+    this.continuedHeavy = continuedHeavy;
+    return this;
+  }
+
+  /**
+   * 续重单位（克）
+   * @return continuedHeavy
+   */
+  @jakarta.annotation.Nullable
+  public Long getContinuedHeavy() {
+    return continuedHeavy;
+  }
+
+  public void setContinuedHeavy(@jakarta.annotation.Nullable Long continuedHeavy) {
+    this.continuedHeavy = continuedHeavy;
+  }
+
+
+  public CainiaoGuoguoQuerySendOrderFullDetail200ResponseData continuedHeavyPrice(@jakarta.annotation.Nullable Long continuedHeavyPrice) {
+    this.continuedHeavyPrice = continuedHeavyPrice;
+    return this;
+  }
+
+  /**
+   * 续重单价（分）
+   * @return continuedHeavyPrice
+   */
+  @jakarta.annotation.Nullable
+  public Long getContinuedHeavyPrice() {
+    return continuedHeavyPrice;
+  }
+
+  public void setContinuedHeavyPrice(@jakarta.annotation.Nullable Long continuedHeavyPrice) {
+    this.continuedHeavyPrice = continuedHeavyPrice;
+  }
+
+
+  public CainiaoGuoguoQuerySendOrderFullDetail200ResponseData cpCode(@jakarta.annotation.Nullable String cpCode) {
+    this.cpCode = cpCode;
+    return this;
+  }
+
+  /**
+   * 快递公司编码
+   * @return cpCode
+   */
+  @jakarta.annotation.Nullable
+  public String getCpCode() {
+    return cpCode;
+  }
+
+  public void setCpCode(@jakarta.annotation.Nullable String cpCode) {
+    this.cpCode = cpCode;
+  }
+
+
+  public CainiaoGuoguoQuerySendOrderFullDetail200ResponseData cpName(@jakarta.annotation.Nullable String cpName) {
+    this.cpName = cpName;
+    return this;
+  }
+
+  /**
+   * 快递公司名称
+   * @return cpName
+   */
+  @jakarta.annotation.Nullable
+  public String getCpName() {
+    return cpName;
+  }
+
+  public void setCpName(@jakarta.annotation.Nullable String cpName) {
+    this.cpName = cpName;
+  }
+
+
+  public CainiaoGuoguoQuerySendOrderFullDetail200ResponseData createdAt(@jakarta.annotation.Nullable String createdAt) {
+    this.createdAt = createdAt;
+    return this;
+  }
+
+  /**
+   * 创建时间，yyyy-MM-dd HH:mm:ss
+   * @return createdAt
+   */
+  @jakarta.annotation.Nullable
+  public String getCreatedAt() {
+    return createdAt;
+  }
+
+  public void setCreatedAt(@jakarta.annotation.Nullable String createdAt) {
+    this.createdAt = createdAt;
+  }
+
+
+  public CainiaoGuoguoQuerySendOrderFullDetail200ResponseData estimatePrice(@jakarta.annotation.Nullable Long estimatePrice) {
+    this.estimatePrice = estimatePrice;
+    return this;
+  }
+
+  /**
+   * 预估总价（分），已含服务费
+   * @return estimatePrice
+   */
+  @jakarta.annotation.Nullable
+  public Long getEstimatePrice() {
+    return estimatePrice;
+  }
+
+  public void setEstimatePrice(@jakarta.annotation.Nullable Long estimatePrice) {
+    this.estimatePrice = estimatePrice;
   }
 
 
@@ -242,6 +511,44 @@ public class CainiaoGuoguoQuerySendOrderFullDetail200ResponseData {
   }
 
 
+  public CainiaoGuoguoQuerySendOrderFullDetail200ResponseData fcOrderNo(@jakarta.annotation.Nullable String fcOrderNo) {
+    this.fcOrderNo = fcOrderNo;
+    return this;
+  }
+
+  /**
+   * 蜂巢单号
+   * @return fcOrderNo
+   */
+  @jakarta.annotation.Nullable
+  public String getFcOrderNo() {
+    return fcOrderNo;
+  }
+
+  public void setFcOrderNo(@jakarta.annotation.Nullable String fcOrderNo) {
+    this.fcOrderNo = fcOrderNo;
+  }
+
+
+  public CainiaoGuoguoQuerySendOrderFullDetail200ResponseData freightAmount(@jakarta.annotation.Nullable Long freightAmount) {
+    this.freightAmount = freightAmount;
+    return this;
+  }
+
+  /**
+   * 运费（分），已含服务费；未核价为 0
+   * @return freightAmount
+   */
+  @jakarta.annotation.Nullable
+  public Long getFreightAmount() {
+    return freightAmount;
+  }
+
+  public void setFreightAmount(@jakarta.annotation.Nullable Long freightAmount) {
+    this.freightAmount = freightAmount;
+  }
+
+
   public CainiaoGuoguoQuerySendOrderFullDetail200ResponseData gotCode(@jakarta.annotation.Nullable String gotCode) {
     this.gotCode = gotCode;
     return this;
@@ -261,41 +568,155 @@ public class CainiaoGuoguoQuerySendOrderFullDetail200ResponseData {
   }
 
 
-  public CainiaoGuoguoQuerySendOrderFullDetail200ResponseData orderCreateTime(@jakarta.annotation.Nullable String orderCreateTime) {
-    this.orderCreateTime = orderCreateTime;
+  public CainiaoGuoguoQuerySendOrderFullDetail200ResponseData insuranceFee(@jakarta.annotation.Nullable Long insuranceFee) {
+    this.insuranceFee = insuranceFee;
     return this;
   }
 
   /**
-   * 订单创建时间
-   * @return orderCreateTime
+   * 保价费（分），无则为 0
+   * @return insuranceFee
    */
   @jakarta.annotation.Nullable
-  public String getOrderCreateTime() {
-    return orderCreateTime;
+  public Long getInsuranceFee() {
+    return insuranceFee;
   }
 
-  public void setOrderCreateTime(@jakarta.annotation.Nullable String orderCreateTime) {
-    this.orderCreateTime = orderCreateTime;
+  public void setInsuranceFee(@jakarta.annotation.Nullable Long insuranceFee) {
+    this.insuranceFee = insuranceFee;
   }
 
 
-  public CainiaoGuoguoQuerySendOrderFullDetail200ResponseData orderStatusCode(@jakarta.annotation.Nullable String orderStatusCode) {
-    this.orderStatusCode = orderStatusCode;
+  public CainiaoGuoguoQuerySendOrderFullDetail200ResponseData insuranceValue(@jakarta.annotation.Nullable Long insuranceValue) {
+    this.insuranceValue = insuranceValue;
     return this;
   }
 
   /**
-   * 订单状态码，如 0
-   * @return orderStatusCode
+   * 保价声明价值（分），无则为 0
+   * @return insuranceValue
    */
   @jakarta.annotation.Nullable
-  public String getOrderStatusCode() {
-    return orderStatusCode;
+  public Long getInsuranceValue() {
+    return insuranceValue;
   }
 
-  public void setOrderStatusCode(@jakarta.annotation.Nullable String orderStatusCode) {
-    this.orderStatusCode = orderStatusCode;
+  public void setInsuranceValue(@jakarta.annotation.Nullable Long insuranceValue) {
+    this.insuranceValue = insuranceValue;
+  }
+
+
+  public CainiaoGuoguoQuerySendOrderFullDetail200ResponseData itemId(@jakarta.annotation.Nullable Long itemId) {
+    this.itemId = itemId;
+    return this;
+  }
+
+  /**
+   * 寄件服务编码
+   * @return itemId
+   */
+  @jakarta.annotation.Nullable
+  public Long getItemId() {
+    return itemId;
+  }
+
+  public void setItemId(@jakarta.annotation.Nullable Long itemId) {
+    this.itemId = itemId;
+  }
+
+
+  public CainiaoGuoguoQuerySendOrderFullDetail200ResponseData itemTitle(@jakarta.annotation.Nullable String itemTitle) {
+    this.itemTitle = itemTitle;
+    return this;
+  }
+
+  /**
+   * 物品标题
+   * @return itemTitle
+   */
+  @jakarta.annotation.Nullable
+  public String getItemTitle() {
+    return itemTitle;
+  }
+
+  public void setItemTitle(@jakarta.annotation.Nullable String itemTitle) {
+    this.itemTitle = itemTitle;
+  }
+
+
+  public CainiaoGuoguoQuerySendOrderFullDetail200ResponseData itemType(@jakarta.annotation.Nullable String itemType) {
+    this.itemType = itemType;
+    return this;
+  }
+
+  /**
+   * 物品类型
+   * @return itemType
+   */
+  @jakarta.annotation.Nullable
+  public String getItemType() {
+    return itemType;
+  }
+
+  public void setItemType(@jakarta.annotation.Nullable String itemType) {
+    this.itemType = itemType;
+  }
+
+
+  public CainiaoGuoguoQuerySendOrderFullDetail200ResponseData itemVersion(@jakarta.annotation.Nullable Integer itemVersion) {
+    this.itemVersion = itemVersion;
+    return this;
+  }
+
+  /**
+   * 寄件服务版本
+   * @return itemVersion
+   */
+  @jakarta.annotation.Nullable
+  public Integer getItemVersion() {
+    return itemVersion;
+  }
+
+  public void setItemVersion(@jakarta.annotation.Nullable Integer itemVersion) {
+    this.itemVersion = itemVersion;
+  }
+
+
+  public CainiaoGuoguoQuerySendOrderFullDetail200ResponseData mailNo(@jakarta.annotation.Nullable String mailNo) {
+    this.mailNo = mailNo;
+    return this;
+  }
+
+  /**
+   * 运单号
+   * @return mailNo
+   */
+  @jakarta.annotation.Nullable
+  public String getMailNo() {
+    return mailNo;
+  }
+
+  public void setMailNo(@jakarta.annotation.Nullable String mailNo) {
+    this.mailNo = mailNo;
+  }
+
+
+  public CainiaoGuoguoQuerySendOrderFullDetail200ResponseData orderStatus(@jakarta.annotation.Nullable String orderStatus) {
+    this.orderStatus = orderStatus;
+    return this;
+  }
+
+  /**
+   * 订单状态：-2 创建中，0 下单成功，20 待取件，30 已取件，40 已完结，-1 已取消
+   * @return orderStatus
+   */
+  @jakarta.annotation.Nullable
+  public String getOrderStatus() {
+    return orderStatus;
+  }
+
+  public void setOrderStatus(@jakarta.annotation.Nullable String orderStatus) {
+    this.orderStatus = orderStatus;
   }
 
 
@@ -305,7 +726,7 @@ public class CainiaoGuoguoQuerySendOrderFullDetail200ResponseData {
   }
 
   /**
-   * 订单状态描述，如 已创建订单
+   * 订单状态描述
    * @return orderStatusDesc
    */
   @jakarta.annotation.Nullable
@@ -318,41 +739,98 @@ public class CainiaoGuoguoQuerySendOrderFullDetail200ResponseData {
   }
 
 
-  public CainiaoGuoguoQuerySendOrderFullDetail200ResponseData packageInfo(@jakarta.annotation.Nullable CainiaoGuoguoQuerySendOrderFullDetail200ResponseDataPackageInfo packageInfo) {
-    this.packageInfo = packageInfo;
+  public CainiaoGuoguoQuerySendOrderFullDetail200ResponseData outOrderNo(@jakarta.annotation.Nullable String outOrderNo) {
+    this.outOrderNo = outOrderNo;
     return this;
   }
 
   /**
-   * Get packageInfo
-   * @return packageInfo
+   * 开发者外部订单号
+   * @return outOrderNo
    */
   @jakarta.annotation.Nullable
-  public CainiaoGuoguoQuerySendOrderFullDetail200ResponseDataPackageInfo getPackageInfo() {
-    return packageInfo;
+  public String getOutOrderNo() {
+    return outOrderNo;
   }
 
-  public void setPackageInfo(@jakarta.annotation.Nullable CainiaoGuoguoQuerySendOrderFullDetail200ResponseDataPackageInfo packageInfo) {
-    this.packageInfo = packageInfo;
+  public void setOutOrderNo(@jakarta.annotation.Nullable String outOrderNo) {
+    this.outOrderNo = outOrderNo;
   }
 
 
-  public CainiaoGuoguoQuerySendOrderFullDetail200ResponseData payInfo(@jakarta.annotation.Nullable CainiaoGuoguoQuerySendOrderFullDetail200ResponseDataPayInfo payInfo) {
-    this.payInfo = payInfo;
+  public CainiaoGuoguoQuerySendOrderFullDetail200ResponseData packageFee(@jakarta.annotation.Nullable Long packageFee) {
+    this.packageFee = packageFee;
     return this;
   }
 
   /**
-   * Get payInfo
-   * @return payInfo
+   * 包装费（分），无则为 0
+   * @return packageFee
    */
   @jakarta.annotation.Nullable
-  public CainiaoGuoguoQuerySendOrderFullDetail200ResponseDataPayInfo getPayInfo() {
-    return payInfo;
+  public Long getPackageFee() {
+    return packageFee;
   }
 
-  public void setPayInfo(@jakarta.annotation.Nullable CainiaoGuoguoQuerySendOrderFullDetail200ResponseDataPayInfo payInfo) {
-    this.payInfo = payInfo;
+  public void setPackageFee(@jakarta.annotation.Nullable Long packageFee) {
+    this.packageFee = packageFee;
+  }
+
+
+  public CainiaoGuoguoQuerySendOrderFullDetail200ResponseData payMsg(@jakarta.annotation.Nullable String payMsg) {
+    this.payMsg = payMsg;
+    return this;
+  }
+
+  /**
+   * 支付说明（失败时展示原因，成功固定返回「已扣款」）
+   * @return payMsg
+   */
+  @jakarta.annotation.Nullable
+  public String getPayMsg() {
+    return payMsg;
+  }
+
+  public void setPayMsg(@jakarta.annotation.Nullable String payMsg) {
+    this.payMsg = payMsg;
+  }
+
+
+  public CainiaoGuoguoQuerySendOrderFullDetail200ResponseData payStatus(@jakarta.annotation.Nullable Integer payStatus) {
+    this.payStatus = payStatus;
+    return this;
+  }
+
+  /**
+   * 支付状态：0&#x3D;未支付，1&#x3D;已支付，2&#x3D;支付失败
+   * @return payStatus
+   */
+  @jakarta.annotation.Nullable
+  public Integer getPayStatus() {
+    return payStatus;
+  }
+
+  public void setPayStatus(@jakarta.annotation.Nullable Integer payStatus) {
+    this.payStatus = payStatus;
+  }
+
+
+  public CainiaoGuoguoQuerySendOrderFullDetail200ResponseData payTime(@jakarta.annotation.Nullable String payTime) {
+    this.payTime = payTime;
+    return this;
+  }
+
+  /**
+   * 扣款时间，yyyy-MM-dd HH:mm:ss
+   * @return payTime
+   */
+  @jakarta.annotation.Nullable
+  public String getPayTime() {
+    return payTime;
+  }
+
+  public void setPayTime(@jakarta.annotation.Nullable String payTime) {
+    this.payTime = payTime;
   }
 
 
@@ -391,6 +869,101 @@ public class CainiaoGuoguoQuerySendOrderFullDetail200ResponseData {
 
   public void setSenderInfo(@jakarta.annotation.Nullable CainiaoGuoguoQuerySendOrderFullDetail200ResponseDataSenderInfo senderInfo) {
     this.senderInfo = senderInfo;
+  }
+
+
+  public CainiaoGuoguoQuerySendOrderFullDetail200ResponseData startPrice(@jakarta.annotation.Nullable Long startPrice) {
+    this.startPrice = startPrice;
+    return this;
+  }
+
+  /**
+   * 首重价格（分），已含服务费
+   * @return startPrice
+   */
+  @jakarta.annotation.Nullable
+  public Long getStartPrice() {
+    return startPrice;
+  }
+
+  public void setStartPrice(@jakarta.annotation.Nullable Long startPrice) {
+    this.startPrice = startPrice;
+  }
+
+
+  public CainiaoGuoguoQuerySendOrderFullDetail200ResponseData startWeight(@jakarta.annotation.Nullable Long startWeight) {
+    this.startWeight = startWeight;
+    return this;
+  }
+
+  /**
+   * 首重（克）
+   * @return startWeight
+   */
+  @jakarta.annotation.Nullable
+  public Long getStartWeight() {
+    return startWeight;
+  }
+
+  public void setStartWeight(@jakarta.annotation.Nullable Long startWeight) {
+    this.startWeight = startWeight;
+  }
+
+
+  public CainiaoGuoguoQuerySendOrderFullDetail200ResponseData timeType(@jakarta.annotation.Nullable Integer timeType) {
+    this.timeType = timeType;
+    return this;
+  }
+
+  /**
+   * 时效类型：1&#x3D;实时单，2&#x3D;预约单
+   * @return timeType
+   */
+  @jakarta.annotation.Nullable
+  public Integer getTimeType() {
+    return timeType;
+  }
+
+  public void setTimeType(@jakarta.annotation.Nullable Integer timeType) {
+    this.timeType = timeType;
+  }
+
+
+  public CainiaoGuoguoQuerySendOrderFullDetail200ResponseData updatedAt(@jakarta.annotation.Nullable String updatedAt) {
+    this.updatedAt = updatedAt;
+    return this;
+  }
+
+  /**
+   * 更新时间，yyyy-MM-dd HH:mm:ss
+   * @return updatedAt
+   */
+  @jakarta.annotation.Nullable
+  public String getUpdatedAt() {
+    return updatedAt;
+  }
+
+  public void setUpdatedAt(@jakarta.annotation.Nullable String updatedAt) {
+    this.updatedAt = updatedAt;
+  }
+
+
+  public CainiaoGuoguoQuerySendOrderFullDetail200ResponseData userRemark(@jakarta.annotation.Nullable String userRemark) {
+    this.userRemark = userRemark;
+    return this;
+  }
+
+  /**
+   * 用户备注
+   * @return userRemark
+   */
+  @jakarta.annotation.Nullable
+  public String getUserRemark() {
+    return userRemark;
+  }
+
+  public void setUserRemark(@jakarta.annotation.Nullable String userRemark) {
+    this.userRemark = userRemark;
   }
 
   /**
@@ -448,46 +1021,94 @@ public class CainiaoGuoguoQuerySendOrderFullDetail200ResponseData {
       return false;
     }
     CainiaoGuoguoQuerySendOrderFullDetail200ResponseData cainiaoGuoguoQuerySendOrderFullDetail200ResponseData = (CainiaoGuoguoQuerySendOrderFullDetail200ResponseData) o;
-    return Objects.equals(this.appointGotEndTime, cainiaoGuoguoQuerySendOrderFullDetail200ResponseData.appointGotEndTime) &&
+    return Objects.equals(this.actualVolume, cainiaoGuoguoQuerySendOrderFullDetail200ResponseData.actualVolume) &&
+        Objects.equals(this.actualWeight, cainiaoGuoguoQuerySendOrderFullDetail200ResponseData.actualWeight) &&
+        Objects.equals(this.appointGotEndTime, cainiaoGuoguoQuerySendOrderFullDetail200ResponseData.appointGotEndTime) &&
         Objects.equals(this.appointGotStartTime, cainiaoGuoguoQuerySendOrderFullDetail200ResponseData.appointGotStartTime) &&
-        Objects.equals(this.courierInfo, cainiaoGuoguoQuerySendOrderFullDetail200ResponseData.courierInfo) &&
-        Objects.equals(this.expectGotDate, cainiaoGuoguoQuerySendOrderFullDetail200ResponseData.expectGotDate) &&
+        Objects.equals(this.chargeAmount, cainiaoGuoguoQuerySendOrderFullDetail200ResponseData.chargeAmount) &&
+        Objects.equals(this.checkPackageCode, cainiaoGuoguoQuerySendOrderFullDetail200ResponseData.checkPackageCode) &&
+        Objects.equals(this.continuedHeavy, cainiaoGuoguoQuerySendOrderFullDetail200ResponseData.continuedHeavy) &&
+        Objects.equals(this.continuedHeavyPrice, cainiaoGuoguoQuerySendOrderFullDetail200ResponseData.continuedHeavyPrice) &&
+        Objects.equals(this.cpCode, cainiaoGuoguoQuerySendOrderFullDetail200ResponseData.cpCode) &&
+        Objects.equals(this.cpName, cainiaoGuoguoQuerySendOrderFullDetail200ResponseData.cpName) &&
+        Objects.equals(this.createdAt, cainiaoGuoguoQuerySendOrderFullDetail200ResponseData.createdAt) &&
+        Objects.equals(this.estimatePrice, cainiaoGuoguoQuerySendOrderFullDetail200ResponseData.estimatePrice) &&
         Objects.equals(this.externalUserId, cainiaoGuoguoQuerySendOrderFullDetail200ResponseData.externalUserId) &&
         Objects.equals(this.externalUserMobile, cainiaoGuoguoQuerySendOrderFullDetail200ResponseData.externalUserMobile) &&
+        Objects.equals(this.fcOrderNo, cainiaoGuoguoQuerySendOrderFullDetail200ResponseData.fcOrderNo) &&
+        Objects.equals(this.freightAmount, cainiaoGuoguoQuerySendOrderFullDetail200ResponseData.freightAmount) &&
         Objects.equals(this.gotCode, cainiaoGuoguoQuerySendOrderFullDetail200ResponseData.gotCode) &&
-        Objects.equals(this.orderCreateTime, cainiaoGuoguoQuerySendOrderFullDetail200ResponseData.orderCreateTime) &&
-        Objects.equals(this.orderStatusCode, cainiaoGuoguoQuerySendOrderFullDetail200ResponseData.orderStatusCode) &&
+        Objects.equals(this.insuranceFee, cainiaoGuoguoQuerySendOrderFullDetail200ResponseData.insuranceFee) &&
+        Objects.equals(this.insuranceValue, cainiaoGuoguoQuerySendOrderFullDetail200ResponseData.insuranceValue) &&
+        Objects.equals(this.itemId, cainiaoGuoguoQuerySendOrderFullDetail200ResponseData.itemId) &&
+        Objects.equals(this.itemTitle, cainiaoGuoguoQuerySendOrderFullDetail200ResponseData.itemTitle) &&
+        Objects.equals(this.itemType, cainiaoGuoguoQuerySendOrderFullDetail200ResponseData.itemType) &&
+        Objects.equals(this.itemVersion, cainiaoGuoguoQuerySendOrderFullDetail200ResponseData.itemVersion) &&
+        Objects.equals(this.mailNo, cainiaoGuoguoQuerySendOrderFullDetail200ResponseData.mailNo) &&
+        Objects.equals(this.orderStatus, cainiaoGuoguoQuerySendOrderFullDetail200ResponseData.orderStatus) &&
         Objects.equals(this.orderStatusDesc, cainiaoGuoguoQuerySendOrderFullDetail200ResponseData.orderStatusDesc) &&
-        Objects.equals(this.packageInfo, cainiaoGuoguoQuerySendOrderFullDetail200ResponseData.packageInfo) &&
-        Objects.equals(this.payInfo, cainiaoGuoguoQuerySendOrderFullDetail200ResponseData.payInfo) &&
+        Objects.equals(this.outOrderNo, cainiaoGuoguoQuerySendOrderFullDetail200ResponseData.outOrderNo) &&
+        Objects.equals(this.packageFee, cainiaoGuoguoQuerySendOrderFullDetail200ResponseData.packageFee) &&
+        Objects.equals(this.payMsg, cainiaoGuoguoQuerySendOrderFullDetail200ResponseData.payMsg) &&
+        Objects.equals(this.payStatus, cainiaoGuoguoQuerySendOrderFullDetail200ResponseData.payStatus) &&
+        Objects.equals(this.payTime, cainiaoGuoguoQuerySendOrderFullDetail200ResponseData.payTime) &&
         Objects.equals(this.receiverInfo, cainiaoGuoguoQuerySendOrderFullDetail200ResponseData.receiverInfo) &&
-        Objects.equals(this.senderInfo, cainiaoGuoguoQuerySendOrderFullDetail200ResponseData.senderInfo)&&
+        Objects.equals(this.senderInfo, cainiaoGuoguoQuerySendOrderFullDetail200ResponseData.senderInfo) &&
+        Objects.equals(this.startPrice, cainiaoGuoguoQuerySendOrderFullDetail200ResponseData.startPrice) &&
+        Objects.equals(this.startWeight, cainiaoGuoguoQuerySendOrderFullDetail200ResponseData.startWeight) &&
+        Objects.equals(this.timeType, cainiaoGuoguoQuerySendOrderFullDetail200ResponseData.timeType) &&
+        Objects.equals(this.updatedAt, cainiaoGuoguoQuerySendOrderFullDetail200ResponseData.updatedAt) &&
+        Objects.equals(this.userRemark, cainiaoGuoguoQuerySendOrderFullDetail200ResponseData.userRemark)&&
         Objects.equals(this.additionalProperties, cainiaoGuoguoQuerySendOrderFullDetail200ResponseData.additionalProperties);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(appointGotEndTime, appointGotStartTime, courierInfo, expectGotDate, externalUserId, externalUserMobile, gotCode, orderCreateTime, orderStatusCode, orderStatusDesc, packageInfo, payInfo, receiverInfo, senderInfo, additionalProperties);
+    return Objects.hash(actualVolume, actualWeight, appointGotEndTime, appointGotStartTime, chargeAmount, checkPackageCode, continuedHeavy, continuedHeavyPrice, cpCode, cpName, createdAt, estimatePrice, externalUserId, externalUserMobile, fcOrderNo, freightAmount, gotCode, insuranceFee, insuranceValue, itemId, itemTitle, itemType, itemVersion, mailNo, orderStatus, orderStatusDesc, outOrderNo, packageFee, payMsg, payStatus, payTime, receiverInfo, senderInfo, startPrice, startWeight, timeType, updatedAt, userRemark, additionalProperties);
   }
 
   @Override
   public String toString() {
     StringBuilder sb = new StringBuilder();
     sb.append("class CainiaoGuoguoQuerySendOrderFullDetail200ResponseData {\n");
+    sb.append("    actualVolume: ").append(toIndentedString(actualVolume)).append("\n");
+    sb.append("    actualWeight: ").append(toIndentedString(actualWeight)).append("\n");
     sb.append("    appointGotEndTime: ").append(toIndentedString(appointGotEndTime)).append("\n");
     sb.append("    appointGotStartTime: ").append(toIndentedString(appointGotStartTime)).append("\n");
-    sb.append("    courierInfo: ").append(toIndentedString(courierInfo)).append("\n");
-    sb.append("    expectGotDate: ").append(toIndentedString(expectGotDate)).append("\n");
+    sb.append("    chargeAmount: ").append(toIndentedString(chargeAmount)).append("\n");
+    sb.append("    checkPackageCode: ").append(toIndentedString(checkPackageCode)).append("\n");
+    sb.append("    continuedHeavy: ").append(toIndentedString(continuedHeavy)).append("\n");
+    sb.append("    continuedHeavyPrice: ").append(toIndentedString(continuedHeavyPrice)).append("\n");
+    sb.append("    cpCode: ").append(toIndentedString(cpCode)).append("\n");
+    sb.append("    cpName: ").append(toIndentedString(cpName)).append("\n");
+    sb.append("    createdAt: ").append(toIndentedString(createdAt)).append("\n");
+    sb.append("    estimatePrice: ").append(toIndentedString(estimatePrice)).append("\n");
     sb.append("    externalUserId: ").append(toIndentedString(externalUserId)).append("\n");
     sb.append("    externalUserMobile: ").append(toIndentedString(externalUserMobile)).append("\n");
+    sb.append("    fcOrderNo: ").append(toIndentedString(fcOrderNo)).append("\n");
+    sb.append("    freightAmount: ").append(toIndentedString(freightAmount)).append("\n");
     sb.append("    gotCode: ").append(toIndentedString(gotCode)).append("\n");
-    sb.append("    orderCreateTime: ").append(toIndentedString(orderCreateTime)).append("\n");
-    sb.append("    orderStatusCode: ").append(toIndentedString(orderStatusCode)).append("\n");
+    sb.append("    insuranceFee: ").append(toIndentedString(insuranceFee)).append("\n");
+    sb.append("    insuranceValue: ").append(toIndentedString(insuranceValue)).append("\n");
+    sb.append("    itemId: ").append(toIndentedString(itemId)).append("\n");
+    sb.append("    itemTitle: ").append(toIndentedString(itemTitle)).append("\n");
+    sb.append("    itemType: ").append(toIndentedString(itemType)).append("\n");
+    sb.append("    itemVersion: ").append(toIndentedString(itemVersion)).append("\n");
+    sb.append("    mailNo: ").append(toIndentedString(mailNo)).append("\n");
+    sb.append("    orderStatus: ").append(toIndentedString(orderStatus)).append("\n");
     sb.append("    orderStatusDesc: ").append(toIndentedString(orderStatusDesc)).append("\n");
-    sb.append("    packageInfo: ").append(toIndentedString(packageInfo)).append("\n");
-    sb.append("    payInfo: ").append(toIndentedString(payInfo)).append("\n");
+    sb.append("    outOrderNo: ").append(toIndentedString(outOrderNo)).append("\n");
+    sb.append("    packageFee: ").append(toIndentedString(packageFee)).append("\n");
+    sb.append("    payMsg: ").append(toIndentedString(payMsg)).append("\n");
+    sb.append("    payStatus: ").append(toIndentedString(payStatus)).append("\n");
+    sb.append("    payTime: ").append(toIndentedString(payTime)).append("\n");
     sb.append("    receiverInfo: ").append(toIndentedString(receiverInfo)).append("\n");
     sb.append("    senderInfo: ").append(toIndentedString(senderInfo)).append("\n");
+    sb.append("    startPrice: ").append(toIndentedString(startPrice)).append("\n");
+    sb.append("    startWeight: ").append(toIndentedString(startWeight)).append("\n");
+    sb.append("    timeType: ").append(toIndentedString(timeType)).append("\n");
+    sb.append("    updatedAt: ").append(toIndentedString(updatedAt)).append("\n");
+    sb.append("    userRemark: ").append(toIndentedString(userRemark)).append("\n");
     sb.append("    additionalProperties: ").append(toIndentedString(additionalProperties)).append("\n");
     sb.append("}");
     return sb.toString();
@@ -507,7 +1128,7 @@ public class CainiaoGuoguoQuerySendOrderFullDetail200ResponseData {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("appointGotEndTime", "appointGotStartTime", "courierInfo", "expectGotDate", "externalUserId", "externalUserMobile", "gotCode", "orderCreateTime", "orderStatusCode", "orderStatusDesc", "packageInfo", "payInfo", "receiverInfo", "senderInfo"));
+    openapiFields = new HashSet<String>(Arrays.asList("actual_volume", "actual_weight", "appoint_got_end_time", "appoint_got_start_time", "charge_amount", "check_package_code", "continued_heavy", "continued_heavy_price", "cp_code", "cp_name", "created_at", "estimate_price", "external_user_id", "external_user_mobile", "fc_order_no", "freight_amount", "got_code", "insurance_fee", "insurance_value", "item_id", "item_title", "item_type", "item_version", "mail_no", "order_status", "order_status_desc", "out_order_no", "package_fee", "pay_msg", "pay_status", "pay_time", "receiver_info", "sender_info", "start_price", "start_weight", "time_type", "updated_at", "user_remark"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(0);
@@ -526,52 +1147,73 @@ public class CainiaoGuoguoQuerySendOrderFullDetail200ResponseData {
         }
       }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
-      if ((jsonObj.get("appointGotEndTime") != null && !jsonObj.get("appointGotEndTime").isJsonNull()) && !jsonObj.get("appointGotEndTime").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `appointGotEndTime` to be a primitive type in the JSON string but got `%s`", jsonObj.get("appointGotEndTime").toString()));
+      if ((jsonObj.get("appoint_got_end_time") != null && !jsonObj.get("appoint_got_end_time").isJsonNull()) && !jsonObj.get("appoint_got_end_time").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `appoint_got_end_time` to be a primitive type in the JSON string but got `%s`", jsonObj.get("appoint_got_end_time").toString()));
       }
-      if ((jsonObj.get("appointGotStartTime") != null && !jsonObj.get("appointGotStartTime").isJsonNull()) && !jsonObj.get("appointGotStartTime").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `appointGotStartTime` to be a primitive type in the JSON string but got `%s`", jsonObj.get("appointGotStartTime").toString()));
+      if ((jsonObj.get("appoint_got_start_time") != null && !jsonObj.get("appoint_got_start_time").isJsonNull()) && !jsonObj.get("appoint_got_start_time").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `appoint_got_start_time` to be a primitive type in the JSON string but got `%s`", jsonObj.get("appoint_got_start_time").toString()));
       }
-      // validate the optional field `courierInfo`
-      if (jsonObj.get("courierInfo") != null && !jsonObj.get("courierInfo").isJsonNull()) {
-        CainiaoGuoguoQuerySendOrderFullDetail200ResponseDataCourierInfo.validateJsonElement(jsonObj.get("courierInfo"));
+      if ((jsonObj.get("check_package_code") != null && !jsonObj.get("check_package_code").isJsonNull()) && !jsonObj.get("check_package_code").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `check_package_code` to be a primitive type in the JSON string but got `%s`", jsonObj.get("check_package_code").toString()));
       }
-      if ((jsonObj.get("expectGotDate") != null && !jsonObj.get("expectGotDate").isJsonNull()) && !jsonObj.get("expectGotDate").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `expectGotDate` to be a primitive type in the JSON string but got `%s`", jsonObj.get("expectGotDate").toString()));
+      if ((jsonObj.get("cp_code") != null && !jsonObj.get("cp_code").isJsonNull()) && !jsonObj.get("cp_code").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `cp_code` to be a primitive type in the JSON string but got `%s`", jsonObj.get("cp_code").toString()));
       }
-      if ((jsonObj.get("externalUserId") != null && !jsonObj.get("externalUserId").isJsonNull()) && !jsonObj.get("externalUserId").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `externalUserId` to be a primitive type in the JSON string but got `%s`", jsonObj.get("externalUserId").toString()));
+      if ((jsonObj.get("cp_name") != null && !jsonObj.get("cp_name").isJsonNull()) && !jsonObj.get("cp_name").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `cp_name` to be a primitive type in the JSON string but got `%s`", jsonObj.get("cp_name").toString()));
       }
-      if ((jsonObj.get("externalUserMobile") != null && !jsonObj.get("externalUserMobile").isJsonNull()) && !jsonObj.get("externalUserMobile").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `externalUserMobile` to be a primitive type in the JSON string but got `%s`", jsonObj.get("externalUserMobile").toString()));
+      if ((jsonObj.get("created_at") != null && !jsonObj.get("created_at").isJsonNull()) && !jsonObj.get("created_at").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `created_at` to be a primitive type in the JSON string but got `%s`", jsonObj.get("created_at").toString()));
       }
-      if ((jsonObj.get("gotCode") != null && !jsonObj.get("gotCode").isJsonNull()) && !jsonObj.get("gotCode").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `gotCode` to be a primitive type in the JSON string but got `%s`", jsonObj.get("gotCode").toString()));
+      if ((jsonObj.get("external_user_id") != null && !jsonObj.get("external_user_id").isJsonNull()) && !jsonObj.get("external_user_id").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `external_user_id` to be a primitive type in the JSON string but got `%s`", jsonObj.get("external_user_id").toString()));
       }
-      if ((jsonObj.get("orderCreateTime") != null && !jsonObj.get("orderCreateTime").isJsonNull()) && !jsonObj.get("orderCreateTime").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `orderCreateTime` to be a primitive type in the JSON string but got `%s`", jsonObj.get("orderCreateTime").toString()));
+      if ((jsonObj.get("external_user_mobile") != null && !jsonObj.get("external_user_mobile").isJsonNull()) && !jsonObj.get("external_user_mobile").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `external_user_mobile` to be a primitive type in the JSON string but got `%s`", jsonObj.get("external_user_mobile").toString()));
       }
-      if ((jsonObj.get("orderStatusCode") != null && !jsonObj.get("orderStatusCode").isJsonNull()) && !jsonObj.get("orderStatusCode").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `orderStatusCode` to be a primitive type in the JSON string but got `%s`", jsonObj.get("orderStatusCode").toString()));
+      if ((jsonObj.get("fc_order_no") != null && !jsonObj.get("fc_order_no").isJsonNull()) && !jsonObj.get("fc_order_no").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `fc_order_no` to be a primitive type in the JSON string but got `%s`", jsonObj.get("fc_order_no").toString()));
       }
-      if ((jsonObj.get("orderStatusDesc") != null && !jsonObj.get("orderStatusDesc").isJsonNull()) && !jsonObj.get("orderStatusDesc").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `orderStatusDesc` to be a primitive type in the JSON string but got `%s`", jsonObj.get("orderStatusDesc").toString()));
+      if ((jsonObj.get("got_code") != null && !jsonObj.get("got_code").isJsonNull()) && !jsonObj.get("got_code").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `got_code` to be a primitive type in the JSON string but got `%s`", jsonObj.get("got_code").toString()));
       }
-      // validate the optional field `packageInfo`
-      if (jsonObj.get("packageInfo") != null && !jsonObj.get("packageInfo").isJsonNull()) {
-        CainiaoGuoguoQuerySendOrderFullDetail200ResponseDataPackageInfo.validateJsonElement(jsonObj.get("packageInfo"));
+      if ((jsonObj.get("item_title") != null && !jsonObj.get("item_title").isJsonNull()) && !jsonObj.get("item_title").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `item_title` to be a primitive type in the JSON string but got `%s`", jsonObj.get("item_title").toString()));
       }
-      // validate the optional field `payInfo`
-      if (jsonObj.get("payInfo") != null && !jsonObj.get("payInfo").isJsonNull()) {
-        CainiaoGuoguoQuerySendOrderFullDetail200ResponseDataPayInfo.validateJsonElement(jsonObj.get("payInfo"));
+      if ((jsonObj.get("item_type") != null && !jsonObj.get("item_type").isJsonNull()) && !jsonObj.get("item_type").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `item_type` to be a primitive type in the JSON string but got `%s`", jsonObj.get("item_type").toString()));
       }
-      // validate the optional field `receiverInfo`
-      if (jsonObj.get("receiverInfo") != null && !jsonObj.get("receiverInfo").isJsonNull()) {
-        CainiaoGuoguoQuerySendOrderFullDetail200ResponseDataReceiverInfo.validateJsonElement(jsonObj.get("receiverInfo"));
+      if ((jsonObj.get("mail_no") != null && !jsonObj.get("mail_no").isJsonNull()) && !jsonObj.get("mail_no").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `mail_no` to be a primitive type in the JSON string but got `%s`", jsonObj.get("mail_no").toString()));
       }
-      // validate the optional field `senderInfo`
-      if (jsonObj.get("senderInfo") != null && !jsonObj.get("senderInfo").isJsonNull()) {
-        CainiaoGuoguoQuerySendOrderFullDetail200ResponseDataSenderInfo.validateJsonElement(jsonObj.get("senderInfo"));
+      if ((jsonObj.get("order_status") != null && !jsonObj.get("order_status").isJsonNull()) && !jsonObj.get("order_status").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `order_status` to be a primitive type in the JSON string but got `%s`", jsonObj.get("order_status").toString()));
+      }
+      if ((jsonObj.get("order_status_desc") != null && !jsonObj.get("order_status_desc").isJsonNull()) && !jsonObj.get("order_status_desc").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `order_status_desc` to be a primitive type in the JSON string but got `%s`", jsonObj.get("order_status_desc").toString()));
+      }
+      if ((jsonObj.get("out_order_no") != null && !jsonObj.get("out_order_no").isJsonNull()) && !jsonObj.get("out_order_no").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `out_order_no` to be a primitive type in the JSON string but got `%s`", jsonObj.get("out_order_no").toString()));
+      }
+      if ((jsonObj.get("pay_msg") != null && !jsonObj.get("pay_msg").isJsonNull()) && !jsonObj.get("pay_msg").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `pay_msg` to be a primitive type in the JSON string but got `%s`", jsonObj.get("pay_msg").toString()));
+      }
+      if ((jsonObj.get("pay_time") != null && !jsonObj.get("pay_time").isJsonNull()) && !jsonObj.get("pay_time").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `pay_time` to be a primitive type in the JSON string but got `%s`", jsonObj.get("pay_time").toString()));
+      }
+      // validate the optional field `receiver_info`
+      if (jsonObj.get("receiver_info") != null && !jsonObj.get("receiver_info").isJsonNull()) {
+        CainiaoGuoguoQuerySendOrderFullDetail200ResponseDataReceiverInfo.validateJsonElement(jsonObj.get("receiver_info"));
+      }
+      // validate the optional field `sender_info`
+      if (jsonObj.get("sender_info") != null && !jsonObj.get("sender_info").isJsonNull()) {
+        CainiaoGuoguoQuerySendOrderFullDetail200ResponseDataSenderInfo.validateJsonElement(jsonObj.get("sender_info"));
+      }
+      if ((jsonObj.get("updated_at") != null && !jsonObj.get("updated_at").isJsonNull()) && !jsonObj.get("updated_at").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `updated_at` to be a primitive type in the JSON string but got `%s`", jsonObj.get("updated_at").toString()));
+      }
+      if ((jsonObj.get("user_remark") != null && !jsonObj.get("user_remark").isJsonNull()) && !jsonObj.get("user_remark").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `user_remark` to be a primitive type in the JSON string but got `%s`", jsonObj.get("user_remark").toString()));
       }
   }
 

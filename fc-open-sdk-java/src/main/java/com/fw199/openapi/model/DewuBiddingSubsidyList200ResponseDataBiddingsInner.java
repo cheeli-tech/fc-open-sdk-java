@@ -14,7 +14,7 @@
 package com.fw199.openapi.model;
 
 import java.util.Objects;
-import com.fw199.openapi.model.DewuBiddingSubsidyList200ResponseDataBiddingsInnerSellableArea;
+import com.fw199.openapi.model.DewuBiddingBrandDeliverCancel200ResponseDataSellableArea;
 import com.google.gson.TypeAdapter;
 import com.google.gson.annotations.JsonAdapter;
 import com.google.gson.annotations.SerializedName;
@@ -121,7 +121,7 @@ public class DewuBiddingSubsidyList200ResponseDataBiddingsInner {
   public static final String SERIALIZED_NAME_SELLABLE_AREA = "sellable_area";
   @SerializedName(SERIALIZED_NAME_SELLABLE_AREA)
   @jakarta.annotation.Nullable
-  private DewuBiddingSubsidyList200ResponseDataBiddingsInnerSellableArea sellableArea;
+  private DewuBiddingBrandDeliverCancel200ResponseDataSellableArea sellableArea;
 
   public static final String SERIALIZED_NAME_SKU_ID = "sku_id";
   @SerializedName(SERIALIZED_NAME_SKU_ID)
@@ -391,7 +391,7 @@ public class DewuBiddingSubsidyList200ResponseDataBiddingsInner {
   }
 
 
-  public DewuBiddingSubsidyList200ResponseDataBiddingsInner sellableArea(@jakarta.annotation.Nullable DewuBiddingSubsidyList200ResponseDataBiddingsInnerSellableArea sellableArea) {
+  public DewuBiddingSubsidyList200ResponseDataBiddingsInner sellableArea(@jakarta.annotation.Nullable DewuBiddingBrandDeliverCancel200ResponseDataSellableArea sellableArea) {
     this.sellableArea = sellableArea;
     return this;
   }
@@ -401,11 +401,11 @@ public class DewuBiddingSubsidyList200ResponseDataBiddingsInner {
    * @return sellableArea
    */
   @jakarta.annotation.Nullable
-  public DewuBiddingSubsidyList200ResponseDataBiddingsInnerSellableArea getSellableArea() {
+  public DewuBiddingBrandDeliverCancel200ResponseDataSellableArea getSellableArea() {
     return sellableArea;
   }
 
-  public void setSellableArea(@jakarta.annotation.Nullable DewuBiddingSubsidyList200ResponseDataBiddingsInnerSellableArea sellableArea) {
+  public void setSellableArea(@jakarta.annotation.Nullable DewuBiddingBrandDeliverCancel200ResponseDataSellableArea sellableArea) {
     this.sellableArea = sellableArea;
   }
 
@@ -608,7 +608,7 @@ public class DewuBiddingSubsidyList200ResponseDataBiddingsInner {
       }
       // validate the optional field `sellable_area`
       if (jsonObj.get("sellable_area") != null && !jsonObj.get("sellable_area").isJsonNull()) {
-        DewuBiddingSubsidyList200ResponseDataBiddingsInnerSellableArea.validateJsonElement(jsonObj.get("sellable_area"));
+        DewuBiddingBrandDeliverCancel200ResponseDataSellableArea.validateJsonElement(jsonObj.get("sellable_area"));
       }
   }
 

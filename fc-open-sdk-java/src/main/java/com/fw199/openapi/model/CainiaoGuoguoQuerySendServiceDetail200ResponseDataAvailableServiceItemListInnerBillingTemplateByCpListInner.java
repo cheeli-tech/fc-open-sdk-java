@@ -176,7 +176,7 @@ public class CainiaoGuoguoQuerySendServiceDetail200ResponseDataAvailableServiceI
   }
 
   /**
-   * 首重价格（分）
+   * 首重价格（分），已含本 appid 的创建订单服务费
    * @return startPrice
    */
   @jakarta.annotation.Nullable

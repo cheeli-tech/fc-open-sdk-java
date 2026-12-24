@@ -26,7 +26,9 @@ import com.google.gson.reflect.TypeToken;
 import java.io.IOException;
 
 
+import com.fw199.openapi.model.KsItemList200Response;
 import com.fw199.openapi.model.KsItemNewPrecheck200Response;
+import com.fw199.openapi.model.KsItemSkuPriceUpdate200Response;
 
 import java.lang.reflect.Type;
 import java.util.ArrayList;
@@ -71,6 +73,231 @@ public class KsItemApi {
         this.localCustomBaseUrl = customBaseUrl;
     }
 
+    /**
+     * Build call for ksItemList
+     * @param appid 合作伙伴 AppId (required)
+     * @param sign 请求签名，算法见接入指南 (required)
+     * @param timestamp Unix 时间戳（秒） (required)
+     * @param itemStatus 商品状态（不传 kwaiItemId/relItemId 时生效）：1 正常（未删除） (optional)
+     * @param itemType 商品类型（不传 kwaiItemId/relItemId 时生效）：1 自建商品，2 闪电购商品 (optional)
+     * @param kwaiItemId 快手商品 ID；传入时按单品查询 (optional)
+     * @param onOfflineStatus 上下架状态（如 1 上架，2 下架） (optional)
+     * @param pageNumber 页码，从 1 开始 (optional)
+     * @param pageSize 每页数量，推荐 20；范围 10~100，超过 100 或不传默认取 100 (optional)
+     * @param relItemId 外部商品 ID；未传 kwaiItemId 时按 appkey + relItemId 查询 (optional)
+     * @param sellerNick 快手店铺标识（蜂巢授权店铺 nick / shop_id） (optional)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> 业务响应（HTTP 200，以 code 判断成败） </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td>  </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call ksItemListCall(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nullable String itemStatus, @jakarta.annotation.Nullable String itemType, @jakarta.annotation.Nullable String kwaiItemId, @jakarta.annotation.Nullable String onOfflineStatus, @jakarta.annotation.Nullable String pageNumber, @jakarta.annotation.Nullable String pageSize, @jakarta.annotation.Nullable String relItemId, @jakarta.annotation.Nullable String sellerNick, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/ks/item/list";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        if (appid != null) {
+            localVarFormParams.put("appid", appid);
+        }
+
+        if (sign != null) {
+            localVarFormParams.put("sign", sign);
+        }
+
+        if (timestamp != null) {
+            localVarFormParams.put("timestamp", timestamp);
+        }
+
+        if (itemStatus != null) {
+            localVarFormParams.put("itemStatus", itemStatus);
+        }
+
+        if (itemType != null) {
+            localVarFormParams.put("itemType", itemType);
+        }
+
+        if (kwaiItemId != null) {
+            localVarFormParams.put("kwaiItemId", kwaiItemId);
+        }
+
+        if (onOfflineStatus != null) {
+            localVarFormParams.put("onOfflineStatus", onOfflineStatus);
+        }
+
+        if (pageNumber != null) {
+            localVarFormParams.put("pageNumber", pageNumber);
+        }
+
+        if (pageSize != null) {
+            localVarFormParams.put("pageSize", pageSize);
+        }
+
+        if (relItemId != null) {
+            localVarFormParams.put("relItemId", relItemId);
+        }
+
+        if (sellerNick != null) {
+            localVarFormParams.put("seller_nick", sellerNick);
+        }
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/x-www-form-urlencoded"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call ksItemListValidateBeforeCall(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nullable String itemStatus, @jakarta.annotation.Nullable String itemType, @jakarta.annotation.Nullable String kwaiItemId, @jakarta.annotation.Nullable String onOfflineStatus, @jakarta.annotation.Nullable String pageNumber, @jakarta.annotation.Nullable String pageSize, @jakarta.annotation.Nullable String relItemId, @jakarta.annotation.Nullable String sellerNick, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'appid' is set
+        if (appid == null) {
+            throw new ApiException("Missing the required parameter 'appid' when calling ksItemList(Async)");
+        }
+
+        // verify the required parameter 'sign' is set
+        if (sign == null) {
+            throw new ApiException("Missing the required parameter 'sign' when calling ksItemList(Async)");
+        }
+
+        // verify the required parameter 'timestamp' is set
+        if (timestamp == null) {
+            throw new ApiException("Missing the required parameter 'timestamp' when calling ksItemList(Async)");
+        }
+
+        return ksItemListCall(appid, sign, timestamp, itemStatus, itemType, kwaiItemId, onOfflineStatus, pageNumber, pageSize, relItemId, sellerNick, _callback);
+
+    }
+
+    /**
+     * 快手获取商品列表
+     * 分页查询商家快手商品列表，或按 &#x60;kwaiItemId&#x60; / &#x60;relItemId&#x60; 查询单个商品。  - 权限标识：&#x60;ks_open_item_list_get&#x60; - 上游：&#x60;open.item.list.get&#x60;（[官方文档](https://open.kwaixiaodian.com/zone/new/docs/api?name&#x3D;open.item.list.get&amp;version&#x3D;1)） - 通道：千里马快手（&#x60;BaseBizAPI&#x60; → &#x60;ks-remote-linux&#x60; &#x60;/plgs/track&#x60;）
+     * @param appid 合作伙伴 AppId (required)
+     * @param sign 请求签名，算法见接入指南 (required)
+     * @param timestamp Unix 时间戳（秒） (required)
+     * @param itemStatus 商品状态（不传 kwaiItemId/relItemId 时生效）：1 正常（未删除） (optional)
+     * @param itemType 商品类型（不传 kwaiItemId/relItemId 时生效）：1 自建商品，2 闪电购商品 (optional)
+     * @param kwaiItemId 快手商品 ID；传入时按单品查询 (optional)
+     * @param onOfflineStatus 上下架状态（如 1 上架，2 下架） (optional)
+     * @param pageNumber 页码，从 1 开始 (optional)
+     * @param pageSize 每页数量，推荐 20；范围 10~100，超过 100 或不传默认取 100 (optional)
+     * @param relItemId 外部商品 ID；未传 kwaiItemId 时按 appkey + relItemId 查询 (optional)
+     * @param sellerNick 快手店铺标识（蜂巢授权店铺 nick / shop_id） (optional)
+     * @return KsItemList200Response
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> 业务响应（HTTP 200，以 code 判断成败） </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td>  </td><td>  -  </td></tr>
+     </table>
+     */
+    public KsItemList200Response ksItemList(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nullable String itemStatus, @jakarta.annotation.Nullable String itemType, @jakarta.annotation.Nullable String kwaiItemId, @jakarta.annotation.Nullable String onOfflineStatus, @jakarta.annotation.Nullable String pageNumber, @jakarta.annotation.Nullable String pageSize, @jakarta.annotation.Nullable String relItemId, @jakarta.annotation.Nullable String sellerNick) throws ApiException {
+        ApiResponse<KsItemList200Response> localVarResp = ksItemListWithHttpInfo(appid, sign, timestamp, itemStatus, itemType, kwaiItemId, onOfflineStatus, pageNumber, pageSize, relItemId, sellerNick);
+        return localVarResp.getData();
+    }
+
+    /**
+     * 快手获取商品列表
+     * 分页查询商家快手商品列表，或按 &#x60;kwaiItemId&#x60; / &#x60;relItemId&#x60; 查询单个商品。  - 权限标识：&#x60;ks_open_item_list_get&#x60; - 上游：&#x60;open.item.list.get&#x60;（[官方文档](https://open.kwaixiaodian.com/zone/new/docs/api?name&#x3D;open.item.list.get&amp;version&#x3D;1)） - 通道：千里马快手（&#x60;BaseBizAPI&#x60; → &#x60;ks-remote-linux&#x60; &#x60;/plgs/track&#x60;）
+     * @param appid 合作伙伴 AppId (required)
+     * @param sign 请求签名，算法见接入指南 (required)
+     * @param timestamp Unix 时间戳（秒） (required)
+     * @param itemStatus 商品状态（不传 kwaiItemId/relItemId 时生效）：1 正常（未删除） (optional)
+     * @param itemType 商品类型（不传 kwaiItemId/relItemId 时生效）：1 自建商品，2 闪电购商品 (optional)
+     * @param kwaiItemId 快手商品 ID；传入时按单品查询 (optional)
+     * @param onOfflineStatus 上下架状态（如 1 上架，2 下架） (optional)
+     * @param pageNumber 页码，从 1 开始 (optional)
+     * @param pageSize 每页数量，推荐 20；范围 10~100，超过 100 或不传默认取 100 (optional)
+     * @param relItemId 外部商品 ID；未传 kwaiItemId 时按 appkey + relItemId 查询 (optional)
+     * @param sellerNick 快手店铺标识（蜂巢授权店铺 nick / shop_id） (optional)
+     * @return ApiResponse&lt;KsItemList200Response&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> 业务响应（HTTP 200，以 code 判断成败） </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td>  </td><td>  -  </td></tr>
+     </table>
+     */
+    public ApiResponse<KsItemList200Response> ksItemListWithHttpInfo(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nullable String itemStatus, @jakarta.annotation.Nullable String itemType, @jakarta.annotation.Nullable String kwaiItemId, @jakarta.annotation.Nullable String onOfflineStatus, @jakarta.annotation.Nullable String pageNumber, @jakarta.annotation.Nullable String pageSize, @jakarta.annotation.Nullable String relItemId, @jakarta.annotation.Nullable String sellerNick) throws ApiException {
+        okhttp3.Call localVarCall = ksItemListValidateBeforeCall(appid, sign, timestamp, itemStatus, itemType, kwaiItemId, onOfflineStatus, pageNumber, pageSize, relItemId, sellerNick, null);
+        Type localVarReturnType = new TypeToken<KsItemList200Response>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * 快手获取商品列表 (asynchronously)
+     * 分页查询商家快手商品列表，或按 &#x60;kwaiItemId&#x60; / &#x60;relItemId&#x60; 查询单个商品。  - 权限标识：&#x60;ks_open_item_list_get&#x60; - 上游：&#x60;open.item.list.get&#x60;（[官方文档](https://open.kwaixiaodian.com/zone/new/docs/api?name&#x3D;open.item.list.get&amp;version&#x3D;1)） - 通道：千里马快手（&#x60;BaseBizAPI&#x60; → &#x60;ks-remote-linux&#x60; &#x60;/plgs/track&#x60;）
+     * @param appid 合作伙伴 AppId (required)
+     * @param sign 请求签名，算法见接入指南 (required)
+     * @param timestamp Unix 时间戳（秒） (required)
+     * @param itemStatus 商品状态（不传 kwaiItemId/relItemId 时生效）：1 正常（未删除） (optional)
+     * @param itemType 商品类型（不传 kwaiItemId/relItemId 时生效）：1 自建商品，2 闪电购商品 (optional)
+     * @param kwaiItemId 快手商品 ID；传入时按单品查询 (optional)
+     * @param onOfflineStatus 上下架状态（如 1 上架，2 下架） (optional)
+     * @param pageNumber 页码，从 1 开始 (optional)
+     * @param pageSize 每页数量，推荐 20；范围 10~100，超过 100 或不传默认取 100 (optional)
+     * @param relItemId 外部商品 ID；未传 kwaiItemId 时按 appkey + relItemId 查询 (optional)
+     * @param sellerNick 快手店铺标识（蜂巢授权店铺 nick / shop_id） (optional)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> 业务响应（HTTP 200，以 code 判断成败） </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td>  </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call ksItemListAsync(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nullable String itemStatus, @jakarta.annotation.Nullable String itemType, @jakarta.annotation.Nullable String kwaiItemId, @jakarta.annotation.Nullable String onOfflineStatus, @jakarta.annotation.Nullable String pageNumber, @jakarta.annotation.Nullable String pageSize, @jakarta.annotation.Nullable String relItemId, @jakarta.annotation.Nullable String sellerNick, final ApiCallback<KsItemList200Response> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = ksItemListValidateBeforeCall(appid, sign, timestamp, itemStatus, itemType, kwaiItemId, onOfflineStatus, pageNumber, pageSize, relItemId, sellerNick, _callback);
+        Type localVarReturnType = new TypeToken<KsItemList200Response>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
     /**
      * Build call for ksItemNewPrecheck
      * @param appid 合作伙伴 AppId (required)
@@ -245,6 +472,214 @@ public class KsItemApi {
 
         okhttp3.Call localVarCall = ksItemNewPrecheckValidateBeforeCall(appid, sign, timestamp, leafCategoryId, sellerNick, _callback);
         Type localVarReturnType = new TypeToken<KsItemNewPrecheck200Response>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for ksItemSkuPriceUpdate
+     * @param appid 合作伙伴 AppId (required)
+     * @param sign 请求签名，算法见接入指南 (required)
+     * @param timestamp Unix 时间戳（秒） (required)
+     * @param itemId 商品 ID（Long） (required)
+     * @param price 价格，单位：分（Long，须大于 0） (required)
+     * @param skuId SKU ID（Long） (required)
+     * @param sellerNick 快手店铺标识（蜂巢授权店铺 nick / shop_id） (optional)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> 业务响应（HTTP 200，以 code 判断成败） </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td>  </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call ksItemSkuPriceUpdateCall(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nonnull String itemId, @jakarta.annotation.Nonnull String price, @jakarta.annotation.Nonnull String skuId, @jakarta.annotation.Nullable String sellerNick, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/ks/item/sku/price/update";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        if (appid != null) {
+            localVarFormParams.put("appid", appid);
+        }
+
+        if (sign != null) {
+            localVarFormParams.put("sign", sign);
+        }
+
+        if (timestamp != null) {
+            localVarFormParams.put("timestamp", timestamp);
+        }
+
+        if (itemId != null) {
+            localVarFormParams.put("itemId", itemId);
+        }
+
+        if (price != null) {
+            localVarFormParams.put("price", price);
+        }
+
+        if (sellerNick != null) {
+            localVarFormParams.put("seller_nick", sellerNick);
+        }
+
+        if (skuId != null) {
+            localVarFormParams.put("skuId", skuId);
+        }
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/x-www-form-urlencoded"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call ksItemSkuPriceUpdateValidateBeforeCall(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nonnull String itemId, @jakarta.annotation.Nonnull String price, @jakarta.annotation.Nonnull String skuId, @jakarta.annotation.Nullable String sellerNick, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'appid' is set
+        if (appid == null) {
+            throw new ApiException("Missing the required parameter 'appid' when calling ksItemSkuPriceUpdate(Async)");
+        }
+
+        // verify the required parameter 'sign' is set
+        if (sign == null) {
+            throw new ApiException("Missing the required parameter 'sign' when calling ksItemSkuPriceUpdate(Async)");
+        }
+
+        // verify the required parameter 'timestamp' is set
+        if (timestamp == null) {
+            throw new ApiException("Missing the required parameter 'timestamp' when calling ksItemSkuPriceUpdate(Async)");
+        }
+
+        // verify the required parameter 'itemId' is set
+        if (itemId == null) {
+            throw new ApiException("Missing the required parameter 'itemId' when calling ksItemSkuPriceUpdate(Async)");
+        }
+
+        // verify the required parameter 'price' is set
+        if (price == null) {
+            throw new ApiException("Missing the required parameter 'price' when calling ksItemSkuPriceUpdate(Async)");
+        }
+
+        // verify the required parameter 'skuId' is set
+        if (skuId == null) {
+            throw new ApiException("Missing the required parameter 'skuId' when calling ksItemSkuPriceUpdate(Async)");
+        }
+
+        return ksItemSkuPriceUpdateCall(appid, sign, timestamp, itemId, price, skuId, sellerNick, _callback);
+
+    }
+
+    /**
+     * 快手更新在线商品价格
+     * 更新快手在线商品指定 SKU 的价格（&#x60;price&#x60; 为整数，单位：分）。  - 权限标识：&#x60;ks_item_sku_price_update&#x60; - 上游：&#x60;open.item.sku.price.update&#x60;（[官方文档](https://open.kwaixiaodian.com/zone/new/docs/api?name&#x3D;open.item.sku.price.update&amp;version&#x3D;1)） - 通道：千里马快手（&#x60;BaseBizAPI&#x60; → &#x60;ks-remote-linux&#x60; &#x60;/plgs/track&#x60;）；上游成功无 &#x60;data&#x60; 字段时，网关返回 &#x60;code&#x3D;0&#x60;、&#x60;data&#x3D;null&#x60;
+     * @param appid 合作伙伴 AppId (required)
+     * @param sign 请求签名，算法见接入指南 (required)
+     * @param timestamp Unix 时间戳（秒） (required)
+     * @param itemId 商品 ID（Long） (required)
+     * @param price 价格，单位：分（Long，须大于 0） (required)
+     * @param skuId SKU ID（Long） (required)
+     * @param sellerNick 快手店铺标识（蜂巢授权店铺 nick / shop_id） (optional)
+     * @return KsItemSkuPriceUpdate200Response
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> 业务响应（HTTP 200，以 code 判断成败） </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td>  </td><td>  -  </td></tr>
+     </table>
+     */
+    public KsItemSkuPriceUpdate200Response ksItemSkuPriceUpdate(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nonnull String itemId, @jakarta.annotation.Nonnull String price, @jakarta.annotation.Nonnull String skuId, @jakarta.annotation.Nullable String sellerNick) throws ApiException {
+        ApiResponse<KsItemSkuPriceUpdate200Response> localVarResp = ksItemSkuPriceUpdateWithHttpInfo(appid, sign, timestamp, itemId, price, skuId, sellerNick);
+        return localVarResp.getData();
+    }
+
+    /**
+     * 快手更新在线商品价格
+     * 更新快手在线商品指定 SKU 的价格（&#x60;price&#x60; 为整数，单位：分）。  - 权限标识：&#x60;ks_item_sku_price_update&#x60; - 上游：&#x60;open.item.sku.price.update&#x60;（[官方文档](https://open.kwaixiaodian.com/zone/new/docs/api?name&#x3D;open.item.sku.price.update&amp;version&#x3D;1)） - 通道：千里马快手（&#x60;BaseBizAPI&#x60; → &#x60;ks-remote-linux&#x60; &#x60;/plgs/track&#x60;）；上游成功无 &#x60;data&#x60; 字段时，网关返回 &#x60;code&#x3D;0&#x60;、&#x60;data&#x3D;null&#x60;
+     * @param appid 合作伙伴 AppId (required)
+     * @param sign 请求签名，算法见接入指南 (required)
+     * @param timestamp Unix 时间戳（秒） (required)
+     * @param itemId 商品 ID（Long） (required)
+     * @param price 价格，单位：分（Long，须大于 0） (required)
+     * @param skuId SKU ID（Long） (required)
+     * @param sellerNick 快手店铺标识（蜂巢授权店铺 nick / shop_id） (optional)
+     * @return ApiResponse&lt;KsItemSkuPriceUpdate200Response&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> 业务响应（HTTP 200，以 code 判断成败） </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td>  </td><td>  -  </td></tr>
+     </table>
+     */
+    public ApiResponse<KsItemSkuPriceUpdate200Response> ksItemSkuPriceUpdateWithHttpInfo(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nonnull String itemId, @jakarta.annotation.Nonnull String price, @jakarta.annotation.Nonnull String skuId, @jakarta.annotation.Nullable String sellerNick) throws ApiException {
+        okhttp3.Call localVarCall = ksItemSkuPriceUpdateValidateBeforeCall(appid, sign, timestamp, itemId, price, skuId, sellerNick, null);
+        Type localVarReturnType = new TypeToken<KsItemSkuPriceUpdate200Response>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * 快手更新在线商品价格 (asynchronously)
+     * 更新快手在线商品指定 SKU 的价格（&#x60;price&#x60; 为整数，单位：分）。  - 权限标识：&#x60;ks_item_sku_price_update&#x60; - 上游：&#x60;open.item.sku.price.update&#x60;（[官方文档](https://open.kwaixiaodian.com/zone/new/docs/api?name&#x3D;open.item.sku.price.update&amp;version&#x3D;1)） - 通道：千里马快手（&#x60;BaseBizAPI&#x60; → &#x60;ks-remote-linux&#x60; &#x60;/plgs/track&#x60;）；上游成功无 &#x60;data&#x60; 字段时，网关返回 &#x60;code&#x3D;0&#x60;、&#x60;data&#x3D;null&#x60;
+     * @param appid 合作伙伴 AppId (required)
+     * @param sign 请求签名，算法见接入指南 (required)
+     * @param timestamp Unix 时间戳（秒） (required)
+     * @param itemId 商品 ID（Long） (required)
+     * @param price 价格，单位：分（Long，须大于 0） (required)
+     * @param skuId SKU ID（Long） (required)
+     * @param sellerNick 快手店铺标识（蜂巢授权店铺 nick / shop_id） (optional)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> 业务响应（HTTP 200，以 code 判断成败） </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td>  </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call ksItemSkuPriceUpdateAsync(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nonnull String itemId, @jakarta.annotation.Nonnull String price, @jakarta.annotation.Nonnull String skuId, @jakarta.annotation.Nullable String sellerNick, final ApiCallback<KsItemSkuPriceUpdate200Response> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = ksItemSkuPriceUpdateValidateBeforeCall(appid, sign, timestamp, itemId, price, skuId, sellerNick, _callback);
+        Type localVarReturnType = new TypeToken<KsItemSkuPriceUpdate200Response>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }

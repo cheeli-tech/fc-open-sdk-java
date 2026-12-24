@@ -26,6 +26,7 @@ import com.google.gson.reflect.TypeToken;
 import java.io.IOException;
 
 
+import com.fw199.openapi.model.TaobaoItemQuantityUpdate200Response;
 import com.fw199.openapi.model.TaobaoItemsOnsaleGet200Response;
 
 import java.lang.reflect.Type;
@@ -71,6 +72,228 @@ public class TaobaoItemApi {
         this.localCustomBaseUrl = customBaseUrl;
     }
 
+    /**
+     * Build call for taobaoItemQuantityUpdate
+     * @param appid 合作伙伴 AppId (required)
+     * @param sign 请求签名，算法见接入指南 (required)
+     * @param timestamp Unix 时间戳（秒） (required)
+     * @param quantity 库存修改值。全量更新须 &gt;&#x3D;0；增量更新可为负，但结果不能小于 0 (required)
+     * @param numIid 商品数字 ID (optional)
+     * @param outerId SKU 商家编码；与 sku_id 同时传时以 sku_id 为准 (optional)
+     * @param skuId 要操作的 SKU 数字 ID；有 SKU 的商品必须指定 sku_id 或 outer_id (optional)
+     * @param sysid 系统 ID：101 云海 / 109 快乐帮手；不传保持原转发 (optional)
+     * @param tbSellerNick 淘宝店铺 nick (optional)
+     * @param type 库存更新方式：1 全量更新（默认），2 增量更新 (optional)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> 业务响应（HTTP 200，以 code 判断成败） </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td>  </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call taobaoItemQuantityUpdateCall(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nonnull String quantity, @jakarta.annotation.Nullable String numIid, @jakarta.annotation.Nullable String outerId, @jakarta.annotation.Nullable String skuId, @jakarta.annotation.Nullable String sysid, @jakarta.annotation.Nullable String tbSellerNick, @jakarta.annotation.Nullable String type, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/taobao/item/updatestock";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        if (appid != null) {
+            localVarFormParams.put("appid", appid);
+        }
+
+        if (sign != null) {
+            localVarFormParams.put("sign", sign);
+        }
+
+        if (timestamp != null) {
+            localVarFormParams.put("timestamp", timestamp);
+        }
+
+        if (numIid != null) {
+            localVarFormParams.put("num_iid", numIid);
+        }
+
+        if (outerId != null) {
+            localVarFormParams.put("outer_id", outerId);
+        }
+
+        if (quantity != null) {
+            localVarFormParams.put("quantity", quantity);
+        }
+
+        if (skuId != null) {
+            localVarFormParams.put("sku_id", skuId);
+        }
+
+        if (sysid != null) {
+            localVarFormParams.put("sysid", sysid);
+        }
+
+        if (tbSellerNick != null) {
+            localVarFormParams.put("tb_seller_nick", tbSellerNick);
+        }
+
+        if (type != null) {
+            localVarFormParams.put("type", type);
+        }
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/x-www-form-urlencoded"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call taobaoItemQuantityUpdateValidateBeforeCall(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nonnull String quantity, @jakarta.annotation.Nullable String numIid, @jakarta.annotation.Nullable String outerId, @jakarta.annotation.Nullable String skuId, @jakarta.annotation.Nullable String sysid, @jakarta.annotation.Nullable String tbSellerNick, @jakarta.annotation.Nullable String type, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'appid' is set
+        if (appid == null) {
+            throw new ApiException("Missing the required parameter 'appid' when calling taobaoItemQuantityUpdate(Async)");
+        }
+
+        // verify the required parameter 'sign' is set
+        if (sign == null) {
+            throw new ApiException("Missing the required parameter 'sign' when calling taobaoItemQuantityUpdate(Async)");
+        }
+
+        // verify the required parameter 'timestamp' is set
+        if (timestamp == null) {
+            throw new ApiException("Missing the required parameter 'timestamp' when calling taobaoItemQuantityUpdate(Async)");
+        }
+
+        // verify the required parameter 'quantity' is set
+        if (quantity == null) {
+            throw new ApiException("Missing the required parameter 'quantity' when calling taobaoItemQuantityUpdate(Async)");
+        }
+
+        return taobaoItemQuantityUpdateCall(appid, sign, timestamp, quantity, numIid, outerId, skuId, sysid, tbSellerNick, type, _callback);
+
+    }
+
+    /**
+     * 宝贝/SKU库存修改
+     * 调用淘宝 &#x60;taobao.item.quantity.update&#x60;，按全量或增量修改宝贝或 SKU 库存。  - **sysid**：&#x60;101&#x60; 云海 / &#x60;109&#x60; 快乐帮手；不传时保持原转发 - **num_iid**、**quantity** 必填；有 SKU 的商品须传 **sku_id** 或 **outer_id** - **type**：&#x60;1&#x60; 全量更新（默认），&#x60;2&#x60; 增量更新 - 权限标识：&#x60;tb_item_update_stock&#x60;  详细说明见 [淘宝开放平台 · 宝贝/SKU库存修改](https://open.taobao.com/api.htm?docId&#x3D;10591&amp;docType&#x3D;2)。
+     * @param appid 合作伙伴 AppId (required)
+     * @param sign 请求签名，算法见接入指南 (required)
+     * @param timestamp Unix 时间戳（秒） (required)
+     * @param quantity 库存修改值。全量更新须 &gt;&#x3D;0；增量更新可为负，但结果不能小于 0 (required)
+     * @param numIid 商品数字 ID (optional)
+     * @param outerId SKU 商家编码；与 sku_id 同时传时以 sku_id 为准 (optional)
+     * @param skuId 要操作的 SKU 数字 ID；有 SKU 的商品必须指定 sku_id 或 outer_id (optional)
+     * @param sysid 系统 ID：101 云海 / 109 快乐帮手；不传保持原转发 (optional)
+     * @param tbSellerNick 淘宝店铺 nick (optional)
+     * @param type 库存更新方式：1 全量更新（默认），2 增量更新 (optional)
+     * @return TaobaoItemQuantityUpdate200Response
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> 业务响应（HTTP 200，以 code 判断成败） </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td>  </td><td>  -  </td></tr>
+     </table>
+     */
+    public TaobaoItemQuantityUpdate200Response taobaoItemQuantityUpdate(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nonnull String quantity, @jakarta.annotation.Nullable String numIid, @jakarta.annotation.Nullable String outerId, @jakarta.annotation.Nullable String skuId, @jakarta.annotation.Nullable String sysid, @jakarta.annotation.Nullable String tbSellerNick, @jakarta.annotation.Nullable String type) throws ApiException {
+        ApiResponse<TaobaoItemQuantityUpdate200Response> localVarResp = taobaoItemQuantityUpdateWithHttpInfo(appid, sign, timestamp, quantity, numIid, outerId, skuId, sysid, tbSellerNick, type);
+        return localVarResp.getData();
+    }
+
+    /**
+     * 宝贝/SKU库存修改
+     * 调用淘宝 &#x60;taobao.item.quantity.update&#x60;，按全量或增量修改宝贝或 SKU 库存。  - **sysid**：&#x60;101&#x60; 云海 / &#x60;109&#x60; 快乐帮手；不传时保持原转发 - **num_iid**、**quantity** 必填；有 SKU 的商品须传 **sku_id** 或 **outer_id** - **type**：&#x60;1&#x60; 全量更新（默认），&#x60;2&#x60; 增量更新 - 权限标识：&#x60;tb_item_update_stock&#x60;  详细说明见 [淘宝开放平台 · 宝贝/SKU库存修改](https://open.taobao.com/api.htm?docId&#x3D;10591&amp;docType&#x3D;2)。
+     * @param appid 合作伙伴 AppId (required)
+     * @param sign 请求签名，算法见接入指南 (required)
+     * @param timestamp Unix 时间戳（秒） (required)
+     * @param quantity 库存修改值。全量更新须 &gt;&#x3D;0；增量更新可为负，但结果不能小于 0 (required)
+     * @param numIid 商品数字 ID (optional)
+     * @param outerId SKU 商家编码；与 sku_id 同时传时以 sku_id 为准 (optional)
+     * @param skuId 要操作的 SKU 数字 ID；有 SKU 的商品必须指定 sku_id 或 outer_id (optional)
+     * @param sysid 系统 ID：101 云海 / 109 快乐帮手；不传保持原转发 (optional)
+     * @param tbSellerNick 淘宝店铺 nick (optional)
+     * @param type 库存更新方式：1 全量更新（默认），2 增量更新 (optional)
+     * @return ApiResponse&lt;TaobaoItemQuantityUpdate200Response&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> 业务响应（HTTP 200，以 code 判断成败） </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td>  </td><td>  -  </td></tr>
+     </table>
+     */
+    public ApiResponse<TaobaoItemQuantityUpdate200Response> taobaoItemQuantityUpdateWithHttpInfo(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nonnull String quantity, @jakarta.annotation.Nullable String numIid, @jakarta.annotation.Nullable String outerId, @jakarta.annotation.Nullable String skuId, @jakarta.annotation.Nullable String sysid, @jakarta.annotation.Nullable String tbSellerNick, @jakarta.annotation.Nullable String type) throws ApiException {
+        okhttp3.Call localVarCall = taobaoItemQuantityUpdateValidateBeforeCall(appid, sign, timestamp, quantity, numIid, outerId, skuId, sysid, tbSellerNick, type, null);
+        Type localVarReturnType = new TypeToken<TaobaoItemQuantityUpdate200Response>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * 宝贝/SKU库存修改 (asynchronously)
+     * 调用淘宝 &#x60;taobao.item.quantity.update&#x60;，按全量或增量修改宝贝或 SKU 库存。  - **sysid**：&#x60;101&#x60; 云海 / &#x60;109&#x60; 快乐帮手；不传时保持原转发 - **num_iid**、**quantity** 必填；有 SKU 的商品须传 **sku_id** 或 **outer_id** - **type**：&#x60;1&#x60; 全量更新（默认），&#x60;2&#x60; 增量更新 - 权限标识：&#x60;tb_item_update_stock&#x60;  详细说明见 [淘宝开放平台 · 宝贝/SKU库存修改](https://open.taobao.com/api.htm?docId&#x3D;10591&amp;docType&#x3D;2)。
+     * @param appid 合作伙伴 AppId (required)
+     * @param sign 请求签名，算法见接入指南 (required)
+     * @param timestamp Unix 时间戳（秒） (required)
+     * @param quantity 库存修改值。全量更新须 &gt;&#x3D;0；增量更新可为负，但结果不能小于 0 (required)
+     * @param numIid 商品数字 ID (optional)
+     * @param outerId SKU 商家编码；与 sku_id 同时传时以 sku_id 为准 (optional)
+     * @param skuId 要操作的 SKU 数字 ID；有 SKU 的商品必须指定 sku_id 或 outer_id (optional)
+     * @param sysid 系统 ID：101 云海 / 109 快乐帮手；不传保持原转发 (optional)
+     * @param tbSellerNick 淘宝店铺 nick (optional)
+     * @param type 库存更新方式：1 全量更新（默认），2 增量更新 (optional)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> 业务响应（HTTP 200，以 code 判断成败） </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td>  </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call taobaoItemQuantityUpdateAsync(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nonnull String quantity, @jakarta.annotation.Nullable String numIid, @jakarta.annotation.Nullable String outerId, @jakarta.annotation.Nullable String skuId, @jakarta.annotation.Nullable String sysid, @jakarta.annotation.Nullable String tbSellerNick, @jakarta.annotation.Nullable String type, final ApiCallback<TaobaoItemQuantityUpdate200Response> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = taobaoItemQuantityUpdateValidateBeforeCall(appid, sign, timestamp, quantity, numIid, outerId, skuId, sysid, tbSellerNick, type, _callback);
+        Type localVarReturnType = new TypeToken<TaobaoItemQuantityUpdate200Response>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
     /**
      * Build call for taobaoItemsOnsaleGet
      * @param appid 合作伙伴 AppId (required)

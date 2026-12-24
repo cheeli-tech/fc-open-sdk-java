@@ -30,7 +30,9 @@ import com.fw199.openapi.model.CainiaoGuoguoCancelSendOrder200Response;
 import com.fw199.openapi.model.CainiaoGuoguoCreateSendOrder200Response;
 import com.fw199.openapi.model.CainiaoGuoguoModifySendOrder200Response;
 import com.fw199.openapi.model.CainiaoGuoguoQuerySendOrderFullDetail200Response;
+import com.fw199.openapi.model.CainiaoGuoguoQuerySendOrderList200Response;
 import com.fw199.openapi.model.CainiaoGuoguoQuerySendServiceDetail200Response;
+import com.fw199.openapi.model.CainiaoGuoguoRepaySendOrder200Response;
 
 import java.lang.reflect.Type;
 import java.util.ArrayList;
@@ -176,7 +178,7 @@ public class CainiaoGuoguoApi {
 
     /**
      * 取消上门寄件订单
-     * 对接菜鸟 Link 接口 &#x60;GUOGUO_CANCEL_SEND_ORDER&#x60;，取消裹裹上门寄件订单。  - **request_data**（必填）：JSON 字符串，字段与菜鸟实体对齐，业务参数放在 &#x60;request&#x60; 下。必填：&#x60;request.orderId&#x60;、&#x60;request.reasonCode&#x60;、&#x60;request.reasonDesc&#x60;；可选：&#x60;cnAccountId&#x60;、&#x60;operatorType&#x60;、&#x60;externalUserId&#x60;。&#x60;orderId&#x60; / &#x60;cnAccountId&#x60; 取自「创建上门取件订单」的返回 - &#x60;accessOption.accessCode&#x60;（接入编码）由蜂巢平台填充，无需传入 - 成功时 &#x60;data&#x60; 为空对象；失败时 &#x60;message&#x60; 为上游的 &#x60;statusCode:statusMessage&#x60; - 权限标识：&#x60;cn_guoguo_cancel_send_order&#x60;；上游取消成功后才计费  &#x60;request_data&#x60; 示例：  &#x60;&#x60;&#x60;json {\&quot;request\&quot;:{\&quot;cnAccountId\&quot;:\&quot;12345678\&quot;,\&quot;orderId\&quot;:12345678,\&quot;reasonCode\&quot;:\&quot;-1\&quot;,\&quot;reasonDesc\&quot;:\&quot;地址填写错误了\&quot;}} &#x60;&#x60;&#x60;  详细说明见 [菜鸟开放平台 · 取消上门寄件订单](https://open.cainiao.com/api-doc/detail?category&#x3D;link&amp;type&#x3D;cainiao_moduan_management&amp;apiId&#x3D;GUOGUO_CANCEL_SEND_ORDER)。
+     * 对接菜鸟 Link 接口 &#x60;GUOGUO_CANCEL_SEND_ORDER&#x60;，取消裹裹上门寄件订单。  - **request_data**（必填）：JSON 字符串，业务参数放在 &#x60;request&#x60; 下。推荐传 &#x60;request.fcOrderNo&#x60; 或 &#x60;request.outOrderId&#x60;（兼容旧 &#x60;request.orderId&#x60;），服务端严格校验 &#x60;appid&#x60; 归属并自动回填菜鸟单号/账号；必填：&#x60;request.reasonCode&#x60;、&#x60;request.reasonDesc&#x60;；可选：&#x60;operatorType&#x60;、&#x60;externalUserId&#x60; - &#x60;accessOption.accessCode&#x60;（接入编码）由蜂巢平台填充，无需传入 - 成功时 &#x60;data&#x60; 为空对象，并同步将本地订单标记为已取消（&#x60;-1&#x60;） - 本地状态已明确不可取消时直接拒绝：已取消、已取件/揽收后、已完结；其余情况继续调菜鸟，失败时透传菜鸟原因 - 权限标识：&#x60;cn_guoguo_cancel_send_order&#x60;  &#x60;request_data&#x60; 示例：  &#x60;&#x60;&#x60;json {\&quot;request\&quot;:{\&quot;fcOrderNo\&quot;:\&quot;GG202612180001\&quot;,\&quot;reasonCode\&quot;:\&quot;-1\&quot;,\&quot;reasonDesc\&quot;:\&quot;地址填写错误了\&quot;}} &#x60;&#x60;&#x60;  详细说明见 [菜鸟开放平台 · 取消上门寄件订单](https://open.cainiao.com/api-doc/detail?category&#x3D;link&amp;type&#x3D;cainiao_moduan_management&amp;apiId&#x3D;GUOGUO_CANCEL_SEND_ORDER)。
      * @param appid 合作伙伴 AppId (required)
      * @param sign 请求签名，算法见接入指南 (required)
      * @param timestamp Unix 时间戳（秒） (required)
@@ -198,7 +200,7 @@ public class CainiaoGuoguoApi {
 
     /**
      * 取消上门寄件订单
-     * 对接菜鸟 Link 接口 &#x60;GUOGUO_CANCEL_SEND_ORDER&#x60;，取消裹裹上门寄件订单。  - **request_data**（必填）：JSON 字符串，字段与菜鸟实体对齐，业务参数放在 &#x60;request&#x60; 下。必填：&#x60;request.orderId&#x60;、&#x60;request.reasonCode&#x60;、&#x60;request.reasonDesc&#x60;；可选：&#x60;cnAccountId&#x60;、&#x60;operatorType&#x60;、&#x60;externalUserId&#x60;。&#x60;orderId&#x60; / &#x60;cnAccountId&#x60; 取自「创建上门取件订单」的返回 - &#x60;accessOption.accessCode&#x60;（接入编码）由蜂巢平台填充，无需传入 - 成功时 &#x60;data&#x60; 为空对象；失败时 &#x60;message&#x60; 为上游的 &#x60;statusCode:statusMessage&#x60; - 权限标识：&#x60;cn_guoguo_cancel_send_order&#x60;；上游取消成功后才计费  &#x60;request_data&#x60; 示例：  &#x60;&#x60;&#x60;json {\&quot;request\&quot;:{\&quot;cnAccountId\&quot;:\&quot;12345678\&quot;,\&quot;orderId\&quot;:12345678,\&quot;reasonCode\&quot;:\&quot;-1\&quot;,\&quot;reasonDesc\&quot;:\&quot;地址填写错误了\&quot;}} &#x60;&#x60;&#x60;  详细说明见 [菜鸟开放平台 · 取消上门寄件订单](https://open.cainiao.com/api-doc/detail?category&#x3D;link&amp;type&#x3D;cainiao_moduan_management&amp;apiId&#x3D;GUOGUO_CANCEL_SEND_ORDER)。
+     * 对接菜鸟 Link 接口 &#x60;GUOGUO_CANCEL_SEND_ORDER&#x60;，取消裹裹上门寄件订单。  - **request_data**（必填）：JSON 字符串，业务参数放在 &#x60;request&#x60; 下。推荐传 &#x60;request.fcOrderNo&#x60; 或 &#x60;request.outOrderId&#x60;（兼容旧 &#x60;request.orderId&#x60;），服务端严格校验 &#x60;appid&#x60; 归属并自动回填菜鸟单号/账号；必填：&#x60;request.reasonCode&#x60;、&#x60;request.reasonDesc&#x60;；可选：&#x60;operatorType&#x60;、&#x60;externalUserId&#x60; - &#x60;accessOption.accessCode&#x60;（接入编码）由蜂巢平台填充，无需传入 - 成功时 &#x60;data&#x60; 为空对象，并同步将本地订单标记为已取消（&#x60;-1&#x60;） - 本地状态已明确不可取消时直接拒绝：已取消、已取件/揽收后、已完结；其余情况继续调菜鸟，失败时透传菜鸟原因 - 权限标识：&#x60;cn_guoguo_cancel_send_order&#x60;  &#x60;request_data&#x60; 示例：  &#x60;&#x60;&#x60;json {\&quot;request\&quot;:{\&quot;fcOrderNo\&quot;:\&quot;GG202612180001\&quot;,\&quot;reasonCode\&quot;:\&quot;-1\&quot;,\&quot;reasonDesc\&quot;:\&quot;地址填写错误了\&quot;}} &#x60;&#x60;&#x60;  详细说明见 [菜鸟开放平台 · 取消上门寄件订单](https://open.cainiao.com/api-doc/detail?category&#x3D;link&amp;type&#x3D;cainiao_moduan_management&amp;apiId&#x3D;GUOGUO_CANCEL_SEND_ORDER)。
      * @param appid 合作伙伴 AppId (required)
      * @param sign 请求签名，算法见接入指南 (required)
      * @param timestamp Unix 时间戳（秒） (required)
@@ -221,7 +223,7 @@ public class CainiaoGuoguoApi {
 
     /**
      * 取消上门寄件订单 (asynchronously)
-     * 对接菜鸟 Link 接口 &#x60;GUOGUO_CANCEL_SEND_ORDER&#x60;，取消裹裹上门寄件订单。  - **request_data**（必填）：JSON 字符串，字段与菜鸟实体对齐，业务参数放在 &#x60;request&#x60; 下。必填：&#x60;request.orderId&#x60;、&#x60;request.reasonCode&#x60;、&#x60;request.reasonDesc&#x60;；可选：&#x60;cnAccountId&#x60;、&#x60;operatorType&#x60;、&#x60;externalUserId&#x60;。&#x60;orderId&#x60; / &#x60;cnAccountId&#x60; 取自「创建上门取件订单」的返回 - &#x60;accessOption.accessCode&#x60;（接入编码）由蜂巢平台填充，无需传入 - 成功时 &#x60;data&#x60; 为空对象；失败时 &#x60;message&#x60; 为上游的 &#x60;statusCode:statusMessage&#x60; - 权限标识：&#x60;cn_guoguo_cancel_send_order&#x60;；上游取消成功后才计费  &#x60;request_data&#x60; 示例：  &#x60;&#x60;&#x60;json {\&quot;request\&quot;:{\&quot;cnAccountId\&quot;:\&quot;12345678\&quot;,\&quot;orderId\&quot;:12345678,\&quot;reasonCode\&quot;:\&quot;-1\&quot;,\&quot;reasonDesc\&quot;:\&quot;地址填写错误了\&quot;}} &#x60;&#x60;&#x60;  详细说明见 [菜鸟开放平台 · 取消上门寄件订单](https://open.cainiao.com/api-doc/detail?category&#x3D;link&amp;type&#x3D;cainiao_moduan_management&amp;apiId&#x3D;GUOGUO_CANCEL_SEND_ORDER)。
+     * 对接菜鸟 Link 接口 &#x60;GUOGUO_CANCEL_SEND_ORDER&#x60;，取消裹裹上门寄件订单。  - **request_data**（必填）：JSON 字符串，业务参数放在 &#x60;request&#x60; 下。推荐传 &#x60;request.fcOrderNo&#x60; 或 &#x60;request.outOrderId&#x60;（兼容旧 &#x60;request.orderId&#x60;），服务端严格校验 &#x60;appid&#x60; 归属并自动回填菜鸟单号/账号；必填：&#x60;request.reasonCode&#x60;、&#x60;request.reasonDesc&#x60;；可选：&#x60;operatorType&#x60;、&#x60;externalUserId&#x60; - &#x60;accessOption.accessCode&#x60;（接入编码）由蜂巢平台填充，无需传入 - 成功时 &#x60;data&#x60; 为空对象，并同步将本地订单标记为已取消（&#x60;-1&#x60;） - 本地状态已明确不可取消时直接拒绝：已取消、已取件/揽收后、已完结；其余情况继续调菜鸟，失败时透传菜鸟原因 - 权限标识：&#x60;cn_guoguo_cancel_send_order&#x60;  &#x60;request_data&#x60; 示例：  &#x60;&#x60;&#x60;json {\&quot;request\&quot;:{\&quot;fcOrderNo\&quot;:\&quot;GG202612180001\&quot;,\&quot;reasonCode\&quot;:\&quot;-1\&quot;,\&quot;reasonDesc\&quot;:\&quot;地址填写错误了\&quot;}} &#x60;&#x60;&#x60;  详细说明见 [菜鸟开放平台 · 取消上门寄件订单](https://open.cainiao.com/api-doc/detail?category&#x3D;link&amp;type&#x3D;cainiao_moduan_management&amp;apiId&#x3D;GUOGUO_CANCEL_SEND_ORDER)。
      * @param appid 合作伙伴 AppId (required)
      * @param sign 请求签名，算法见接入指南 (required)
      * @param timestamp Unix 时间戳（秒） (required)
@@ -249,7 +251,7 @@ public class CainiaoGuoguoApi {
      * @param appid 合作伙伴 AppId (required)
      * @param sign 请求签名，算法见接入指南 (required)
      * @param timestamp Unix 时间戳（秒） (required)
-     * @param requestData 请求数据（JSON 字符串），结构见接口说明；含 request 与可选 out_order_no/item_weight/item_volume (optional)
+     * @param requestData 请求数据（JSON 字符串），结构见接口说明；含 request（outOrderInfoList 为集合，一次 1 条） (optional)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -345,11 +347,11 @@ public class CainiaoGuoguoApi {
 
     /**
      * 创建上门取件订单
-     * 对接菜鸟 Link 接口 &#x60;GUOGUO_CREATE_SEND_ORDER&#x60;，创建裹裹上门取件服务订单。  - **request_data**（必填）：JSON 字符串，字段与菜鸟 SDK 实体 &#x60;GuoguoCreateSendOrderRequest&#x60; 对齐，业务参数放在 &#x60;request&#x60; 下。必填：&#x60;request.externalUserId&#x60;、&#x60;request.itemId&#x60;、&#x60;request.itemVersion&#x60;、&#x60;request.timeType&#x60;、&#x60;request.senderInfo&#x60; 与 &#x60;request.receiverInfo&#x60;（均需 &#x60;name&#x60;/&#x60;mobile&#x60;/&#x60;fullAddressDetail&#x60;）；可选：&#x60;externalUserMobile&#x60;、&#x60;appointGotStartTime&#x60;/&#x60;appointGotEndTime&#x60;（预约上门时间）、&#x60;outOrderInfoList&#x60;、&#x60;designatedDeliveryUserId&#x60;、&#x60;designatedProviderId&#x60;、&#x60;extensionMap&#x60;、&#x60;userRemark&#x60;、&#x60;externalUserType&#x60; - &#x60;itemId&#x60; / &#x60;itemVersion&#x60; 取自「查询寄件服务详情」返回的服务 &#x60;code&#x60; / &#x60;version&#x60; - &#x60;accessOption.accessCode&#x60;（接入编码）由蜂巢平台填充，无需传入 - 权限标识：&#x60;cn_guoguo_create_send_order&#x60;；上游下单成功后才计费  &#x60;request_data&#x60; 示例：  &#x60;&#x60;&#x60;json {\&quot;request\&quot;:{\&quot;externalUserId\&quot;:\&quot;12345678\&quot;,\&quot;itemId\&quot;:3000000080,\&quot;itemVersion\&quot;:2,\&quot;senderInfo\&quot;:{\&quot;name\&quot;:\&quot;张三\&quot;,\&quot;mobile\&quot;:\&quot;15158888888\&quot;,\&quot;fullAddressDetail\&quot;:\&quot;浙江省杭州市西湖区蒋村街道西溪首座B1-2小邮局\&quot;},\&quot;receiverInfo\&quot;:{\&quot;name\&quot;:\&quot;李四\&quot;,\&quot;mobile\&quot;:\&quot;15158888888\&quot;,\&quot;fullAddressDetail\&quot;:\&quot;浙江省杭州市西湖区蒋村街道西溪首座2单元3栋501\&quot;},\&quot;timeType\&quot;:1}} &#x60;&#x60;&#x60;  详细说明见 [菜鸟开放平台 · 创建上门取件订单](https://open.cainiao.com/api-doc/detail?category&#x3D;link&amp;type&#x3D;cainiao_moduan_management&amp;apiId&#x3D;GUOGUO_CREATE_SEND_ORDER)。
+     * 对接菜鸟 Link 接口 &#x60;GUOGUO_CREATE_SEND_ORDER&#x60;，创建裹裹上门取件服务订单。  - **request_data**（必填）：JSON 字符串，业务参数放在 &#x60;request&#x60; 下。必填：&#x60;request.externalUserId&#x60;、&#x60;request.itemId&#x60;、&#x60;request.itemVersion&#x60;、&#x60;request.timeType&#x60;、&#x60;request.senderInfo&#x60; 与 &#x60;request.receiverInfo&#x60;（均需 &#x60;name&#x60;/&#x60;mobile&#x60;/&#x60;fullAddressDetail&#x60;）、&#x60;request.outOrderInfoList&#x60;（集合，一次只提交 1 条，含 &#x60;outOrderId&#x60;，同 appid 唯一）；可选：&#x60;externalUserMobile&#x60;、&#x60;appointGotStartTime&#x60;/&#x60;appointGotEndTime&#x60;、&#x60;designatedDeliveryUserId&#x60;、&#x60;designatedProviderId&#x60;、&#x60;extensionMap&#x60;、&#x60;userRemark&#x60;、&#x60;externalUserType&#x60; - 平台生成 &#x60;fc_order_no&#x60; 作为菜鸟 &#x60;outOrderId&#x60;；先落库再调菜鸟 - &#x60;itemId&#x60; / &#x60;itemVersion&#x60; 取自「查询寄件服务详情」返回的服务 &#x60;code&#x60; / &#x60;version&#x60; - &#x60;accessOption.accessCode&#x60;（接入编码）由蜂巢平台填充，无需传入 - 创建时校验开发者账户余额不少于 50 元，不足则返回「余额不足50元，不能创建订单，请先充值」；创建成功不扣费 - &#x60;userRemark&#x60; 只能填备注编码 1-21，多个用英文逗号分隔（如 &#x60;13,14&#x60;），不支持自定义文字：1 带包装袋、2 带胶带、3 不要打电话、4 上门时安静、5 放在家门口、6 放在水表箱、7 放物业、8 放门卫、9 放前台、10 放快递代寄点、11 当面交件、12 需要电联、13 放家门口、14 别打电话、15 别敲门、16 别按门铃、17 请尽快接单避免用户取消、18 运费自动扣，取件码发寄件手机，需电联，时间不符可改期、19 快递费平台支付，不用向寄件人收取、20 不允许取消订单、21 若无法打印面单，可提醒客户在下单平台完成费用补缴 - 权限标识：&#x60;cn_guoguo_create_send_order&#x60;；服务费在核价成功后与实际运费一并扣除  &#x60;request_data&#x60; 示例：  &#x60;&#x60;&#x60;json {\&quot;request\&quot;:{\&quot;externalUserId\&quot;:\&quot;12345678\&quot;,\&quot;itemId\&quot;:3000000080,\&quot;itemVersion\&quot;:2,\&quot;senderInfo\&quot;:{\&quot;name\&quot;:\&quot;张三\&quot;,\&quot;mobile\&quot;:\&quot;15158888888\&quot;,\&quot;fullAddressDetail\&quot;:\&quot;浙江省杭州市西湖区蒋村街道西溪首座B1-2小邮局\&quot;},\&quot;receiverInfo\&quot;:{\&quot;name\&quot;:\&quot;李四\&quot;,\&quot;mobile\&quot;:\&quot;15158888888\&quot;,\&quot;fullAddressDetail\&quot;:\&quot;浙江省杭州市西湖区蒋村街道西溪首座2单元3栋501\&quot;},\&quot;timeType\&quot;:1,\&quot;outOrderInfoList\&quot;:[{\&quot;outOrderId\&quot;:\&quot;ITEM20251211001\&quot;,\&quot;itemTitle\&quot;:\&quot;衣服\&quot;,\&quot;itemType\&quot;:\&quot;CLOTHES\&quot;,\&quot;weight\&quot;:1.0}]}} &#x60;&#x60;&#x60;  详细说明见 [菜鸟开放平台 · 创建上门取件订单](https://open.cainiao.com/api-doc/detail?category&#x3D;link&amp;type&#x3D;cainiao_moduan_management&amp;apiId&#x3D;GUOGUO_CREATE_SEND_ORDER)。
      * @param appid 合作伙伴 AppId (required)
      * @param sign 请求签名，算法见接入指南 (required)
      * @param timestamp Unix 时间戳（秒） (required)
-     * @param requestData 请求数据（JSON 字符串），结构见接口说明；含 request 与可选 out_order_no/item_weight/item_volume (optional)
+     * @param requestData 请求数据（JSON 字符串），结构见接口说明；含 request（outOrderInfoList 为集合，一次 1 条） (optional)
      * @return CainiaoGuoguoCreateSendOrder200Response
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -367,11 +369,11 @@ public class CainiaoGuoguoApi {
 
     /**
      * 创建上门取件订单
-     * 对接菜鸟 Link 接口 &#x60;GUOGUO_CREATE_SEND_ORDER&#x60;，创建裹裹上门取件服务订单。  - **request_data**（必填）：JSON 字符串，字段与菜鸟 SDK 实体 &#x60;GuoguoCreateSendOrderRequest&#x60; 对齐，业务参数放在 &#x60;request&#x60; 下。必填：&#x60;request.externalUserId&#x60;、&#x60;request.itemId&#x60;、&#x60;request.itemVersion&#x60;、&#x60;request.timeType&#x60;、&#x60;request.senderInfo&#x60; 与 &#x60;request.receiverInfo&#x60;（均需 &#x60;name&#x60;/&#x60;mobile&#x60;/&#x60;fullAddressDetail&#x60;）；可选：&#x60;externalUserMobile&#x60;、&#x60;appointGotStartTime&#x60;/&#x60;appointGotEndTime&#x60;（预约上门时间）、&#x60;outOrderInfoList&#x60;、&#x60;designatedDeliveryUserId&#x60;、&#x60;designatedProviderId&#x60;、&#x60;extensionMap&#x60;、&#x60;userRemark&#x60;、&#x60;externalUserType&#x60; - &#x60;itemId&#x60; / &#x60;itemVersion&#x60; 取自「查询寄件服务详情」返回的服务 &#x60;code&#x60; / &#x60;version&#x60; - &#x60;accessOption.accessCode&#x60;（接入编码）由蜂巢平台填充，无需传入 - 权限标识：&#x60;cn_guoguo_create_send_order&#x60;；上游下单成功后才计费  &#x60;request_data&#x60; 示例：  &#x60;&#x60;&#x60;json {\&quot;request\&quot;:{\&quot;externalUserId\&quot;:\&quot;12345678\&quot;,\&quot;itemId\&quot;:3000000080,\&quot;itemVersion\&quot;:2,\&quot;senderInfo\&quot;:{\&quot;name\&quot;:\&quot;张三\&quot;,\&quot;mobile\&quot;:\&quot;15158888888\&quot;,\&quot;fullAddressDetail\&quot;:\&quot;浙江省杭州市西湖区蒋村街道西溪首座B1-2小邮局\&quot;},\&quot;receiverInfo\&quot;:{\&quot;name\&quot;:\&quot;李四\&quot;,\&quot;mobile\&quot;:\&quot;15158888888\&quot;,\&quot;fullAddressDetail\&quot;:\&quot;浙江省杭州市西湖区蒋村街道西溪首座2单元3栋501\&quot;},\&quot;timeType\&quot;:1}} &#x60;&#x60;&#x60;  详细说明见 [菜鸟开放平台 · 创建上门取件订单](https://open.cainiao.com/api-doc/detail?category&#x3D;link&amp;type&#x3D;cainiao_moduan_management&amp;apiId&#x3D;GUOGUO_CREATE_SEND_ORDER)。
+     * 对接菜鸟 Link 接口 &#x60;GUOGUO_CREATE_SEND_ORDER&#x60;，创建裹裹上门取件服务订单。  - **request_data**（必填）：JSON 字符串，业务参数放在 &#x60;request&#x60; 下。必填：&#x60;request.externalUserId&#x60;、&#x60;request.itemId&#x60;、&#x60;request.itemVersion&#x60;、&#x60;request.timeType&#x60;、&#x60;request.senderInfo&#x60; 与 &#x60;request.receiverInfo&#x60;（均需 &#x60;name&#x60;/&#x60;mobile&#x60;/&#x60;fullAddressDetail&#x60;）、&#x60;request.outOrderInfoList&#x60;（集合，一次只提交 1 条，含 &#x60;outOrderId&#x60;，同 appid 唯一）；可选：&#x60;externalUserMobile&#x60;、&#x60;appointGotStartTime&#x60;/&#x60;appointGotEndTime&#x60;、&#x60;designatedDeliveryUserId&#x60;、&#x60;designatedProviderId&#x60;、&#x60;extensionMap&#x60;、&#x60;userRemark&#x60;、&#x60;externalUserType&#x60; - 平台生成 &#x60;fc_order_no&#x60; 作为菜鸟 &#x60;outOrderId&#x60;；先落库再调菜鸟 - &#x60;itemId&#x60; / &#x60;itemVersion&#x60; 取自「查询寄件服务详情」返回的服务 &#x60;code&#x60; / &#x60;version&#x60; - &#x60;accessOption.accessCode&#x60;（接入编码）由蜂巢平台填充，无需传入 - 创建时校验开发者账户余额不少于 50 元，不足则返回「余额不足50元，不能创建订单，请先充值」；创建成功不扣费 - &#x60;userRemark&#x60; 只能填备注编码 1-21，多个用英文逗号分隔（如 &#x60;13,14&#x60;），不支持自定义文字：1 带包装袋、2 带胶带、3 不要打电话、4 上门时安静、5 放在家门口、6 放在水表箱、7 放物业、8 放门卫、9 放前台、10 放快递代寄点、11 当面交件、12 需要电联、13 放家门口、14 别打电话、15 别敲门、16 别按门铃、17 请尽快接单避免用户取消、18 运费自动扣，取件码发寄件手机，需电联，时间不符可改期、19 快递费平台支付，不用向寄件人收取、20 不允许取消订单、21 若无法打印面单，可提醒客户在下单平台完成费用补缴 - 权限标识：&#x60;cn_guoguo_create_send_order&#x60;；服务费在核价成功后与实际运费一并扣除  &#x60;request_data&#x60; 示例：  &#x60;&#x60;&#x60;json {\&quot;request\&quot;:{\&quot;externalUserId\&quot;:\&quot;12345678\&quot;,\&quot;itemId\&quot;:3000000080,\&quot;itemVersion\&quot;:2,\&quot;senderInfo\&quot;:{\&quot;name\&quot;:\&quot;张三\&quot;,\&quot;mobile\&quot;:\&quot;15158888888\&quot;,\&quot;fullAddressDetail\&quot;:\&quot;浙江省杭州市西湖区蒋村街道西溪首座B1-2小邮局\&quot;},\&quot;receiverInfo\&quot;:{\&quot;name\&quot;:\&quot;李四\&quot;,\&quot;mobile\&quot;:\&quot;15158888888\&quot;,\&quot;fullAddressDetail\&quot;:\&quot;浙江省杭州市西湖区蒋村街道西溪首座2单元3栋501\&quot;},\&quot;timeType\&quot;:1,\&quot;outOrderInfoList\&quot;:[{\&quot;outOrderId\&quot;:\&quot;ITEM20251211001\&quot;,\&quot;itemTitle\&quot;:\&quot;衣服\&quot;,\&quot;itemType\&quot;:\&quot;CLOTHES\&quot;,\&quot;weight\&quot;:1.0}]}} &#x60;&#x60;&#x60;  详细说明见 [菜鸟开放平台 · 创建上门取件订单](https://open.cainiao.com/api-doc/detail?category&#x3D;link&amp;type&#x3D;cainiao_moduan_management&amp;apiId&#x3D;GUOGUO_CREATE_SEND_ORDER)。
      * @param appid 合作伙伴 AppId (required)
      * @param sign 请求签名，算法见接入指南 (required)
      * @param timestamp Unix 时间戳（秒） (required)
-     * @param requestData 请求数据（JSON 字符串），结构见接口说明；含 request 与可选 out_order_no/item_weight/item_volume (optional)
+     * @param requestData 请求数据（JSON 字符串），结构见接口说明；含 request（outOrderInfoList 为集合，一次 1 条） (optional)
      * @return ApiResponse&lt;CainiaoGuoguoCreateSendOrder200Response&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -390,11 +392,11 @@ public class CainiaoGuoguoApi {
 
     /**
      * 创建上门取件订单 (asynchronously)
-     * 对接菜鸟 Link 接口 &#x60;GUOGUO_CREATE_SEND_ORDER&#x60;，创建裹裹上门取件服务订单。  - **request_data**（必填）：JSON 字符串，字段与菜鸟 SDK 实体 &#x60;GuoguoCreateSendOrderRequest&#x60; 对齐，业务参数放在 &#x60;request&#x60; 下。必填：&#x60;request.externalUserId&#x60;、&#x60;request.itemId&#x60;、&#x60;request.itemVersion&#x60;、&#x60;request.timeType&#x60;、&#x60;request.senderInfo&#x60; 与 &#x60;request.receiverInfo&#x60;（均需 &#x60;name&#x60;/&#x60;mobile&#x60;/&#x60;fullAddressDetail&#x60;）；可选：&#x60;externalUserMobile&#x60;、&#x60;appointGotStartTime&#x60;/&#x60;appointGotEndTime&#x60;（预约上门时间）、&#x60;outOrderInfoList&#x60;、&#x60;designatedDeliveryUserId&#x60;、&#x60;designatedProviderId&#x60;、&#x60;extensionMap&#x60;、&#x60;userRemark&#x60;、&#x60;externalUserType&#x60; - &#x60;itemId&#x60; / &#x60;itemVersion&#x60; 取自「查询寄件服务详情」返回的服务 &#x60;code&#x60; / &#x60;version&#x60; - &#x60;accessOption.accessCode&#x60;（接入编码）由蜂巢平台填充，无需传入 - 权限标识：&#x60;cn_guoguo_create_send_order&#x60;；上游下单成功后才计费  &#x60;request_data&#x60; 示例：  &#x60;&#x60;&#x60;json {\&quot;request\&quot;:{\&quot;externalUserId\&quot;:\&quot;12345678\&quot;,\&quot;itemId\&quot;:3000000080,\&quot;itemVersion\&quot;:2,\&quot;senderInfo\&quot;:{\&quot;name\&quot;:\&quot;张三\&quot;,\&quot;mobile\&quot;:\&quot;15158888888\&quot;,\&quot;fullAddressDetail\&quot;:\&quot;浙江省杭州市西湖区蒋村街道西溪首座B1-2小邮局\&quot;},\&quot;receiverInfo\&quot;:{\&quot;name\&quot;:\&quot;李四\&quot;,\&quot;mobile\&quot;:\&quot;15158888888\&quot;,\&quot;fullAddressDetail\&quot;:\&quot;浙江省杭州市西湖区蒋村街道西溪首座2单元3栋501\&quot;},\&quot;timeType\&quot;:1}} &#x60;&#x60;&#x60;  详细说明见 [菜鸟开放平台 · 创建上门取件订单](https://open.cainiao.com/api-doc/detail?category&#x3D;link&amp;type&#x3D;cainiao_moduan_management&amp;apiId&#x3D;GUOGUO_CREATE_SEND_ORDER)。
+     * 对接菜鸟 Link 接口 &#x60;GUOGUO_CREATE_SEND_ORDER&#x60;，创建裹裹上门取件服务订单。  - **request_data**（必填）：JSON 字符串，业务参数放在 &#x60;request&#x60; 下。必填：&#x60;request.externalUserId&#x60;、&#x60;request.itemId&#x60;、&#x60;request.itemVersion&#x60;、&#x60;request.timeType&#x60;、&#x60;request.senderInfo&#x60; 与 &#x60;request.receiverInfo&#x60;（均需 &#x60;name&#x60;/&#x60;mobile&#x60;/&#x60;fullAddressDetail&#x60;）、&#x60;request.outOrderInfoList&#x60;（集合，一次只提交 1 条，含 &#x60;outOrderId&#x60;，同 appid 唯一）；可选：&#x60;externalUserMobile&#x60;、&#x60;appointGotStartTime&#x60;/&#x60;appointGotEndTime&#x60;、&#x60;designatedDeliveryUserId&#x60;、&#x60;designatedProviderId&#x60;、&#x60;extensionMap&#x60;、&#x60;userRemark&#x60;、&#x60;externalUserType&#x60; - 平台生成 &#x60;fc_order_no&#x60; 作为菜鸟 &#x60;outOrderId&#x60;；先落库再调菜鸟 - &#x60;itemId&#x60; / &#x60;itemVersion&#x60; 取自「查询寄件服务详情」返回的服务 &#x60;code&#x60; / &#x60;version&#x60; - &#x60;accessOption.accessCode&#x60;（接入编码）由蜂巢平台填充，无需传入 - 创建时校验开发者账户余额不少于 50 元，不足则返回「余额不足50元，不能创建订单，请先充值」；创建成功不扣费 - &#x60;userRemark&#x60; 只能填备注编码 1-21，多个用英文逗号分隔（如 &#x60;13,14&#x60;），不支持自定义文字：1 带包装袋、2 带胶带、3 不要打电话、4 上门时安静、5 放在家门口、6 放在水表箱、7 放物业、8 放门卫、9 放前台、10 放快递代寄点、11 当面交件、12 需要电联、13 放家门口、14 别打电话、15 别敲门、16 别按门铃、17 请尽快接单避免用户取消、18 运费自动扣，取件码发寄件手机，需电联，时间不符可改期、19 快递费平台支付，不用向寄件人收取、20 不允许取消订单、21 若无法打印面单，可提醒客户在下单平台完成费用补缴 - 权限标识：&#x60;cn_guoguo_create_send_order&#x60;；服务费在核价成功后与实际运费一并扣除  &#x60;request_data&#x60; 示例：  &#x60;&#x60;&#x60;json {\&quot;request\&quot;:{\&quot;externalUserId\&quot;:\&quot;12345678\&quot;,\&quot;itemId\&quot;:3000000080,\&quot;itemVersion\&quot;:2,\&quot;senderInfo\&quot;:{\&quot;name\&quot;:\&quot;张三\&quot;,\&quot;mobile\&quot;:\&quot;15158888888\&quot;,\&quot;fullAddressDetail\&quot;:\&quot;浙江省杭州市西湖区蒋村街道西溪首座B1-2小邮局\&quot;},\&quot;receiverInfo\&quot;:{\&quot;name\&quot;:\&quot;李四\&quot;,\&quot;mobile\&quot;:\&quot;15158888888\&quot;,\&quot;fullAddressDetail\&quot;:\&quot;浙江省杭州市西湖区蒋村街道西溪首座2单元3栋501\&quot;},\&quot;timeType\&quot;:1,\&quot;outOrderInfoList\&quot;:[{\&quot;outOrderId\&quot;:\&quot;ITEM20251211001\&quot;,\&quot;itemTitle\&quot;:\&quot;衣服\&quot;,\&quot;itemType\&quot;:\&quot;CLOTHES\&quot;,\&quot;weight\&quot;:1.0}]}} &#x60;&#x60;&#x60;  详细说明见 [菜鸟开放平台 · 创建上门取件订单](https://open.cainiao.com/api-doc/detail?category&#x3D;link&amp;type&#x3D;cainiao_moduan_management&amp;apiId&#x3D;GUOGUO_CREATE_SEND_ORDER)。
      * @param appid 合作伙伴 AppId (required)
      * @param sign 请求签名，算法见接入指南 (required)
      * @param timestamp Unix 时间戳（秒） (required)
-     * @param requestData 请求数据（JSON 字符串），结构见接口说明；含 request 与可选 out_order_no/item_weight/item_volume (optional)
+     * @param requestData 请求数据（JSON 字符串），结构见接口说明；含 request（outOrderInfoList 为集合，一次 1 条） (optional)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -514,7 +516,7 @@ public class CainiaoGuoguoApi {
 
     /**
      * 修改上门取件订单
-     * 对接菜鸟 Link 接口 &#x60;GUOGUO_MODIFY_SEND_ORDER&#x60;，修改裹裹上门取件订单（备注、预约时间、寄/收件人信息）。  - **request_data**（必填）：JSON 字符串，字段与菜鸟实体对齐，业务参数放在 &#x60;request&#x60; 下。必填：&#x60;request.cnAccountId&#x60;、&#x60;request.orderId&#x60;、&#x60;request.operatorType&#x60;、&#x60;request.externalUserId&#x60;（&#x60;cnAccountId&#x60;/&#x60;orderId&#x60; 取自「创建上门取件订单」的返回）；可选：&#x60;userRemark&#x60;、&#x60;appointmentStart&#x60;/&#x60;appointmentEnd&#x60;、&#x60;receiverInfo&#x60;、&#x60;senderInfo&#x60;。传 &#x60;receiverInfo&#x60;/&#x60;senderInfo&#x60; 时，&#x60;name&#x60;、&#x60;mobile&#x60;、&#x60;provinceName&#x60;、&#x60;cityName&#x60;、&#x60;areaName&#x60;、&#x60;address&#x60; 必填，&#x60;fullAddressDetail&#x60; 可选 - &#x60;accessOption.accessCode&#x60;（接入编码）由蜂巢平台填充，无需传入 - 成功时 &#x60;data&#x60; 为空对象；失败时 &#x60;message&#x60; 为上游的 &#x60;statusCode:statusMessage&#x60; - 权限标识：&#x60;cn_guoguo_modify_send_order&#x60;；上游修改成功后才计费  &#x60;request_data&#x60; 示例：  &#x60;&#x60;&#x60;json {\&quot;request\&quot;:{\&quot;cnAccountId\&quot;:\&quot;12345678\&quot;,\&quot;orderId\&quot;:12345678,\&quot;operatorType\&quot;:1,\&quot;externalUserId\&quot;:\&quot;AABBCC\&quot;,\&quot;userRemark\&quot;:\&quot;要爬楼\&quot;,\&quot;appointmentStart\&quot;:\&quot;2020-12-18 15:00:00\&quot;,\&quot;appointmentEnd\&quot;:\&quot;2020-12-18 17:00:00\&quot;,\&quot;receiverInfo\&quot;:{\&quot;name\&quot;:\&quot;李四\&quot;,\&quot;mobile\&quot;:\&quot;15158888888\&quot;,\&quot;provinceName\&quot;:\&quot;浙江省\&quot;,\&quot;cityName\&quot;:\&quot;杭州市\&quot;,\&quot;areaName\&quot;:\&quot;西湖区\&quot;,\&quot;address\&quot;:\&quot;蒋村街道西溪首座2单元3栋501\&quot;}}} &#x60;&#x60;&#x60;  详细说明见 [菜鸟开放平台 · 修改上门取件订单](https://open.cainiao.com/api-doc/detail?category&#x3D;link&amp;type&#x3D;cainiao_moduan_management&amp;apiId&#x3D;GUOGUO_MODIFY_SEND_ORDER)。
+     * 对接菜鸟 Link 接口 &#x60;GUOGUO_MODIFY_SEND_ORDER&#x60;，修改裹裹上门取件订单（备注、预约时间、寄/收件人信息）。  - **request_data**（必填）：JSON 字符串，业务参数放在 &#x60;request&#x60; 下。推荐传 &#x60;request.fcOrderNo&#x60; 或 &#x60;request.outOrderId&#x60;（兼容旧 &#x60;request.orderId&#x60;），服务端严格校验 &#x60;appid&#x60; 归属并自动回填菜鸟单号/账号；必填：&#x60;request.operatorType&#x60;、&#x60;request.externalUserId&#x60;；可选：&#x60;userRemark&#x60;、&#x60;appointmentStart&#x60;/&#x60;appointmentEnd&#x60;、&#x60;receiverInfo&#x60;、&#x60;senderInfo&#x60;。传 &#x60;receiverInfo&#x60;/&#x60;senderInfo&#x60; 时，&#x60;name&#x60;、&#x60;mobile&#x60;、&#x60;provinceName&#x60;、&#x60;cityName&#x60;、&#x60;areaName&#x60;、&#x60;address&#x60; 必填，&#x60;fullAddressDetail&#x60; 可选 - &#x60;userRemark&#x60; 规则同创建订单：只能填备注编码 1-21，多个用英文逗号分隔（如 &#x60;13,14&#x60;），不支持自定义文字 - &#x60;accessOption.accessCode&#x60;（接入编码）由蜂巢平台填充，无需传入 - 成功时 &#x60;data&#x60; 为空对象；失败时 &#x60;message&#x60; 为上游的 &#x60;statusCode:statusMessage&#x60; - 权限标识：&#x60;cn_guoguo_modify_send_order&#x60;  &#x60;request_data&#x60; 示例：  &#x60;&#x60;&#x60;json {\&quot;request\&quot;:{\&quot;fcOrderNo\&quot;:\&quot;GG202612180001\&quot;,\&quot;operatorType\&quot;:1,\&quot;externalUserId\&quot;:\&quot;AABBCC\&quot;,\&quot;userRemark\&quot;:\&quot;13,14\&quot;,\&quot;appointmentStart\&quot;:\&quot;2020-12-18 15:00:00\&quot;,\&quot;appointmentEnd\&quot;:\&quot;2020-12-18 17:00:00\&quot;,\&quot;receiverInfo\&quot;:{\&quot;name\&quot;:\&quot;李四\&quot;,\&quot;mobile\&quot;:\&quot;15158888888\&quot;,\&quot;provinceName\&quot;:\&quot;浙江省\&quot;,\&quot;cityName\&quot;:\&quot;杭州市\&quot;,\&quot;areaName\&quot;:\&quot;西湖区\&quot;,\&quot;address\&quot;:\&quot;蒋村街道西溪首座2单元3栋501\&quot;}}} &#x60;&#x60;&#x60;  详细说明见 [菜鸟开放平台 · 修改上门取件订单](https://open.cainiao.com/api-doc/detail?category&#x3D;link&amp;type&#x3D;cainiao_moduan_management&amp;apiId&#x3D;GUOGUO_MODIFY_SEND_ORDER)。
      * @param appid 合作伙伴 AppId (required)
      * @param sign 请求签名，算法见接入指南 (required)
      * @param timestamp Unix 时间戳（秒） (required)
@@ -536,7 +538,7 @@ public class CainiaoGuoguoApi {
 
     /**
      * 修改上门取件订单
-     * 对接菜鸟 Link 接口 &#x60;GUOGUO_MODIFY_SEND_ORDER&#x60;，修改裹裹上门取件订单（备注、预约时间、寄/收件人信息）。  - **request_data**（必填）：JSON 字符串，字段与菜鸟实体对齐，业务参数放在 &#x60;request&#x60; 下。必填：&#x60;request.cnAccountId&#x60;、&#x60;request.orderId&#x60;、&#x60;request.operatorType&#x60;、&#x60;request.externalUserId&#x60;（&#x60;cnAccountId&#x60;/&#x60;orderId&#x60; 取自「创建上门取件订单」的返回）；可选：&#x60;userRemark&#x60;、&#x60;appointmentStart&#x60;/&#x60;appointmentEnd&#x60;、&#x60;receiverInfo&#x60;、&#x60;senderInfo&#x60;。传 &#x60;receiverInfo&#x60;/&#x60;senderInfo&#x60; 时，&#x60;name&#x60;、&#x60;mobile&#x60;、&#x60;provinceName&#x60;、&#x60;cityName&#x60;、&#x60;areaName&#x60;、&#x60;address&#x60; 必填，&#x60;fullAddressDetail&#x60; 可选 - &#x60;accessOption.accessCode&#x60;（接入编码）由蜂巢平台填充，无需传入 - 成功时 &#x60;data&#x60; 为空对象；失败时 &#x60;message&#x60; 为上游的 &#x60;statusCode:statusMessage&#x60; - 权限标识：&#x60;cn_guoguo_modify_send_order&#x60;；上游修改成功后才计费  &#x60;request_data&#x60; 示例：  &#x60;&#x60;&#x60;json {\&quot;request\&quot;:{\&quot;cnAccountId\&quot;:\&quot;12345678\&quot;,\&quot;orderId\&quot;:12345678,\&quot;operatorType\&quot;:1,\&quot;externalUserId\&quot;:\&quot;AABBCC\&quot;,\&quot;userRemark\&quot;:\&quot;要爬楼\&quot;,\&quot;appointmentStart\&quot;:\&quot;2020-12-18 15:00:00\&quot;,\&quot;appointmentEnd\&quot;:\&quot;2020-12-18 17:00:00\&quot;,\&quot;receiverInfo\&quot;:{\&quot;name\&quot;:\&quot;李四\&quot;,\&quot;mobile\&quot;:\&quot;15158888888\&quot;,\&quot;provinceName\&quot;:\&quot;浙江省\&quot;,\&quot;cityName\&quot;:\&quot;杭州市\&quot;,\&quot;areaName\&quot;:\&quot;西湖区\&quot;,\&quot;address\&quot;:\&quot;蒋村街道西溪首座2单元3栋501\&quot;}}} &#x60;&#x60;&#x60;  详细说明见 [菜鸟开放平台 · 修改上门取件订单](https://open.cainiao.com/api-doc/detail?category&#x3D;link&amp;type&#x3D;cainiao_moduan_management&amp;apiId&#x3D;GUOGUO_MODIFY_SEND_ORDER)。
+     * 对接菜鸟 Link 接口 &#x60;GUOGUO_MODIFY_SEND_ORDER&#x60;，修改裹裹上门取件订单（备注、预约时间、寄/收件人信息）。  - **request_data**（必填）：JSON 字符串，业务参数放在 &#x60;request&#x60; 下。推荐传 &#x60;request.fcOrderNo&#x60; 或 &#x60;request.outOrderId&#x60;（兼容旧 &#x60;request.orderId&#x60;），服务端严格校验 &#x60;appid&#x60; 归属并自动回填菜鸟单号/账号；必填：&#x60;request.operatorType&#x60;、&#x60;request.externalUserId&#x60;；可选：&#x60;userRemark&#x60;、&#x60;appointmentStart&#x60;/&#x60;appointmentEnd&#x60;、&#x60;receiverInfo&#x60;、&#x60;senderInfo&#x60;。传 &#x60;receiverInfo&#x60;/&#x60;senderInfo&#x60; 时，&#x60;name&#x60;、&#x60;mobile&#x60;、&#x60;provinceName&#x60;、&#x60;cityName&#x60;、&#x60;areaName&#x60;、&#x60;address&#x60; 必填，&#x60;fullAddressDetail&#x60; 可选 - &#x60;userRemark&#x60; 规则同创建订单：只能填备注编码 1-21，多个用英文逗号分隔（如 &#x60;13,14&#x60;），不支持自定义文字 - &#x60;accessOption.accessCode&#x60;（接入编码）由蜂巢平台填充，无需传入 - 成功时 &#x60;data&#x60; 为空对象；失败时 &#x60;message&#x60; 为上游的 &#x60;statusCode:statusMessage&#x60; - 权限标识：&#x60;cn_guoguo_modify_send_order&#x60;  &#x60;request_data&#x60; 示例：  &#x60;&#x60;&#x60;json {\&quot;request\&quot;:{\&quot;fcOrderNo\&quot;:\&quot;GG202612180001\&quot;,\&quot;operatorType\&quot;:1,\&quot;externalUserId\&quot;:\&quot;AABBCC\&quot;,\&quot;userRemark\&quot;:\&quot;13,14\&quot;,\&quot;appointmentStart\&quot;:\&quot;2020-12-18 15:00:00\&quot;,\&quot;appointmentEnd\&quot;:\&quot;2020-12-18 17:00:00\&quot;,\&quot;receiverInfo\&quot;:{\&quot;name\&quot;:\&quot;李四\&quot;,\&quot;mobile\&quot;:\&quot;15158888888\&quot;,\&quot;provinceName\&quot;:\&quot;浙江省\&quot;,\&quot;cityName\&quot;:\&quot;杭州市\&quot;,\&quot;areaName\&quot;:\&quot;西湖区\&quot;,\&quot;address\&quot;:\&quot;蒋村街道西溪首座2单元3栋501\&quot;}}} &#x60;&#x60;&#x60;  详细说明见 [菜鸟开放平台 · 修改上门取件订单](https://open.cainiao.com/api-doc/detail?category&#x3D;link&amp;type&#x3D;cainiao_moduan_management&amp;apiId&#x3D;GUOGUO_MODIFY_SEND_ORDER)。
      * @param appid 合作伙伴 AppId (required)
      * @param sign 请求签名，算法见接入指南 (required)
      * @param timestamp Unix 时间戳（秒） (required)
@@ -559,7 +561,7 @@ public class CainiaoGuoguoApi {
 
     /**
      * 修改上门取件订单 (asynchronously)
-     * 对接菜鸟 Link 接口 &#x60;GUOGUO_MODIFY_SEND_ORDER&#x60;，修改裹裹上门取件订单（备注、预约时间、寄/收件人信息）。  - **request_data**（必填）：JSON 字符串，字段与菜鸟实体对齐，业务参数放在 &#x60;request&#x60; 下。必填：&#x60;request.cnAccountId&#x60;、&#x60;request.orderId&#x60;、&#x60;request.operatorType&#x60;、&#x60;request.externalUserId&#x60;（&#x60;cnAccountId&#x60;/&#x60;orderId&#x60; 取自「创建上门取件订单」的返回）；可选：&#x60;userRemark&#x60;、&#x60;appointmentStart&#x60;/&#x60;appointmentEnd&#x60;、&#x60;receiverInfo&#x60;、&#x60;senderInfo&#x60;。传 &#x60;receiverInfo&#x60;/&#x60;senderInfo&#x60; 时，&#x60;name&#x60;、&#x60;mobile&#x60;、&#x60;provinceName&#x60;、&#x60;cityName&#x60;、&#x60;areaName&#x60;、&#x60;address&#x60; 必填，&#x60;fullAddressDetail&#x60; 可选 - &#x60;accessOption.accessCode&#x60;（接入编码）由蜂巢平台填充，无需传入 - 成功时 &#x60;data&#x60; 为空对象；失败时 &#x60;message&#x60; 为上游的 &#x60;statusCode:statusMessage&#x60; - 权限标识：&#x60;cn_guoguo_modify_send_order&#x60;；上游修改成功后才计费  &#x60;request_data&#x60; 示例：  &#x60;&#x60;&#x60;json {\&quot;request\&quot;:{\&quot;cnAccountId\&quot;:\&quot;12345678\&quot;,\&quot;orderId\&quot;:12345678,\&quot;operatorType\&quot;:1,\&quot;externalUserId\&quot;:\&quot;AABBCC\&quot;,\&quot;userRemark\&quot;:\&quot;要爬楼\&quot;,\&quot;appointmentStart\&quot;:\&quot;2020-12-18 15:00:00\&quot;,\&quot;appointmentEnd\&quot;:\&quot;2020-12-18 17:00:00\&quot;,\&quot;receiverInfo\&quot;:{\&quot;name\&quot;:\&quot;李四\&quot;,\&quot;mobile\&quot;:\&quot;15158888888\&quot;,\&quot;provinceName\&quot;:\&quot;浙江省\&quot;,\&quot;cityName\&quot;:\&quot;杭州市\&quot;,\&quot;areaName\&quot;:\&quot;西湖区\&quot;,\&quot;address\&quot;:\&quot;蒋村街道西溪首座2单元3栋501\&quot;}}} &#x60;&#x60;&#x60;  详细说明见 [菜鸟开放平台 · 修改上门取件订单](https://open.cainiao.com/api-doc/detail?category&#x3D;link&amp;type&#x3D;cainiao_moduan_management&amp;apiId&#x3D;GUOGUO_MODIFY_SEND_ORDER)。
+     * 对接菜鸟 Link 接口 &#x60;GUOGUO_MODIFY_SEND_ORDER&#x60;，修改裹裹上门取件订单（备注、预约时间、寄/收件人信息）。  - **request_data**（必填）：JSON 字符串，业务参数放在 &#x60;request&#x60; 下。推荐传 &#x60;request.fcOrderNo&#x60; 或 &#x60;request.outOrderId&#x60;（兼容旧 &#x60;request.orderId&#x60;），服务端严格校验 &#x60;appid&#x60; 归属并自动回填菜鸟单号/账号；必填：&#x60;request.operatorType&#x60;、&#x60;request.externalUserId&#x60;；可选：&#x60;userRemark&#x60;、&#x60;appointmentStart&#x60;/&#x60;appointmentEnd&#x60;、&#x60;receiverInfo&#x60;、&#x60;senderInfo&#x60;。传 &#x60;receiverInfo&#x60;/&#x60;senderInfo&#x60; 时，&#x60;name&#x60;、&#x60;mobile&#x60;、&#x60;provinceName&#x60;、&#x60;cityName&#x60;、&#x60;areaName&#x60;、&#x60;address&#x60; 必填，&#x60;fullAddressDetail&#x60; 可选 - &#x60;userRemark&#x60; 规则同创建订单：只能填备注编码 1-21，多个用英文逗号分隔（如 &#x60;13,14&#x60;），不支持自定义文字 - &#x60;accessOption.accessCode&#x60;（接入编码）由蜂巢平台填充，无需传入 - 成功时 &#x60;data&#x60; 为空对象；失败时 &#x60;message&#x60; 为上游的 &#x60;statusCode:statusMessage&#x60; - 权限标识：&#x60;cn_guoguo_modify_send_order&#x60;  &#x60;request_data&#x60; 示例：  &#x60;&#x60;&#x60;json {\&quot;request\&quot;:{\&quot;fcOrderNo\&quot;:\&quot;GG202612180001\&quot;,\&quot;operatorType\&quot;:1,\&quot;externalUserId\&quot;:\&quot;AABBCC\&quot;,\&quot;userRemark\&quot;:\&quot;13,14\&quot;,\&quot;appointmentStart\&quot;:\&quot;2020-12-18 15:00:00\&quot;,\&quot;appointmentEnd\&quot;:\&quot;2020-12-18 17:00:00\&quot;,\&quot;receiverInfo\&quot;:{\&quot;name\&quot;:\&quot;李四\&quot;,\&quot;mobile\&quot;:\&quot;15158888888\&quot;,\&quot;provinceName\&quot;:\&quot;浙江省\&quot;,\&quot;cityName\&quot;:\&quot;杭州市\&quot;,\&quot;areaName\&quot;:\&quot;西湖区\&quot;,\&quot;address\&quot;:\&quot;蒋村街道西溪首座2单元3栋501\&quot;}}} &#x60;&#x60;&#x60;  详细说明见 [菜鸟开放平台 · 修改上门取件订单](https://open.cainiao.com/api-doc/detail?category&#x3D;link&amp;type&#x3D;cainiao_moduan_management&amp;apiId&#x3D;GUOGUO_MODIFY_SEND_ORDER)。
      * @param appid 合作伙伴 AppId (required)
      * @param sign 请求签名，算法见接入指南 (required)
      * @param timestamp Unix 时间戳（秒） (required)
@@ -587,7 +589,8 @@ public class CainiaoGuoguoApi {
      * @param appid 合作伙伴 AppId (required)
      * @param sign 请求签名，算法见接入指南 (required)
      * @param timestamp Unix 时间戳（秒） (required)
-     * @param requestData 请求数据（JSON 字符串），结构见接口说明 request (optional)
+     * @param fcOrderNo 蜂巢单号（与 out_order_no 二选一） (optional)
+     * @param outOrderNo 开发者外部订单号（与 fc_order_no 二选一） (optional)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -599,7 +602,7 @@ public class CainiaoGuoguoApi {
         <tr><td> 0 </td><td>  </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call cainiaoGuoguoQuerySendOrderFullDetailCall(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nullable String requestData, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call cainiaoGuoguoQuerySendOrderFullDetailCall(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nullable String fcOrderNo, @jakarta.annotation.Nullable String outOrderNo, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -636,8 +639,12 @@ public class CainiaoGuoguoApi {
             localVarFormParams.put("timestamp", timestamp);
         }
 
-        if (requestData != null) {
-            localVarFormParams.put("request_data", requestData);
+        if (fcOrderNo != null) {
+            localVarFormParams.put("fc_order_no", fcOrderNo);
+        }
+
+        if (outOrderNo != null) {
+            localVarFormParams.put("out_order_no", outOrderNo);
         }
 
         final String[] localVarAccepts = {
@@ -661,7 +668,7 @@ public class CainiaoGuoguoApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call cainiaoGuoguoQuerySendOrderFullDetailValidateBeforeCall(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nullable String requestData, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call cainiaoGuoguoQuerySendOrderFullDetailValidateBeforeCall(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nullable String fcOrderNo, @jakarta.annotation.Nullable String outOrderNo, final ApiCallback _callback) throws ApiException {
         // verify the required parameter 'appid' is set
         if (appid == null) {
             throw new ApiException("Missing the required parameter 'appid' when calling cainiaoGuoguoQuerySendOrderFullDetail(Async)");
@@ -677,17 +684,18 @@ public class CainiaoGuoguoApi {
             throw new ApiException("Missing the required parameter 'timestamp' when calling cainiaoGuoguoQuerySendOrderFullDetail(Async)");
         }
 
-        return cainiaoGuoguoQuerySendOrderFullDetailCall(appid, sign, timestamp, requestData, _callback);
+        return cainiaoGuoguoQuerySendOrderFullDetailCall(appid, sign, timestamp, fcOrderNo, outOrderNo, _callback);
 
     }
 
     /**
-     * 查询寄件订单完整详情
-     * 对接菜鸟 Link 接口 &#x60;GUOGUO_QUERY_SEND_ORDER_FULL_DETAIL&#x60;，查询裹裹寄件订单完整详情（寄收件人、预约时间、费用、揽收员、包裹与最新物流等）。  - **request_data**（必填）：JSON 字符串，字段与菜鸟实体对齐，业务参数放在 &#x60;request&#x60; 下。必填：&#x60;request.cnAccountId&#x60;、&#x60;request.orderId&#x60;（均取自「创建上门取件订单」的返回）；可选：&#x60;needLogisticsDetail&#x60;（是否返回最新物流）、&#x60;needPayParam&#x60;（是否返回支付参数） - &#x60;accessOption.accessCode&#x60;（接入编码）由蜂巢平台填充，无需传入 - 金额单位为分，重量单位为克 - 权限标识：&#x60;cn_guoguo_query_send_order_full_detail&#x60;；上游调用成功后才计费  &#x60;request_data&#x60; 示例：  &#x60;&#x60;&#x60;json {\&quot;request\&quot;:{\&quot;cnAccountId\&quot;:\&quot;12345678\&quot;,\&quot;orderId\&quot;:12345678,\&quot;needLogisticsDetail\&quot;:true,\&quot;needPayParam\&quot;:false}} &#x60;&#x60;&#x60;  详细说明见 [菜鸟开放平台 · 查询寄件订单完整详情](https://open.cainiao.com/api-doc/detail?category&#x3D;link&amp;type&#x3D;cainiao_moduan_management&amp;apiId&#x3D;GUOGUO_QUERY_SEND_ORDER_FULL_DETAIL)。
+     * 查询寄件订单详情
+     * 查询本 &#x60;appid&#x60; 在蜂巢侧的菜鸟裹裹寄件订单详情（不透出菜鸟底价、服务费拆分及菜鸟账号/代扣信息）。  - &#x60;fc_order_no&#x60; 与 &#x60;out_order_no&#x60; 二选一（均传时以 &#x60;fc_order_no&#x60; 为准） - 仅允许查询当前 &#x60;appid&#x60; 归属的订单；否则返回「订单不存在」 - 金额单位为分（&#x60;start_price&#x60;、&#x60;estimate_price&#x60;、&#x60;freight_amount&#x60;、&#x60;charge_amount&#x60; 均已含服务费），重量单位为克 - 核价后 &#x60;charge_amount&#x60; &#x3D; &#x60;freight_amount&#x60; + &#x60;package_fee&#x60; + &#x60;insurance_fee&#x60; - &#x60;pay_status&#x60;：&#x60;0&#x60;&#x3D;未支付，&#x60;1&#x60;&#x3D;已支付，&#x60;2&#x60;&#x3D;支付失败 - 订单变化可订阅推送 topic &#x60;cn_guoguo_order_event&#x60; - 权限标识：&#x60;cn_guoguo_query_send_order_full_detail&#x60;
      * @param appid 合作伙伴 AppId (required)
      * @param sign 请求签名，算法见接入指南 (required)
      * @param timestamp Unix 时间戳（秒） (required)
-     * @param requestData 请求数据（JSON 字符串），结构见接口说明 request (optional)
+     * @param fcOrderNo 蜂巢单号（与 out_order_no 二选一） (optional)
+     * @param outOrderNo 开发者外部订单号（与 fc_order_no 二选一） (optional)
      * @return CainiaoGuoguoQuerySendOrderFullDetail200Response
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -698,18 +706,19 @@ public class CainiaoGuoguoApi {
         <tr><td> 0 </td><td>  </td><td>  -  </td></tr>
      </table>
      */
-    public CainiaoGuoguoQuerySendOrderFullDetail200Response cainiaoGuoguoQuerySendOrderFullDetail(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nullable String requestData) throws ApiException {
-        ApiResponse<CainiaoGuoguoQuerySendOrderFullDetail200Response> localVarResp = cainiaoGuoguoQuerySendOrderFullDetailWithHttpInfo(appid, sign, timestamp, requestData);
+    public CainiaoGuoguoQuerySendOrderFullDetail200Response cainiaoGuoguoQuerySendOrderFullDetail(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nullable String fcOrderNo, @jakarta.annotation.Nullable String outOrderNo) throws ApiException {
+        ApiResponse<CainiaoGuoguoQuerySendOrderFullDetail200Response> localVarResp = cainiaoGuoguoQuerySendOrderFullDetailWithHttpInfo(appid, sign, timestamp, fcOrderNo, outOrderNo);
         return localVarResp.getData();
     }
 
     /**
-     * 查询寄件订单完整详情
-     * 对接菜鸟 Link 接口 &#x60;GUOGUO_QUERY_SEND_ORDER_FULL_DETAIL&#x60;，查询裹裹寄件订单完整详情（寄收件人、预约时间、费用、揽收员、包裹与最新物流等）。  - **request_data**（必填）：JSON 字符串，字段与菜鸟实体对齐，业务参数放在 &#x60;request&#x60; 下。必填：&#x60;request.cnAccountId&#x60;、&#x60;request.orderId&#x60;（均取自「创建上门取件订单」的返回）；可选：&#x60;needLogisticsDetail&#x60;（是否返回最新物流）、&#x60;needPayParam&#x60;（是否返回支付参数） - &#x60;accessOption.accessCode&#x60;（接入编码）由蜂巢平台填充，无需传入 - 金额单位为分，重量单位为克 - 权限标识：&#x60;cn_guoguo_query_send_order_full_detail&#x60;；上游调用成功后才计费  &#x60;request_data&#x60; 示例：  &#x60;&#x60;&#x60;json {\&quot;request\&quot;:{\&quot;cnAccountId\&quot;:\&quot;12345678\&quot;,\&quot;orderId\&quot;:12345678,\&quot;needLogisticsDetail\&quot;:true,\&quot;needPayParam\&quot;:false}} &#x60;&#x60;&#x60;  详细说明见 [菜鸟开放平台 · 查询寄件订单完整详情](https://open.cainiao.com/api-doc/detail?category&#x3D;link&amp;type&#x3D;cainiao_moduan_management&amp;apiId&#x3D;GUOGUO_QUERY_SEND_ORDER_FULL_DETAIL)。
+     * 查询寄件订单详情
+     * 查询本 &#x60;appid&#x60; 在蜂巢侧的菜鸟裹裹寄件订单详情（不透出菜鸟底价、服务费拆分及菜鸟账号/代扣信息）。  - &#x60;fc_order_no&#x60; 与 &#x60;out_order_no&#x60; 二选一（均传时以 &#x60;fc_order_no&#x60; 为准） - 仅允许查询当前 &#x60;appid&#x60; 归属的订单；否则返回「订单不存在」 - 金额单位为分（&#x60;start_price&#x60;、&#x60;estimate_price&#x60;、&#x60;freight_amount&#x60;、&#x60;charge_amount&#x60; 均已含服务费），重量单位为克 - 核价后 &#x60;charge_amount&#x60; &#x3D; &#x60;freight_amount&#x60; + &#x60;package_fee&#x60; + &#x60;insurance_fee&#x60; - &#x60;pay_status&#x60;：&#x60;0&#x60;&#x3D;未支付，&#x60;1&#x60;&#x3D;已支付，&#x60;2&#x60;&#x3D;支付失败 - 订单变化可订阅推送 topic &#x60;cn_guoguo_order_event&#x60; - 权限标识：&#x60;cn_guoguo_query_send_order_full_detail&#x60;
      * @param appid 合作伙伴 AppId (required)
      * @param sign 请求签名，算法见接入指南 (required)
      * @param timestamp Unix 时间戳（秒） (required)
-     * @param requestData 请求数据（JSON 字符串），结构见接口说明 request (optional)
+     * @param fcOrderNo 蜂巢单号（与 out_order_no 二选一） (optional)
+     * @param outOrderNo 开发者外部订单号（与 fc_order_no 二选一） (optional)
      * @return ApiResponse&lt;CainiaoGuoguoQuerySendOrderFullDetail200Response&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -720,19 +729,20 @@ public class CainiaoGuoguoApi {
         <tr><td> 0 </td><td>  </td><td>  -  </td></tr>
      </table>
      */
-    public ApiResponse<CainiaoGuoguoQuerySendOrderFullDetail200Response> cainiaoGuoguoQuerySendOrderFullDetailWithHttpInfo(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nullable String requestData) throws ApiException {
-        okhttp3.Call localVarCall = cainiaoGuoguoQuerySendOrderFullDetailValidateBeforeCall(appid, sign, timestamp, requestData, null);
+    public ApiResponse<CainiaoGuoguoQuerySendOrderFullDetail200Response> cainiaoGuoguoQuerySendOrderFullDetailWithHttpInfo(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nullable String fcOrderNo, @jakarta.annotation.Nullable String outOrderNo) throws ApiException {
+        okhttp3.Call localVarCall = cainiaoGuoguoQuerySendOrderFullDetailValidateBeforeCall(appid, sign, timestamp, fcOrderNo, outOrderNo, null);
         Type localVarReturnType = new TypeToken<CainiaoGuoguoQuerySendOrderFullDetail200Response>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
     /**
-     * 查询寄件订单完整详情 (asynchronously)
-     * 对接菜鸟 Link 接口 &#x60;GUOGUO_QUERY_SEND_ORDER_FULL_DETAIL&#x60;，查询裹裹寄件订单完整详情（寄收件人、预约时间、费用、揽收员、包裹与最新物流等）。  - **request_data**（必填）：JSON 字符串，字段与菜鸟实体对齐，业务参数放在 &#x60;request&#x60; 下。必填：&#x60;request.cnAccountId&#x60;、&#x60;request.orderId&#x60;（均取自「创建上门取件订单」的返回）；可选：&#x60;needLogisticsDetail&#x60;（是否返回最新物流）、&#x60;needPayParam&#x60;（是否返回支付参数） - &#x60;accessOption.accessCode&#x60;（接入编码）由蜂巢平台填充，无需传入 - 金额单位为分，重量单位为克 - 权限标识：&#x60;cn_guoguo_query_send_order_full_detail&#x60;；上游调用成功后才计费  &#x60;request_data&#x60; 示例：  &#x60;&#x60;&#x60;json {\&quot;request\&quot;:{\&quot;cnAccountId\&quot;:\&quot;12345678\&quot;,\&quot;orderId\&quot;:12345678,\&quot;needLogisticsDetail\&quot;:true,\&quot;needPayParam\&quot;:false}} &#x60;&#x60;&#x60;  详细说明见 [菜鸟开放平台 · 查询寄件订单完整详情](https://open.cainiao.com/api-doc/detail?category&#x3D;link&amp;type&#x3D;cainiao_moduan_management&amp;apiId&#x3D;GUOGUO_QUERY_SEND_ORDER_FULL_DETAIL)。
+     * 查询寄件订单详情 (asynchronously)
+     * 查询本 &#x60;appid&#x60; 在蜂巢侧的菜鸟裹裹寄件订单详情（不透出菜鸟底价、服务费拆分及菜鸟账号/代扣信息）。  - &#x60;fc_order_no&#x60; 与 &#x60;out_order_no&#x60; 二选一（均传时以 &#x60;fc_order_no&#x60; 为准） - 仅允许查询当前 &#x60;appid&#x60; 归属的订单；否则返回「订单不存在」 - 金额单位为分（&#x60;start_price&#x60;、&#x60;estimate_price&#x60;、&#x60;freight_amount&#x60;、&#x60;charge_amount&#x60; 均已含服务费），重量单位为克 - 核价后 &#x60;charge_amount&#x60; &#x3D; &#x60;freight_amount&#x60; + &#x60;package_fee&#x60; + &#x60;insurance_fee&#x60; - &#x60;pay_status&#x60;：&#x60;0&#x60;&#x3D;未支付，&#x60;1&#x60;&#x3D;已支付，&#x60;2&#x60;&#x3D;支付失败 - 订单变化可订阅推送 topic &#x60;cn_guoguo_order_event&#x60; - 权限标识：&#x60;cn_guoguo_query_send_order_full_detail&#x60;
      * @param appid 合作伙伴 AppId (required)
      * @param sign 请求签名，算法见接入指南 (required)
      * @param timestamp Unix 时间戳（秒） (required)
-     * @param requestData 请求数据（JSON 字符串），结构见接口说明 request (optional)
+     * @param fcOrderNo 蜂巢单号（与 out_order_no 二选一） (optional)
+     * @param outOrderNo 开发者外部订单号（与 fc_order_no 二选一） (optional)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -744,10 +754,219 @@ public class CainiaoGuoguoApi {
         <tr><td> 0 </td><td>  </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call cainiaoGuoguoQuerySendOrderFullDetailAsync(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nullable String requestData, final ApiCallback<CainiaoGuoguoQuerySendOrderFullDetail200Response> _callback) throws ApiException {
+    public okhttp3.Call cainiaoGuoguoQuerySendOrderFullDetailAsync(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nullable String fcOrderNo, @jakarta.annotation.Nullable String outOrderNo, final ApiCallback<CainiaoGuoguoQuerySendOrderFullDetail200Response> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = cainiaoGuoguoQuerySendOrderFullDetailValidateBeforeCall(appid, sign, timestamp, requestData, _callback);
+        okhttp3.Call localVarCall = cainiaoGuoguoQuerySendOrderFullDetailValidateBeforeCall(appid, sign, timestamp, fcOrderNo, outOrderNo, _callback);
         Type localVarReturnType = new TypeToken<CainiaoGuoguoQuerySendOrderFullDetail200Response>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for cainiaoGuoguoQuerySendOrderList
+     * @param appid 合作伙伴 AppId (required)
+     * @param sign 请求签名，算法见接入指南 (required)
+     * @param timestamp Unix 时间戳（秒） (required)
+     * @param endTime 创建结束时间，yyyy-MM-dd HH:mm:ss（可选） (optional)
+     * @param orderStatus 订单状态过滤（可选）：-2 创建中，0 下单成功，20 待取件，30 已取件，40 已完结，-1 已取消 (optional)
+     * @param pageNo 页码，默认 1 (optional)
+     * @param pageSize 每页条数，默认 20，最大 100 (optional)
+     * @param payStatus 支付状态过滤（可选：0&#x3D;未支付，1&#x3D;已支付，2&#x3D;支付失败） (optional)
+     * @param startTime 创建开始时间，yyyy-MM-dd HH:mm:ss（可选） (optional)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> 业务响应（HTTP 200，以 code 判断成败） </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td>  </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call cainiaoGuoguoQuerySendOrderListCall(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nullable String endTime, @jakarta.annotation.Nullable String orderStatus, @jakarta.annotation.Nullable Integer pageNo, @jakarta.annotation.Nullable Integer pageSize, @jakarta.annotation.Nullable String payStatus, @jakarta.annotation.Nullable String startTime, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/cnlink/guoguo/sendorder/list";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        if (appid != null) {
+            localVarFormParams.put("appid", appid);
+        }
+
+        if (sign != null) {
+            localVarFormParams.put("sign", sign);
+        }
+
+        if (timestamp != null) {
+            localVarFormParams.put("timestamp", timestamp);
+        }
+
+        if (endTime != null) {
+            localVarFormParams.put("end_time", endTime);
+        }
+
+        if (orderStatus != null) {
+            localVarFormParams.put("order_status", orderStatus);
+        }
+
+        if (pageNo != null) {
+            localVarFormParams.put("page_no", pageNo);
+        }
+
+        if (pageSize != null) {
+            localVarFormParams.put("page_size", pageSize);
+        }
+
+        if (payStatus != null) {
+            localVarFormParams.put("pay_status", payStatus);
+        }
+
+        if (startTime != null) {
+            localVarFormParams.put("start_time", startTime);
+        }
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/x-www-form-urlencoded"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call cainiaoGuoguoQuerySendOrderListValidateBeforeCall(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nullable String endTime, @jakarta.annotation.Nullable String orderStatus, @jakarta.annotation.Nullable Integer pageNo, @jakarta.annotation.Nullable Integer pageSize, @jakarta.annotation.Nullable String payStatus, @jakarta.annotation.Nullable String startTime, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'appid' is set
+        if (appid == null) {
+            throw new ApiException("Missing the required parameter 'appid' when calling cainiaoGuoguoQuerySendOrderList(Async)");
+        }
+
+        // verify the required parameter 'sign' is set
+        if (sign == null) {
+            throw new ApiException("Missing the required parameter 'sign' when calling cainiaoGuoguoQuerySendOrderList(Async)");
+        }
+
+        // verify the required parameter 'timestamp' is set
+        if (timestamp == null) {
+            throw new ApiException("Missing the required parameter 'timestamp' when calling cainiaoGuoguoQuerySendOrderList(Async)");
+        }
+
+        return cainiaoGuoguoQuerySendOrderListCall(appid, sign, timestamp, endTime, orderStatus, pageNo, pageSize, payStatus, startTime, _callback);
+
+    }
+
+    /**
+     * 分页查询寄件订单列表
+     * 分页查询本 &#x60;appid&#x60; 在蜂巢侧的菜鸟裹裹寄件订单列表，按创建时间倒序返回（屏蔽菜鸟底价与菜鸟账号）。  - 支持按 &#x60;order_status&#x60;、&#x60;pay_status&#x60;（&#x60;0&#x60;/&#x60;1&#x60;/&#x60;2&#x60;）、&#x60;start_time&#x60; / &#x60;end_time&#x60;（&#x60;yyyy-MM-dd HH:mm:ss&#x60;）过滤 - &#x60;page_no&#x60; 默认 1，&#x60;page_size&#x60; 默认 20，最大 100 - 权限标识：&#x60;cn_guoguo_query_send_order_list&#x60;
+     * @param appid 合作伙伴 AppId (required)
+     * @param sign 请求签名，算法见接入指南 (required)
+     * @param timestamp Unix 时间戳（秒） (required)
+     * @param endTime 创建结束时间，yyyy-MM-dd HH:mm:ss（可选） (optional)
+     * @param orderStatus 订单状态过滤（可选）：-2 创建中，0 下单成功，20 待取件，30 已取件，40 已完结，-1 已取消 (optional)
+     * @param pageNo 页码，默认 1 (optional)
+     * @param pageSize 每页条数，默认 20，最大 100 (optional)
+     * @param payStatus 支付状态过滤（可选：0&#x3D;未支付，1&#x3D;已支付，2&#x3D;支付失败） (optional)
+     * @param startTime 创建开始时间，yyyy-MM-dd HH:mm:ss（可选） (optional)
+     * @return CainiaoGuoguoQuerySendOrderList200Response
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> 业务响应（HTTP 200，以 code 判断成败） </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td>  </td><td>  -  </td></tr>
+     </table>
+     */
+    public CainiaoGuoguoQuerySendOrderList200Response cainiaoGuoguoQuerySendOrderList(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nullable String endTime, @jakarta.annotation.Nullable String orderStatus, @jakarta.annotation.Nullable Integer pageNo, @jakarta.annotation.Nullable Integer pageSize, @jakarta.annotation.Nullable String payStatus, @jakarta.annotation.Nullable String startTime) throws ApiException {
+        ApiResponse<CainiaoGuoguoQuerySendOrderList200Response> localVarResp = cainiaoGuoguoQuerySendOrderListWithHttpInfo(appid, sign, timestamp, endTime, orderStatus, pageNo, pageSize, payStatus, startTime);
+        return localVarResp.getData();
+    }
+
+    /**
+     * 分页查询寄件订单列表
+     * 分页查询本 &#x60;appid&#x60; 在蜂巢侧的菜鸟裹裹寄件订单列表，按创建时间倒序返回（屏蔽菜鸟底价与菜鸟账号）。  - 支持按 &#x60;order_status&#x60;、&#x60;pay_status&#x60;（&#x60;0&#x60;/&#x60;1&#x60;/&#x60;2&#x60;）、&#x60;start_time&#x60; / &#x60;end_time&#x60;（&#x60;yyyy-MM-dd HH:mm:ss&#x60;）过滤 - &#x60;page_no&#x60; 默认 1，&#x60;page_size&#x60; 默认 20，最大 100 - 权限标识：&#x60;cn_guoguo_query_send_order_list&#x60;
+     * @param appid 合作伙伴 AppId (required)
+     * @param sign 请求签名，算法见接入指南 (required)
+     * @param timestamp Unix 时间戳（秒） (required)
+     * @param endTime 创建结束时间，yyyy-MM-dd HH:mm:ss（可选） (optional)
+     * @param orderStatus 订单状态过滤（可选）：-2 创建中，0 下单成功，20 待取件，30 已取件，40 已完结，-1 已取消 (optional)
+     * @param pageNo 页码，默认 1 (optional)
+     * @param pageSize 每页条数，默认 20，最大 100 (optional)
+     * @param payStatus 支付状态过滤（可选：0&#x3D;未支付，1&#x3D;已支付，2&#x3D;支付失败） (optional)
+     * @param startTime 创建开始时间，yyyy-MM-dd HH:mm:ss（可选） (optional)
+     * @return ApiResponse&lt;CainiaoGuoguoQuerySendOrderList200Response&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> 业务响应（HTTP 200，以 code 判断成败） </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td>  </td><td>  -  </td></tr>
+     </table>
+     */
+    public ApiResponse<CainiaoGuoguoQuerySendOrderList200Response> cainiaoGuoguoQuerySendOrderListWithHttpInfo(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nullable String endTime, @jakarta.annotation.Nullable String orderStatus, @jakarta.annotation.Nullable Integer pageNo, @jakarta.annotation.Nullable Integer pageSize, @jakarta.annotation.Nullable String payStatus, @jakarta.annotation.Nullable String startTime) throws ApiException {
+        okhttp3.Call localVarCall = cainiaoGuoguoQuerySendOrderListValidateBeforeCall(appid, sign, timestamp, endTime, orderStatus, pageNo, pageSize, payStatus, startTime, null);
+        Type localVarReturnType = new TypeToken<CainiaoGuoguoQuerySendOrderList200Response>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * 分页查询寄件订单列表 (asynchronously)
+     * 分页查询本 &#x60;appid&#x60; 在蜂巢侧的菜鸟裹裹寄件订单列表，按创建时间倒序返回（屏蔽菜鸟底价与菜鸟账号）。  - 支持按 &#x60;order_status&#x60;、&#x60;pay_status&#x60;（&#x60;0&#x60;/&#x60;1&#x60;/&#x60;2&#x60;）、&#x60;start_time&#x60; / &#x60;end_time&#x60;（&#x60;yyyy-MM-dd HH:mm:ss&#x60;）过滤 - &#x60;page_no&#x60; 默认 1，&#x60;page_size&#x60; 默认 20，最大 100 - 权限标识：&#x60;cn_guoguo_query_send_order_list&#x60;
+     * @param appid 合作伙伴 AppId (required)
+     * @param sign 请求签名，算法见接入指南 (required)
+     * @param timestamp Unix 时间戳（秒） (required)
+     * @param endTime 创建结束时间，yyyy-MM-dd HH:mm:ss（可选） (optional)
+     * @param orderStatus 订单状态过滤（可选）：-2 创建中，0 下单成功，20 待取件，30 已取件，40 已完结，-1 已取消 (optional)
+     * @param pageNo 页码，默认 1 (optional)
+     * @param pageSize 每页条数，默认 20，最大 100 (optional)
+     * @param payStatus 支付状态过滤（可选：0&#x3D;未支付，1&#x3D;已支付，2&#x3D;支付失败） (optional)
+     * @param startTime 创建开始时间，yyyy-MM-dd HH:mm:ss（可选） (optional)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> 业务响应（HTTP 200，以 code 判断成败） </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td>  </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call cainiaoGuoguoQuerySendOrderListAsync(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nullable String endTime, @jakarta.annotation.Nullable String orderStatus, @jakarta.annotation.Nullable Integer pageNo, @jakarta.annotation.Nullable Integer pageSize, @jakarta.annotation.Nullable String payStatus, @jakarta.annotation.Nullable String startTime, final ApiCallback<CainiaoGuoguoQuerySendOrderList200Response> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = cainiaoGuoguoQuerySendOrderListValidateBeforeCall(appid, sign, timestamp, endTime, orderStatus, pageNo, pageSize, payStatus, startTime, _callback);
+        Type localVarReturnType = new TypeToken<CainiaoGuoguoQuerySendOrderList200Response>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
@@ -852,7 +1071,7 @@ public class CainiaoGuoguoApi {
 
     /**
      * 查询寄件服务详情
-     * 对接菜鸟 Link 接口 &#x60;GUOGUO_QUERY_SEND_SERVICE_DETAIL&#x60;，查询可用的寄件服务类型详情（服务可选时间、预约时段、价格模板等）。  - **request_data**（必填）：JSON 字符串，字段与菜鸟 SDK 实体 &#x60;GuoguoQuerySendServiceDetailRequest&#x60; 对齐。必填：&#x60;queryCondition.externalUserId&#x60;、&#x60;queryCondition.itemCodeList&#x60;、&#x60;queryCondition.senderInfo&#x60;（&#x60;name&#x60;/&#x60;mobile&#x60;/&#x60;fullAddressDetail&#x60;）；可选：&#x60;receiverInfo&#x60;、&#x60;isDesignatedProviderId&#x60;、&#x60;multiReceiverAddress&#x60; - &#x60;accessOption.accessCode&#x60;（接入编码）由蜂巢平台填充，无需传入 - 价格单位为分，重量单位为克 - 权限标识：&#x60;cn_guoguo_query_send_service_detail&#x60;；上游调用成功后才计费  &#x60;request_data&#x60; 示例：  &#x60;&#x60;&#x60;json {\&quot;queryCondition\&quot;:{\&quot;externalUserId\&quot;:\&quot;12345678\&quot;,\&quot;itemCodeList\&quot;:[\&quot;3000000080\&quot;],\&quot;senderInfo\&quot;:{\&quot;name\&quot;:\&quot;张三\&quot;,\&quot;mobile\&quot;:\&quot;15158888888\&quot;,\&quot;fullAddressDetail\&quot;:\&quot;浙江省杭州市西湖区蒋村街道西溪首座B1-2小邮局\&quot;},\&quot;receiverInfo\&quot;:{\&quot;name\&quot;:\&quot;李四\&quot;,\&quot;mobile\&quot;:\&quot;15158888888\&quot;,\&quot;fullAddressDetail\&quot;:\&quot;浙江省杭州市西湖区蒋村街道西溪首座2单元3栋501\&quot;},\&quot;isDesignatedProviderId\&quot;:false}} &#x60;&#x60;&#x60;  详细说明见 [菜鸟开放平台 · 查询寄件服务详情](https://open.cainiao.com/api-doc/detail?category&#x3D;link&amp;type&#x3D;cainiao_moduan_management&amp;apiId&#x3D;GUOGUO_QUERY_SEND_SERVICE_DETAIL)。
+     * 对接菜鸟 Link 接口 &#x60;GUOGUO_QUERY_SEND_SERVICE_DETAIL&#x60;，查询可用的寄件服务类型详情（服务可选时间、预约时段、价格模板等）。  - **request_data**（必填）：JSON 字符串，字段与菜鸟 SDK 实体 &#x60;GuoguoQuerySendServiceDetailRequest&#x60; 对齐。必填：&#x60;queryCondition.externalUserId&#x60;、&#x60;queryCondition.itemCodeList&#x60;、&#x60;queryCondition.senderInfo&#x60;（&#x60;name&#x60;/&#x60;mobile&#x60;/&#x60;fullAddressDetail&#x60;）；可选：&#x60;receiverInfo&#x60;、&#x60;isDesignatedProviderId&#x60;、&#x60;multiReceiverAddress&#x60; - &#x60;accessOption.accessCode&#x60;（接入编码）由蜂巢平台填充，无需传入 - 价格单位为分，重量单位为克 - 返回的起步价 &#x60;startPrice&#x60;（及柜子一口价）已加上本 appid 的 &#x60;cn_guoguo_create_send_order&#x60; 权限 fee；续重单价仍为菜鸟原价 - 权限标识：&#x60;cn_guoguo_query_send_service_detail&#x60;；上游调用成功后才计费  &#x60;request_data&#x60; 示例：  &#x60;&#x60;&#x60;json {\&quot;queryCondition\&quot;:{\&quot;externalUserId\&quot;:\&quot;12345678\&quot;,\&quot;itemCodeList\&quot;:[\&quot;3000000080\&quot;],\&quot;senderInfo\&quot;:{\&quot;name\&quot;:\&quot;张三\&quot;,\&quot;mobile\&quot;:\&quot;15158888888\&quot;,\&quot;fullAddressDetail\&quot;:\&quot;浙江省杭州市西湖区蒋村街道西溪首座B1-2小邮局\&quot;},\&quot;receiverInfo\&quot;:{\&quot;name\&quot;:\&quot;李四\&quot;,\&quot;mobile\&quot;:\&quot;15158888888\&quot;,\&quot;fullAddressDetail\&quot;:\&quot;浙江省杭州市西湖区蒋村街道西溪首座2单元3栋501\&quot;},\&quot;isDesignatedProviderId\&quot;:false}} &#x60;&#x60;&#x60;  详细说明见 [菜鸟开放平台 · 查询寄件服务详情](https://open.cainiao.com/api-doc/detail?category&#x3D;link&amp;type&#x3D;cainiao_moduan_management&amp;apiId&#x3D;GUOGUO_QUERY_SEND_SERVICE_DETAIL)。
      * @param appid 合作伙伴 AppId (required)
      * @param sign 请求签名，算法见接入指南 (required)
      * @param timestamp Unix 时间戳（秒） (required)
@@ -874,7 +1093,7 @@ public class CainiaoGuoguoApi {
 
     /**
      * 查询寄件服务详情
-     * 对接菜鸟 Link 接口 &#x60;GUOGUO_QUERY_SEND_SERVICE_DETAIL&#x60;，查询可用的寄件服务类型详情（服务可选时间、预约时段、价格模板等）。  - **request_data**（必填）：JSON 字符串，字段与菜鸟 SDK 实体 &#x60;GuoguoQuerySendServiceDetailRequest&#x60; 对齐。必填：&#x60;queryCondition.externalUserId&#x60;、&#x60;queryCondition.itemCodeList&#x60;、&#x60;queryCondition.senderInfo&#x60;（&#x60;name&#x60;/&#x60;mobile&#x60;/&#x60;fullAddressDetail&#x60;）；可选：&#x60;receiverInfo&#x60;、&#x60;isDesignatedProviderId&#x60;、&#x60;multiReceiverAddress&#x60; - &#x60;accessOption.accessCode&#x60;（接入编码）由蜂巢平台填充，无需传入 - 价格单位为分，重量单位为克 - 权限标识：&#x60;cn_guoguo_query_send_service_detail&#x60;；上游调用成功后才计费  &#x60;request_data&#x60; 示例：  &#x60;&#x60;&#x60;json {\&quot;queryCondition\&quot;:{\&quot;externalUserId\&quot;:\&quot;12345678\&quot;,\&quot;itemCodeList\&quot;:[\&quot;3000000080\&quot;],\&quot;senderInfo\&quot;:{\&quot;name\&quot;:\&quot;张三\&quot;,\&quot;mobile\&quot;:\&quot;15158888888\&quot;,\&quot;fullAddressDetail\&quot;:\&quot;浙江省杭州市西湖区蒋村街道西溪首座B1-2小邮局\&quot;},\&quot;receiverInfo\&quot;:{\&quot;name\&quot;:\&quot;李四\&quot;,\&quot;mobile\&quot;:\&quot;15158888888\&quot;,\&quot;fullAddressDetail\&quot;:\&quot;浙江省杭州市西湖区蒋村街道西溪首座2单元3栋501\&quot;},\&quot;isDesignatedProviderId\&quot;:false}} &#x60;&#x60;&#x60;  详细说明见 [菜鸟开放平台 · 查询寄件服务详情](https://open.cainiao.com/api-doc/detail?category&#x3D;link&amp;type&#x3D;cainiao_moduan_management&amp;apiId&#x3D;GUOGUO_QUERY_SEND_SERVICE_DETAIL)。
+     * 对接菜鸟 Link 接口 &#x60;GUOGUO_QUERY_SEND_SERVICE_DETAIL&#x60;，查询可用的寄件服务类型详情（服务可选时间、预约时段、价格模板等）。  - **request_data**（必填）：JSON 字符串，字段与菜鸟 SDK 实体 &#x60;GuoguoQuerySendServiceDetailRequest&#x60; 对齐。必填：&#x60;queryCondition.externalUserId&#x60;、&#x60;queryCondition.itemCodeList&#x60;、&#x60;queryCondition.senderInfo&#x60;（&#x60;name&#x60;/&#x60;mobile&#x60;/&#x60;fullAddressDetail&#x60;）；可选：&#x60;receiverInfo&#x60;、&#x60;isDesignatedProviderId&#x60;、&#x60;multiReceiverAddress&#x60; - &#x60;accessOption.accessCode&#x60;（接入编码）由蜂巢平台填充，无需传入 - 价格单位为分，重量单位为克 - 返回的起步价 &#x60;startPrice&#x60;（及柜子一口价）已加上本 appid 的 &#x60;cn_guoguo_create_send_order&#x60; 权限 fee；续重单价仍为菜鸟原价 - 权限标识：&#x60;cn_guoguo_query_send_service_detail&#x60;；上游调用成功后才计费  &#x60;request_data&#x60; 示例：  &#x60;&#x60;&#x60;json {\&quot;queryCondition\&quot;:{\&quot;externalUserId\&quot;:\&quot;12345678\&quot;,\&quot;itemCodeList\&quot;:[\&quot;3000000080\&quot;],\&quot;senderInfo\&quot;:{\&quot;name\&quot;:\&quot;张三\&quot;,\&quot;mobile\&quot;:\&quot;15158888888\&quot;,\&quot;fullAddressDetail\&quot;:\&quot;浙江省杭州市西湖区蒋村街道西溪首座B1-2小邮局\&quot;},\&quot;receiverInfo\&quot;:{\&quot;name\&quot;:\&quot;李四\&quot;,\&quot;mobile\&quot;:\&quot;15158888888\&quot;,\&quot;fullAddressDetail\&quot;:\&quot;浙江省杭州市西湖区蒋村街道西溪首座2单元3栋501\&quot;},\&quot;isDesignatedProviderId\&quot;:false}} &#x60;&#x60;&#x60;  详细说明见 [菜鸟开放平台 · 查询寄件服务详情](https://open.cainiao.com/api-doc/detail?category&#x3D;link&amp;type&#x3D;cainiao_moduan_management&amp;apiId&#x3D;GUOGUO_QUERY_SEND_SERVICE_DETAIL)。
      * @param appid 合作伙伴 AppId (required)
      * @param sign 请求签名，算法见接入指南 (required)
      * @param timestamp Unix 时间戳（秒） (required)
@@ -897,7 +1116,7 @@ public class CainiaoGuoguoApi {
 
     /**
      * 查询寄件服务详情 (asynchronously)
-     * 对接菜鸟 Link 接口 &#x60;GUOGUO_QUERY_SEND_SERVICE_DETAIL&#x60;，查询可用的寄件服务类型详情（服务可选时间、预约时段、价格模板等）。  - **request_data**（必填）：JSON 字符串，字段与菜鸟 SDK 实体 &#x60;GuoguoQuerySendServiceDetailRequest&#x60; 对齐。必填：&#x60;queryCondition.externalUserId&#x60;、&#x60;queryCondition.itemCodeList&#x60;、&#x60;queryCondition.senderInfo&#x60;（&#x60;name&#x60;/&#x60;mobile&#x60;/&#x60;fullAddressDetail&#x60;）；可选：&#x60;receiverInfo&#x60;、&#x60;isDesignatedProviderId&#x60;、&#x60;multiReceiverAddress&#x60; - &#x60;accessOption.accessCode&#x60;（接入编码）由蜂巢平台填充，无需传入 - 价格单位为分，重量单位为克 - 权限标识：&#x60;cn_guoguo_query_send_service_detail&#x60;；上游调用成功后才计费  &#x60;request_data&#x60; 示例：  &#x60;&#x60;&#x60;json {\&quot;queryCondition\&quot;:{\&quot;externalUserId\&quot;:\&quot;12345678\&quot;,\&quot;itemCodeList\&quot;:[\&quot;3000000080\&quot;],\&quot;senderInfo\&quot;:{\&quot;name\&quot;:\&quot;张三\&quot;,\&quot;mobile\&quot;:\&quot;15158888888\&quot;,\&quot;fullAddressDetail\&quot;:\&quot;浙江省杭州市西湖区蒋村街道西溪首座B1-2小邮局\&quot;},\&quot;receiverInfo\&quot;:{\&quot;name\&quot;:\&quot;李四\&quot;,\&quot;mobile\&quot;:\&quot;15158888888\&quot;,\&quot;fullAddressDetail\&quot;:\&quot;浙江省杭州市西湖区蒋村街道西溪首座2单元3栋501\&quot;},\&quot;isDesignatedProviderId\&quot;:false}} &#x60;&#x60;&#x60;  详细说明见 [菜鸟开放平台 · 查询寄件服务详情](https://open.cainiao.com/api-doc/detail?category&#x3D;link&amp;type&#x3D;cainiao_moduan_management&amp;apiId&#x3D;GUOGUO_QUERY_SEND_SERVICE_DETAIL)。
+     * 对接菜鸟 Link 接口 &#x60;GUOGUO_QUERY_SEND_SERVICE_DETAIL&#x60;，查询可用的寄件服务类型详情（服务可选时间、预约时段、价格模板等）。  - **request_data**（必填）：JSON 字符串，字段与菜鸟 SDK 实体 &#x60;GuoguoQuerySendServiceDetailRequest&#x60; 对齐。必填：&#x60;queryCondition.externalUserId&#x60;、&#x60;queryCondition.itemCodeList&#x60;、&#x60;queryCondition.senderInfo&#x60;（&#x60;name&#x60;/&#x60;mobile&#x60;/&#x60;fullAddressDetail&#x60;）；可选：&#x60;receiverInfo&#x60;、&#x60;isDesignatedProviderId&#x60;、&#x60;multiReceiverAddress&#x60; - &#x60;accessOption.accessCode&#x60;（接入编码）由蜂巢平台填充，无需传入 - 价格单位为分，重量单位为克 - 返回的起步价 &#x60;startPrice&#x60;（及柜子一口价）已加上本 appid 的 &#x60;cn_guoguo_create_send_order&#x60; 权限 fee；续重单价仍为菜鸟原价 - 权限标识：&#x60;cn_guoguo_query_send_service_detail&#x60;；上游调用成功后才计费  &#x60;request_data&#x60; 示例：  &#x60;&#x60;&#x60;json {\&quot;queryCondition\&quot;:{\&quot;externalUserId\&quot;:\&quot;12345678\&quot;,\&quot;itemCodeList\&quot;:[\&quot;3000000080\&quot;],\&quot;senderInfo\&quot;:{\&quot;name\&quot;:\&quot;张三\&quot;,\&quot;mobile\&quot;:\&quot;15158888888\&quot;,\&quot;fullAddressDetail\&quot;:\&quot;浙江省杭州市西湖区蒋村街道西溪首座B1-2小邮局\&quot;},\&quot;receiverInfo\&quot;:{\&quot;name\&quot;:\&quot;李四\&quot;,\&quot;mobile\&quot;:\&quot;15158888888\&quot;,\&quot;fullAddressDetail\&quot;:\&quot;浙江省杭州市西湖区蒋村街道西溪首座2单元3栋501\&quot;},\&quot;isDesignatedProviderId\&quot;:false}} &#x60;&#x60;&#x60;  详细说明见 [菜鸟开放平台 · 查询寄件服务详情](https://open.cainiao.com/api-doc/detail?category&#x3D;link&amp;type&#x3D;cainiao_moduan_management&amp;apiId&#x3D;GUOGUO_QUERY_SEND_SERVICE_DETAIL)。
      * @param appid 合作伙伴 AppId (required)
      * @param sign 请求签名，算法见接入指南 (required)
      * @param timestamp Unix 时间戳（秒） (required)
@@ -917,6 +1136,183 @@ public class CainiaoGuoguoApi {
 
         okhttp3.Call localVarCall = cainiaoGuoguoQuerySendServiceDetailValidateBeforeCall(appid, sign, timestamp, requestData, _callback);
         Type localVarReturnType = new TypeToken<CainiaoGuoguoQuerySendServiceDetail200Response>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for cainiaoGuoguoRepaySendOrder
+     * @param appid 合作伙伴 AppId (required)
+     * @param sign 请求签名，算法见接入指南 (required)
+     * @param timestamp Unix 时间戳（秒） (required)
+     * @param fcOrderNo 蜂巢单号（与 out_order_no 二选一） (optional)
+     * @param outOrderNo 开发者外部订单号（与 fc_order_no 二选一） (optional)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> 业务响应（HTTP 200，以 code 判断成败） </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td>  </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call cainiaoGuoguoRepaySendOrderCall(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nullable String fcOrderNo, @jakarta.annotation.Nullable String outOrderNo, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/cnlink/guoguo/sendorder/repay";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        if (appid != null) {
+            localVarFormParams.put("appid", appid);
+        }
+
+        if (sign != null) {
+            localVarFormParams.put("sign", sign);
+        }
+
+        if (timestamp != null) {
+            localVarFormParams.put("timestamp", timestamp);
+        }
+
+        if (fcOrderNo != null) {
+            localVarFormParams.put("fc_order_no", fcOrderNo);
+        }
+
+        if (outOrderNo != null) {
+            localVarFormParams.put("out_order_no", outOrderNo);
+        }
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/x-www-form-urlencoded"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call cainiaoGuoguoRepaySendOrderValidateBeforeCall(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nullable String fcOrderNo, @jakarta.annotation.Nullable String outOrderNo, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'appid' is set
+        if (appid == null) {
+            throw new ApiException("Missing the required parameter 'appid' when calling cainiaoGuoguoRepaySendOrder(Async)");
+        }
+
+        // verify the required parameter 'sign' is set
+        if (sign == null) {
+            throw new ApiException("Missing the required parameter 'sign' when calling cainiaoGuoguoRepaySendOrder(Async)");
+        }
+
+        // verify the required parameter 'timestamp' is set
+        if (timestamp == null) {
+            throw new ApiException("Missing the required parameter 'timestamp' when calling cainiaoGuoguoRepaySendOrder(Async)");
+        }
+
+        return cainiaoGuoguoRepaySendOrderCall(appid, sign, timestamp, fcOrderNo, outOrderNo, _callback);
+
+    }
+
+    /**
+     * 订单重新支付
+     * 对核价后因余额不足等原因扣款失败的订单发起重新支付。  - 严格执行**先扣开发者余额 → 成功后触发上游菜鸟代扣**，同一订单以 &#x60;fc_order_no + \&quot;_gg_freight\&quot;&#x60; 事务幂等去重，不会重复扣款 - &#x60;fc_order_no&#x60; 与 &#x60;out_order_no&#x60; 二选一；仅允许操作本 &#x60;appid&#x60; 订单 - 若已支付完成，幂等返回成功（&#x60;already_paid: true&#x60;）；若余额已扣但上游暂未受理，再次调用会跳过扣款直接重试上游 - 权限标识：&#x60;cn_guoguo_repay_send_order&#x60;（接口本身不另收服务费）
+     * @param appid 合作伙伴 AppId (required)
+     * @param sign 请求签名，算法见接入指南 (required)
+     * @param timestamp Unix 时间戳（秒） (required)
+     * @param fcOrderNo 蜂巢单号（与 out_order_no 二选一） (optional)
+     * @param outOrderNo 开发者外部订单号（与 fc_order_no 二选一） (optional)
+     * @return CainiaoGuoguoRepaySendOrder200Response
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> 业务响应（HTTP 200，以 code 判断成败） </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td>  </td><td>  -  </td></tr>
+     </table>
+     */
+    public CainiaoGuoguoRepaySendOrder200Response cainiaoGuoguoRepaySendOrder(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nullable String fcOrderNo, @jakarta.annotation.Nullable String outOrderNo) throws ApiException {
+        ApiResponse<CainiaoGuoguoRepaySendOrder200Response> localVarResp = cainiaoGuoguoRepaySendOrderWithHttpInfo(appid, sign, timestamp, fcOrderNo, outOrderNo);
+        return localVarResp.getData();
+    }
+
+    /**
+     * 订单重新支付
+     * 对核价后因余额不足等原因扣款失败的订单发起重新支付。  - 严格执行**先扣开发者余额 → 成功后触发上游菜鸟代扣**，同一订单以 &#x60;fc_order_no + \&quot;_gg_freight\&quot;&#x60; 事务幂等去重，不会重复扣款 - &#x60;fc_order_no&#x60; 与 &#x60;out_order_no&#x60; 二选一；仅允许操作本 &#x60;appid&#x60; 订单 - 若已支付完成，幂等返回成功（&#x60;already_paid: true&#x60;）；若余额已扣但上游暂未受理，再次调用会跳过扣款直接重试上游 - 权限标识：&#x60;cn_guoguo_repay_send_order&#x60;（接口本身不另收服务费）
+     * @param appid 合作伙伴 AppId (required)
+     * @param sign 请求签名，算法见接入指南 (required)
+     * @param timestamp Unix 时间戳（秒） (required)
+     * @param fcOrderNo 蜂巢单号（与 out_order_no 二选一） (optional)
+     * @param outOrderNo 开发者外部订单号（与 fc_order_no 二选一） (optional)
+     * @return ApiResponse&lt;CainiaoGuoguoRepaySendOrder200Response&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> 业务响应（HTTP 200，以 code 判断成败） </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td>  </td><td>  -  </td></tr>
+     </table>
+     */
+    public ApiResponse<CainiaoGuoguoRepaySendOrder200Response> cainiaoGuoguoRepaySendOrderWithHttpInfo(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nullable String fcOrderNo, @jakarta.annotation.Nullable String outOrderNo) throws ApiException {
+        okhttp3.Call localVarCall = cainiaoGuoguoRepaySendOrderValidateBeforeCall(appid, sign, timestamp, fcOrderNo, outOrderNo, null);
+        Type localVarReturnType = new TypeToken<CainiaoGuoguoRepaySendOrder200Response>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * 订单重新支付 (asynchronously)
+     * 对核价后因余额不足等原因扣款失败的订单发起重新支付。  - 严格执行**先扣开发者余额 → 成功后触发上游菜鸟代扣**，同一订单以 &#x60;fc_order_no + \&quot;_gg_freight\&quot;&#x60; 事务幂等去重，不会重复扣款 - &#x60;fc_order_no&#x60; 与 &#x60;out_order_no&#x60; 二选一；仅允许操作本 &#x60;appid&#x60; 订单 - 若已支付完成，幂等返回成功（&#x60;already_paid: true&#x60;）；若余额已扣但上游暂未受理，再次调用会跳过扣款直接重试上游 - 权限标识：&#x60;cn_guoguo_repay_send_order&#x60;（接口本身不另收服务费）
+     * @param appid 合作伙伴 AppId (required)
+     * @param sign 请求签名，算法见接入指南 (required)
+     * @param timestamp Unix 时间戳（秒） (required)
+     * @param fcOrderNo 蜂巢单号（与 out_order_no 二选一） (optional)
+     * @param outOrderNo 开发者外部订单号（与 fc_order_no 二选一） (optional)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> 业务响应（HTTP 200，以 code 判断成败） </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td>  </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call cainiaoGuoguoRepaySendOrderAsync(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nullable String fcOrderNo, @jakarta.annotation.Nullable String outOrderNo, final ApiCallback<CainiaoGuoguoRepaySendOrder200Response> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = cainiaoGuoguoRepaySendOrderValidateBeforeCall(appid, sign, timestamp, fcOrderNo, outOrderNo, _callback);
+        Type localVarReturnType = new TypeToken<CainiaoGuoguoRepaySendOrder200Response>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }

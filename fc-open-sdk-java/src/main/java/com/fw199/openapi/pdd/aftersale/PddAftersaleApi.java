@@ -80,7 +80,7 @@ public class PddAftersaleApi {
      * @param afterSalesId 售后单 ID；sysid&#x3D;301 可选，&gt;0 时传给云兔 afterSaleId (optional)
      * @param orderSn 订单号。sysid&#x3D;301（云兔）必填；传入订单号时可查询该单下售后 (optional)
      * @param sellerNick 拼多多账号，非店铺名称 (optional)
-     * @param sysid 系统 ID：空/默认走拼多多官方；301 云兔打单 (optional)
+     * @param sysid 系统 ID：空/默认走拼多多官方；301 云兔打单；304 拼多多上货（商品类接口） (optional)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -195,7 +195,7 @@ public class PddAftersaleApi {
      * @param afterSalesId 售后单 ID；sysid&#x3D;301 可选，&gt;0 时传给云兔 afterSaleId (optional)
      * @param orderSn 订单号。sysid&#x3D;301（云兔）必填；传入订单号时可查询该单下售后 (optional)
      * @param sellerNick 拼多多账号，非店铺名称 (optional)
-     * @param sysid 系统 ID：空/默认走拼多多官方；301 云兔打单 (optional)
+     * @param sysid 系统 ID：空/默认走拼多多官方；301 云兔打单；304 拼多多上货（商品类接口） (optional)
      * @return PddRefundInformationGet200Response
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -220,7 +220,7 @@ public class PddAftersaleApi {
      * @param afterSalesId 售后单 ID；sysid&#x3D;301 可选，&gt;0 时传给云兔 afterSaleId (optional)
      * @param orderSn 订单号。sysid&#x3D;301（云兔）必填；传入订单号时可查询该单下售后 (optional)
      * @param sellerNick 拼多多账号，非店铺名称 (optional)
-     * @param sysid 系统 ID：空/默认走拼多多官方；301 云兔打单 (optional)
+     * @param sysid 系统 ID：空/默认走拼多多官方；301 云兔打单；304 拼多多上货（商品类接口） (optional)
      * @return ApiResponse&lt;PddRefundInformationGet200Response&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -246,7 +246,7 @@ public class PddAftersaleApi {
      * @param afterSalesId 售后单 ID；sysid&#x3D;301 可选，&gt;0 时传给云兔 afterSaleId (optional)
      * @param orderSn 订单号。sysid&#x3D;301（云兔）必填；传入订单号时可查询该单下售后 (optional)
      * @param sellerNick 拼多多账号，非店铺名称 (optional)
-     * @param sysid 系统 ID：空/默认走拼多多官方；301 云兔打单 (optional)
+     * @param sysid 系统 ID：空/默认走拼多多官方；301 云兔打单；304 拼多多上货（商品类接口） (optional)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -278,7 +278,7 @@ public class PddAftersaleApi {
      * @param pageSize 每页数量，默认 100，最大 100 (optional)
      * @param sellerNick 拼多多账号，非店铺名称 (optional)
      * @param startUpdatedAt 最后更新时间开始（秒级时间戳）。sysid&#x3D;301 必填 (optional)
-     * @param sysid 系统 ID：空/默认走拼多多官方；301 云兔打单 (optional)
+     * @param sysid 系统 ID：空/默认走拼多多官方；301 云兔打单；304 拼多多上货（商品类接口） (optional)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -418,7 +418,7 @@ public class PddAftersaleApi {
      * @param pageSize 每页数量，默认 100，最大 100 (optional)
      * @param sellerNick 拼多多账号，非店铺名称 (optional)
      * @param startUpdatedAt 最后更新时间开始（秒级时间戳）。sysid&#x3D;301 必填 (optional)
-     * @param sysid 系统 ID：空/默认走拼多多官方；301 云兔打单 (optional)
+     * @param sysid 系统 ID：空/默认走拼多多官方；301 云兔打单；304 拼多多上货（商品类接口） (optional)
      * @return PddRefundListIncrementGet200Response
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -448,7 +448,7 @@ public class PddAftersaleApi {
      * @param pageSize 每页数量，默认 100，最大 100 (optional)
      * @param sellerNick 拼多多账号，非店铺名称 (optional)
      * @param startUpdatedAt 最后更新时间开始（秒级时间戳）。sysid&#x3D;301 必填 (optional)
-     * @param sysid 系统 ID：空/默认走拼多多官方；301 云兔打单 (optional)
+     * @param sysid 系统 ID：空/默认走拼多多官方；301 云兔打单；304 拼多多上货（商品类接口） (optional)
      * @return ApiResponse&lt;PddRefundListIncrementGet200Response&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -479,7 +479,7 @@ public class PddAftersaleApi {
      * @param pageSize 每页数量，默认 100，最大 100 (optional)
      * @param sellerNick 拼多多账号，非店铺名称 (optional)
      * @param startUpdatedAt 最后更新时间开始（秒级时间戳）。sysid&#x3D;301 必填 (optional)
-     * @param sysid 系统 ID：空/默认走拼多多官方；301 云兔打单 (optional)
+     * @param sysid 系统 ID：空/默认走拼多多官方；301 云兔打单；304 拼多多上货（商品类接口） (optional)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object

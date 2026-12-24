@@ -28,6 +28,8 @@ import java.io.IOException;
 
 import com.fw199.openapi.model.PddLogisticsCompaniesGet200Response;
 import com.fw199.openapi.model.PddLogisticsOnlineSend200Response;
+import com.fw199.openapi.model.PddWaybillGetV2200Response;
+import com.fw199.openapi.model.PddWaybillSearch200Response;
 
 import java.lang.reflect.Type;
 import java.util.ArrayList;
@@ -471,6 +473,376 @@ public class PddLogisticsApi {
 
         okhttp3.Call localVarCall = pddLogisticsOnlineSendValidateBeforeCall(appid, sign, timestamp, feature, logisticsId, orderSn, redeliveryType, refundAddressId, sellerNick, sysid, trackingNumber, _callback);
         Type localVarReturnType = new TypeToken<PddLogisticsOnlineSend200Response>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for pddWaybillGetV2
+     * @param appid 合作伙伴 AppId (required)
+     * @param sign 请求签名，算法见接入指南 (required)
+     * @param timestamp Unix 时间戳（秒） (required)
+     * @param requestData 取号请求 JSON 字符串（含 wp_code、order_channel、sender、trade_order_info_dtos；sysid&#x3D;301 无需传 shop_code，自动回填授权店铺代码；单次 1~100 单） (optional)
+     * @param sellerNick 拼多多账号（sysid&#x3D;301 可传云兔 ownerId 如 141735 或 pdd 主账号如 pdd75712771556） (optional)
+     * @param sysid 系统 ID：默认 300 拼多多官方（九米）；301 云兔打单 (optional)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> 业务响应（HTTP 200，以 code 判断成败） </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td>  </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call pddWaybillGetV2Call(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nullable String requestData, @jakarta.annotation.Nullable String sellerNick, @jakarta.annotation.Nullable String sysid, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/pdd/waybill/v2/get";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        if (appid != null) {
+            localVarFormParams.put("appid", appid);
+        }
+
+        if (sign != null) {
+            localVarFormParams.put("sign", sign);
+        }
+
+        if (timestamp != null) {
+            localVarFormParams.put("timestamp", timestamp);
+        }
+
+        if (requestData != null) {
+            localVarFormParams.put("request_data", requestData);
+        }
+
+        if (sellerNick != null) {
+            localVarFormParams.put("seller_nick", sellerNick);
+        }
+
+        if (sysid != null) {
+            localVarFormParams.put("sysid", sysid);
+        }
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/x-www-form-urlencoded"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call pddWaybillGetV2ValidateBeforeCall(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nullable String requestData, @jakarta.annotation.Nullable String sellerNick, @jakarta.annotation.Nullable String sysid, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'appid' is set
+        if (appid == null) {
+            throw new ApiException("Missing the required parameter 'appid' when calling pddWaybillGetV2(Async)");
+        }
+
+        // verify the required parameter 'sign' is set
+        if (sign == null) {
+            throw new ApiException("Missing the required parameter 'sign' when calling pddWaybillGetV2(Async)");
+        }
+
+        // verify the required parameter 'timestamp' is set
+        if (timestamp == null) {
+            throw new ApiException("Missing the required parameter 'timestamp' when calling pddWaybillGetV2(Async)");
+        }
+
+        return pddWaybillGetV2Call(appid, sign, timestamp, requestData, sellerNick, sysid, _callback);
+
+    }
+
+    /**
+     * 拼多多批量电子面单取号
+     * 批量申请拼多多电子面单（云打印），单次支持 &#x60;1~100&#x60; 个包裹，按 &#x60;trade_order_info_dtos&#x60; 数量计费。  - **sysid&#x3D;301（云兔打单）**：内部并发调用云兔 &#x60;POST /api/v1/waybill/getWaybillCodeNew&#x60;；无需传 &#x60;shop_code&#x60;，自动从商家授权记录（&#x60;tbselleruser.auth_code&#x60;）回填；&#x60;request_data.order_channel&#x60; 传 &#x60;0&#x60;（或省略）映射为云兔 &#x60;orderChannel&#x3D;1&#x60;（自由/非云兔订单，传 &#x60;recipient&#x60; 明文），传 &#x60;1&#x60;（或兼容 &#x60;2&#x60;）映射为 &#x60;orderChannel&#x3D;2&#x60;（云兔订单，密文取号：可按现有文档不传 &#x60;recipient&#x60; 由平台按订单号自动补齐收件人及密文，也可在 &#x60;recipient&#x60; 中传 &#x60;name_encrypt&#x60;/&#x60;phone_encrypt&#x60;/&#x60;address_encrypt&#x60;）。可选 &#x60;waybill_type&#x60;（&#x60;1&#x60; 一联单默认、&#x60;2&#x60; 二联单、&#x60;3&#x60; 其他）；&#x60;logistics_services&#x60; 支持 JSON 字符串或对象，内部统一转为字符串。返回数组中每条记录的 &#x60;code&#x60;（&#x60;0&#x60; 成功，非 &#x60;0&#x60; 失败）与 &#x60;message&#x60; 透传单条取号结果。 - **sysid&#x3D;300（默认）**：&#x60;order_channel&#x3D;0&#x60; 时走云打印明文取号，否则走拼多多官方 &#x60;pdd.waybill.get&#x60;（内层）。  权限标识：&#x60;pdd_waybill_get&#x60;。  上游文档：[pdd.waybill.get](https://open.pinduoduo.com/application/document/api?id&#x3D;pdd.waybill.get)
+     * @param appid 合作伙伴 AppId (required)
+     * @param sign 请求签名，算法见接入指南 (required)
+     * @param timestamp Unix 时间戳（秒） (required)
+     * @param requestData 取号请求 JSON 字符串（含 wp_code、order_channel、sender、trade_order_info_dtos；sysid&#x3D;301 无需传 shop_code，自动回填授权店铺代码；单次 1~100 单） (optional)
+     * @param sellerNick 拼多多账号（sysid&#x3D;301 可传云兔 ownerId 如 141735 或 pdd 主账号如 pdd75712771556） (optional)
+     * @param sysid 系统 ID：默认 300 拼多多官方（九米）；301 云兔打单 (optional)
+     * @return PddWaybillGetV2200Response
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> 业务响应（HTTP 200，以 code 判断成败） </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td>  </td><td>  -  </td></tr>
+     </table>
+     */
+    public PddWaybillGetV2200Response pddWaybillGetV2(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nullable String requestData, @jakarta.annotation.Nullable String sellerNick, @jakarta.annotation.Nullable String sysid) throws ApiException {
+        ApiResponse<PddWaybillGetV2200Response> localVarResp = pddWaybillGetV2WithHttpInfo(appid, sign, timestamp, requestData, sellerNick, sysid);
+        return localVarResp.getData();
+    }
+
+    /**
+     * 拼多多批量电子面单取号
+     * 批量申请拼多多电子面单（云打印），单次支持 &#x60;1~100&#x60; 个包裹，按 &#x60;trade_order_info_dtos&#x60; 数量计费。  - **sysid&#x3D;301（云兔打单）**：内部并发调用云兔 &#x60;POST /api/v1/waybill/getWaybillCodeNew&#x60;；无需传 &#x60;shop_code&#x60;，自动从商家授权记录（&#x60;tbselleruser.auth_code&#x60;）回填；&#x60;request_data.order_channel&#x60; 传 &#x60;0&#x60;（或省略）映射为云兔 &#x60;orderChannel&#x3D;1&#x60;（自由/非云兔订单，传 &#x60;recipient&#x60; 明文），传 &#x60;1&#x60;（或兼容 &#x60;2&#x60;）映射为 &#x60;orderChannel&#x3D;2&#x60;（云兔订单，密文取号：可按现有文档不传 &#x60;recipient&#x60; 由平台按订单号自动补齐收件人及密文，也可在 &#x60;recipient&#x60; 中传 &#x60;name_encrypt&#x60;/&#x60;phone_encrypt&#x60;/&#x60;address_encrypt&#x60;）。可选 &#x60;waybill_type&#x60;（&#x60;1&#x60; 一联单默认、&#x60;2&#x60; 二联单、&#x60;3&#x60; 其他）；&#x60;logistics_services&#x60; 支持 JSON 字符串或对象，内部统一转为字符串。返回数组中每条记录的 &#x60;code&#x60;（&#x60;0&#x60; 成功，非 &#x60;0&#x60; 失败）与 &#x60;message&#x60; 透传单条取号结果。 - **sysid&#x3D;300（默认）**：&#x60;order_channel&#x3D;0&#x60; 时走云打印明文取号，否则走拼多多官方 &#x60;pdd.waybill.get&#x60;（内层）。  权限标识：&#x60;pdd_waybill_get&#x60;。  上游文档：[pdd.waybill.get](https://open.pinduoduo.com/application/document/api?id&#x3D;pdd.waybill.get)
+     * @param appid 合作伙伴 AppId (required)
+     * @param sign 请求签名，算法见接入指南 (required)
+     * @param timestamp Unix 时间戳（秒） (required)
+     * @param requestData 取号请求 JSON 字符串（含 wp_code、order_channel、sender、trade_order_info_dtos；sysid&#x3D;301 无需传 shop_code，自动回填授权店铺代码；单次 1~100 单） (optional)
+     * @param sellerNick 拼多多账号（sysid&#x3D;301 可传云兔 ownerId 如 141735 或 pdd 主账号如 pdd75712771556） (optional)
+     * @param sysid 系统 ID：默认 300 拼多多官方（九米）；301 云兔打单 (optional)
+     * @return ApiResponse&lt;PddWaybillGetV2200Response&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> 业务响应（HTTP 200，以 code 判断成败） </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td>  </td><td>  -  </td></tr>
+     </table>
+     */
+    public ApiResponse<PddWaybillGetV2200Response> pddWaybillGetV2WithHttpInfo(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nullable String requestData, @jakarta.annotation.Nullable String sellerNick, @jakarta.annotation.Nullable String sysid) throws ApiException {
+        okhttp3.Call localVarCall = pddWaybillGetV2ValidateBeforeCall(appid, sign, timestamp, requestData, sellerNick, sysid, null);
+        Type localVarReturnType = new TypeToken<PddWaybillGetV2200Response>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * 拼多多批量电子面单取号 (asynchronously)
+     * 批量申请拼多多电子面单（云打印），单次支持 &#x60;1~100&#x60; 个包裹，按 &#x60;trade_order_info_dtos&#x60; 数量计费。  - **sysid&#x3D;301（云兔打单）**：内部并发调用云兔 &#x60;POST /api/v1/waybill/getWaybillCodeNew&#x60;；无需传 &#x60;shop_code&#x60;，自动从商家授权记录（&#x60;tbselleruser.auth_code&#x60;）回填；&#x60;request_data.order_channel&#x60; 传 &#x60;0&#x60;（或省略）映射为云兔 &#x60;orderChannel&#x3D;1&#x60;（自由/非云兔订单，传 &#x60;recipient&#x60; 明文），传 &#x60;1&#x60;（或兼容 &#x60;2&#x60;）映射为 &#x60;orderChannel&#x3D;2&#x60;（云兔订单，密文取号：可按现有文档不传 &#x60;recipient&#x60; 由平台按订单号自动补齐收件人及密文，也可在 &#x60;recipient&#x60; 中传 &#x60;name_encrypt&#x60;/&#x60;phone_encrypt&#x60;/&#x60;address_encrypt&#x60;）。可选 &#x60;waybill_type&#x60;（&#x60;1&#x60; 一联单默认、&#x60;2&#x60; 二联单、&#x60;3&#x60; 其他）；&#x60;logistics_services&#x60; 支持 JSON 字符串或对象，内部统一转为字符串。返回数组中每条记录的 &#x60;code&#x60;（&#x60;0&#x60; 成功，非 &#x60;0&#x60; 失败）与 &#x60;message&#x60; 透传单条取号结果。 - **sysid&#x3D;300（默认）**：&#x60;order_channel&#x3D;0&#x60; 时走云打印明文取号，否则走拼多多官方 &#x60;pdd.waybill.get&#x60;（内层）。  权限标识：&#x60;pdd_waybill_get&#x60;。  上游文档：[pdd.waybill.get](https://open.pinduoduo.com/application/document/api?id&#x3D;pdd.waybill.get)
+     * @param appid 合作伙伴 AppId (required)
+     * @param sign 请求签名，算法见接入指南 (required)
+     * @param timestamp Unix 时间戳（秒） (required)
+     * @param requestData 取号请求 JSON 字符串（含 wp_code、order_channel、sender、trade_order_info_dtos；sysid&#x3D;301 无需传 shop_code，自动回填授权店铺代码；单次 1~100 单） (optional)
+     * @param sellerNick 拼多多账号（sysid&#x3D;301 可传云兔 ownerId 如 141735 或 pdd 主账号如 pdd75712771556） (optional)
+     * @param sysid 系统 ID：默认 300 拼多多官方（九米）；301 云兔打单 (optional)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> 业务响应（HTTP 200，以 code 判断成败） </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td>  </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call pddWaybillGetV2Async(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nullable String requestData, @jakarta.annotation.Nullable String sellerNick, @jakarta.annotation.Nullable String sysid, final ApiCallback<PddWaybillGetV2200Response> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = pddWaybillGetV2ValidateBeforeCall(appid, sign, timestamp, requestData, sellerNick, sysid, _callback);
+        Type localVarReturnType = new TypeToken<PddWaybillGetV2200Response>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for pddWaybillSearch
+     * @param appid 合作伙伴 AppId (required)
+     * @param sign 请求签名，算法见接入指南 (required)
+     * @param timestamp Unix 时间戳（秒） (required)
+     * @param sellerNick 拼多多账号（sysid&#x3D;301 传 pdd 主账号如 pdd75712771556；若传云兔数字 ID 且库内存在同 outer_owner_id 的主账号记录会自动映射） (optional)
+     * @param sysid 系统 ID：空/默认走拼多多官方；301 云兔打单 (optional)
+     * @param wpCode 物流公司代码（如 YUNDA、ZTO、YZXB），不传返回全部已订购网点 (optional)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> 业务响应（HTTP 200，以 code 判断成败） </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td>  </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call pddWaybillSearchCall(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nullable String sellerNick, @jakarta.annotation.Nullable String sysid, @jakarta.annotation.Nullable String wpCode, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/pdd/waybill/search";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        if (appid != null) {
+            localVarFormParams.put("appid", appid);
+        }
+
+        if (sign != null) {
+            localVarFormParams.put("sign", sign);
+        }
+
+        if (timestamp != null) {
+            localVarFormParams.put("timestamp", timestamp);
+        }
+
+        if (sellerNick != null) {
+            localVarFormParams.put("seller_nick", sellerNick);
+        }
+
+        if (sysid != null) {
+            localVarFormParams.put("sysid", sysid);
+        }
+
+        if (wpCode != null) {
+            localVarFormParams.put("wp_code", wpCode);
+        }
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/x-www-form-urlencoded"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call pddWaybillSearchValidateBeforeCall(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nullable String sellerNick, @jakarta.annotation.Nullable String sysid, @jakarta.annotation.Nullable String wpCode, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'appid' is set
+        if (appid == null) {
+            throw new ApiException("Missing the required parameter 'appid' when calling pddWaybillSearch(Async)");
+        }
+
+        // verify the required parameter 'sign' is set
+        if (sign == null) {
+            throw new ApiException("Missing the required parameter 'sign' when calling pddWaybillSearch(Async)");
+        }
+
+        // verify the required parameter 'timestamp' is set
+        if (timestamp == null) {
+            throw new ApiException("Missing the required parameter 'timestamp' when calling pddWaybillSearch(Async)");
+        }
+
+        return pddWaybillSearchCall(appid, sign, timestamp, sellerNick, sysid, wpCode, _callback);
+
+    }
+
+    /**
+     * 查询面单服务订购及面单使用情况
+     * 查询商家已订购的电子面单网点信息、发货地址及面单余额。  - **sysid 空/默认**：走拼多多官方 &#x60;pdd.waybill.search&#x60;（内层） - **sysid&#x3D;301（云兔打单）**：内部调云兔 &#x60;GET /api/v1/waybill/getWaybillSearch&#x60;；上游要求 &#x60;ownerName&#x60; 为拼多多主账号（如 &#x60;pdd75712771556&#x60;），若传入云兔数字 &#x60;owner_id&#x60; 且库内存在同 &#x60;outer_owner_id&#x60; 的主账号记录会自动映射  权限标识：&#x60;pdd_waybill_search&#x60;。  上游文档：[pdd.waybill.search](https://open.pinduoduo.com/application/document/api?id&#x3D;pdd.waybill.search)
+     * @param appid 合作伙伴 AppId (required)
+     * @param sign 请求签名，算法见接入指南 (required)
+     * @param timestamp Unix 时间戳（秒） (required)
+     * @param sellerNick 拼多多账号（sysid&#x3D;301 传 pdd 主账号如 pdd75712771556；若传云兔数字 ID 且库内存在同 outer_owner_id 的主账号记录会自动映射） (optional)
+     * @param sysid 系统 ID：空/默认走拼多多官方；301 云兔打单 (optional)
+     * @param wpCode 物流公司代码（如 YUNDA、ZTO、YZXB），不传返回全部已订购网点 (optional)
+     * @return PddWaybillSearch200Response
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> 业务响应（HTTP 200，以 code 判断成败） </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td>  </td><td>  -  </td></tr>
+     </table>
+     */
+    public PddWaybillSearch200Response pddWaybillSearch(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nullable String sellerNick, @jakarta.annotation.Nullable String sysid, @jakarta.annotation.Nullable String wpCode) throws ApiException {
+        ApiResponse<PddWaybillSearch200Response> localVarResp = pddWaybillSearchWithHttpInfo(appid, sign, timestamp, sellerNick, sysid, wpCode);
+        return localVarResp.getData();
+    }
+
+    /**
+     * 查询面单服务订购及面单使用情况
+     * 查询商家已订购的电子面单网点信息、发货地址及面单余额。  - **sysid 空/默认**：走拼多多官方 &#x60;pdd.waybill.search&#x60;（内层） - **sysid&#x3D;301（云兔打单）**：内部调云兔 &#x60;GET /api/v1/waybill/getWaybillSearch&#x60;；上游要求 &#x60;ownerName&#x60; 为拼多多主账号（如 &#x60;pdd75712771556&#x60;），若传入云兔数字 &#x60;owner_id&#x60; 且库内存在同 &#x60;outer_owner_id&#x60; 的主账号记录会自动映射  权限标识：&#x60;pdd_waybill_search&#x60;。  上游文档：[pdd.waybill.search](https://open.pinduoduo.com/application/document/api?id&#x3D;pdd.waybill.search)
+     * @param appid 合作伙伴 AppId (required)
+     * @param sign 请求签名，算法见接入指南 (required)
+     * @param timestamp Unix 时间戳（秒） (required)
+     * @param sellerNick 拼多多账号（sysid&#x3D;301 传 pdd 主账号如 pdd75712771556；若传云兔数字 ID 且库内存在同 outer_owner_id 的主账号记录会自动映射） (optional)
+     * @param sysid 系统 ID：空/默认走拼多多官方；301 云兔打单 (optional)
+     * @param wpCode 物流公司代码（如 YUNDA、ZTO、YZXB），不传返回全部已订购网点 (optional)
+     * @return ApiResponse&lt;PddWaybillSearch200Response&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> 业务响应（HTTP 200，以 code 判断成败） </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td>  </td><td>  -  </td></tr>
+     </table>
+     */
+    public ApiResponse<PddWaybillSearch200Response> pddWaybillSearchWithHttpInfo(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nullable String sellerNick, @jakarta.annotation.Nullable String sysid, @jakarta.annotation.Nullable String wpCode) throws ApiException {
+        okhttp3.Call localVarCall = pddWaybillSearchValidateBeforeCall(appid, sign, timestamp, sellerNick, sysid, wpCode, null);
+        Type localVarReturnType = new TypeToken<PddWaybillSearch200Response>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * 查询面单服务订购及面单使用情况 (asynchronously)
+     * 查询商家已订购的电子面单网点信息、发货地址及面单余额。  - **sysid 空/默认**：走拼多多官方 &#x60;pdd.waybill.search&#x60;（内层） - **sysid&#x3D;301（云兔打单）**：内部调云兔 &#x60;GET /api/v1/waybill/getWaybillSearch&#x60;；上游要求 &#x60;ownerName&#x60; 为拼多多主账号（如 &#x60;pdd75712771556&#x60;），若传入云兔数字 &#x60;owner_id&#x60; 且库内存在同 &#x60;outer_owner_id&#x60; 的主账号记录会自动映射  权限标识：&#x60;pdd_waybill_search&#x60;。  上游文档：[pdd.waybill.search](https://open.pinduoduo.com/application/document/api?id&#x3D;pdd.waybill.search)
+     * @param appid 合作伙伴 AppId (required)
+     * @param sign 请求签名，算法见接入指南 (required)
+     * @param timestamp Unix 时间戳（秒） (required)
+     * @param sellerNick 拼多多账号（sysid&#x3D;301 传 pdd 主账号如 pdd75712771556；若传云兔数字 ID 且库内存在同 outer_owner_id 的主账号记录会自动映射） (optional)
+     * @param sysid 系统 ID：空/默认走拼多多官方；301 云兔打单 (optional)
+     * @param wpCode 物流公司代码（如 YUNDA、ZTO、YZXB），不传返回全部已订购网点 (optional)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> 业务响应（HTTP 200，以 code 判断成败） </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td>  </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call pddWaybillSearchAsync(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nullable String sellerNick, @jakarta.annotation.Nullable String sysid, @jakarta.annotation.Nullable String wpCode, final ApiCallback<PddWaybillSearch200Response> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = pddWaybillSearchValidateBeforeCall(appid, sign, timestamp, sellerNick, sysid, wpCode, _callback);
+        Type localVarReturnType = new TypeToken<PddWaybillSearch200Response>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }

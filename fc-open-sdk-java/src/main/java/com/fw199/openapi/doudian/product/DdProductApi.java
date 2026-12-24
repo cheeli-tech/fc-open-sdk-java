@@ -27,6 +27,8 @@ import java.io.IOException;
 
 
 import com.fw199.openapi.model.DdProductGetCategories200Response;
+import com.fw199.openapi.model.DdProductListV2200Response;
+import com.fw199.openapi.model.DdSkuEditPrice200Response;
 
 import java.lang.reflect.Type;
 import java.util.ArrayList;
@@ -271,6 +273,601 @@ public class DdProductApi {
 
         okhttp3.Call localVarCall = ddProductGetCategoriesValidateBeforeCall(appid, sign, timestamp, id, sysid, channel, sellerNick, _callback);
         Type localVarReturnType = new TypeToken<DdProductGetCategories200Response>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for ddProductListV2
+     * @param appid 合作伙伴 AppId (required)
+     * @param sign 请求签名，算法见接入指南 (required)
+     * @param timestamp Unix 时间戳（秒） (required)
+     * @param page 页码，从 1 开始，最大 100；page*size 最大不超过 10000 (required)
+     * @param size 每页数量，范围 1~100；page*size 最大不超过 10000 (required)
+     * @param sysid 系统 ID，上货云传 207 (required)
+     * @param canCombineProduct 能否参加搭配：true/false (optional)
+     * @param checkStatus 商品审核状态：1 未提交，2 待审核，3 审核通过，4 审核未通过，5 封禁，7 审核通过待上架 (optional)
+     * @param cursorId 游标 ID，结合 use_cursor&#x3D;true 使用；首次不传，后续传上次返回的 cursor_id (optional)
+     * @param endTime 商品创建结束时间，Unix 秒级时间戳 (optional)
+     * @param lookupOption 查询选项 JSON，如 {\\\&quot;need_name_affix\\\&quot;:false,\\\&quot;need_title_limit\\\&quot;:false} (optional)
+     * @param name 商品标题，支持模糊匹配 (optional)
+     * @param needCheckOut 是否需要核销：true/false (optional)
+     * @param needRectificationInfo 是否需要自动整改信息：true/false (optional)
+     * @param productId 商品 ID 列表 JSON 数组字符串，最多 100 个，如 [\\\&quot;123456\\\&quot;] (optional)
+     * @param productType 商品类型：0 普通，1 新客商品，3 虚拟，6 玉石闪购，7 云闪购，127 其他 (optional)
+     * @param queryOptions 查询定制参数 JSON，如 {\\\&quot;exist_category_misplaced\\\&quot;:false,\\\&quot;need_audit_reject_suggest\\\&quot;:false} (optional)
+     * @param sellerNick 抖店店铺标识（上货云授权后的 shop_id） (optional)
+     * @param skuCodes SKU 商家编码列表 JSON 数组字符串，最多 50 个 (optional)
+     * @param startTime 商品创建开始时间，Unix 秒级时间戳 (optional)
+     * @param status 商品在店铺中状态：0 在线，1 下线，2 删除 (optional)
+     * @param storeId 小时达商家门店 ID，即时零售单店版无需传 (optional)
+     * @param updateEndTime 商品更新结束时间，Unix 秒级时间戳（不含入参时间） (optional)
+     * @param updateStartTime 商品更新开始时间，Unix 秒级时间戳（不含入参时间） (optional)
+     * @param useCursor 是否使用游标：true/false；开启后 page 失效，按 cursor_id 遍历全量 (optional)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> 业务响应（HTTP 200，以 code 判断成败） </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td>  </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call ddProductListV2Call(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nonnull String page, @jakarta.annotation.Nonnull String size, @jakarta.annotation.Nonnull String sysid, @jakarta.annotation.Nullable String canCombineProduct, @jakarta.annotation.Nullable String checkStatus, @jakarta.annotation.Nullable String cursorId, @jakarta.annotation.Nullable String endTime, @jakarta.annotation.Nullable String lookupOption, @jakarta.annotation.Nullable String name, @jakarta.annotation.Nullable String needCheckOut, @jakarta.annotation.Nullable String needRectificationInfo, @jakarta.annotation.Nullable String productId, @jakarta.annotation.Nullable String productType, @jakarta.annotation.Nullable String queryOptions, @jakarta.annotation.Nullable String sellerNick, @jakarta.annotation.Nullable String skuCodes, @jakarta.annotation.Nullable String startTime, @jakarta.annotation.Nullable String status, @jakarta.annotation.Nullable String storeId, @jakarta.annotation.Nullable String updateEndTime, @jakarta.annotation.Nullable String updateStartTime, @jakarta.annotation.Nullable String useCursor, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/dd/product/listv2";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        if (appid != null) {
+            localVarFormParams.put("appid", appid);
+        }
+
+        if (sign != null) {
+            localVarFormParams.put("sign", sign);
+        }
+
+        if (timestamp != null) {
+            localVarFormParams.put("timestamp", timestamp);
+        }
+
+        if (canCombineProduct != null) {
+            localVarFormParams.put("can_combine_product", canCombineProduct);
+        }
+
+        if (checkStatus != null) {
+            localVarFormParams.put("check_status", checkStatus);
+        }
+
+        if (cursorId != null) {
+            localVarFormParams.put("cursor_id", cursorId);
+        }
+
+        if (endTime != null) {
+            localVarFormParams.put("end_time", endTime);
+        }
+
+        if (lookupOption != null) {
+            localVarFormParams.put("lookup_option", lookupOption);
+        }
+
+        if (name != null) {
+            localVarFormParams.put("name", name);
+        }
+
+        if (needCheckOut != null) {
+            localVarFormParams.put("need_check_out", needCheckOut);
+        }
+
+        if (needRectificationInfo != null) {
+            localVarFormParams.put("need_rectification_info", needRectificationInfo);
+        }
+
+        if (page != null) {
+            localVarFormParams.put("page", page);
+        }
+
+        if (productId != null) {
+            localVarFormParams.put("product_id", productId);
+        }
+
+        if (productType != null) {
+            localVarFormParams.put("product_type", productType);
+        }
+
+        if (queryOptions != null) {
+            localVarFormParams.put("query_options", queryOptions);
+        }
+
+        if (sellerNick != null) {
+            localVarFormParams.put("seller_nick", sellerNick);
+        }
+
+        if (size != null) {
+            localVarFormParams.put("size", size);
+        }
+
+        if (skuCodes != null) {
+            localVarFormParams.put("sku_codes", skuCodes);
+        }
+
+        if (startTime != null) {
+            localVarFormParams.put("start_time", startTime);
+        }
+
+        if (status != null) {
+            localVarFormParams.put("status", status);
+        }
+
+        if (storeId != null) {
+            localVarFormParams.put("store_id", storeId);
+        }
+
+        if (sysid != null) {
+            localVarFormParams.put("sysid", sysid);
+        }
+
+        if (updateEndTime != null) {
+            localVarFormParams.put("update_end_time", updateEndTime);
+        }
+
+        if (updateStartTime != null) {
+            localVarFormParams.put("update_start_time", updateStartTime);
+        }
+
+        if (useCursor != null) {
+            localVarFormParams.put("use_cursor", useCursor);
+        }
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/x-www-form-urlencoded"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call ddProductListV2ValidateBeforeCall(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nonnull String page, @jakarta.annotation.Nonnull String size, @jakarta.annotation.Nonnull String sysid, @jakarta.annotation.Nullable String canCombineProduct, @jakarta.annotation.Nullable String checkStatus, @jakarta.annotation.Nullable String cursorId, @jakarta.annotation.Nullable String endTime, @jakarta.annotation.Nullable String lookupOption, @jakarta.annotation.Nullable String name, @jakarta.annotation.Nullable String needCheckOut, @jakarta.annotation.Nullable String needRectificationInfo, @jakarta.annotation.Nullable String productId, @jakarta.annotation.Nullable String productType, @jakarta.annotation.Nullable String queryOptions, @jakarta.annotation.Nullable String sellerNick, @jakarta.annotation.Nullable String skuCodes, @jakarta.annotation.Nullable String startTime, @jakarta.annotation.Nullable String status, @jakarta.annotation.Nullable String storeId, @jakarta.annotation.Nullable String updateEndTime, @jakarta.annotation.Nullable String updateStartTime, @jakarta.annotation.Nullable String useCursor, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'appid' is set
+        if (appid == null) {
+            throw new ApiException("Missing the required parameter 'appid' when calling ddProductListV2(Async)");
+        }
+
+        // verify the required parameter 'sign' is set
+        if (sign == null) {
+            throw new ApiException("Missing the required parameter 'sign' when calling ddProductListV2(Async)");
+        }
+
+        // verify the required parameter 'timestamp' is set
+        if (timestamp == null) {
+            throw new ApiException("Missing the required parameter 'timestamp' when calling ddProductListV2(Async)");
+        }
+
+        // verify the required parameter 'page' is set
+        if (page == null) {
+            throw new ApiException("Missing the required parameter 'page' when calling ddProductListV2(Async)");
+        }
+
+        // verify the required parameter 'size' is set
+        if (size == null) {
+            throw new ApiException("Missing the required parameter 'size' when calling ddProductListV2(Async)");
+        }
+
+        // verify the required parameter 'sysid' is set
+        if (sysid == null) {
+            throw new ApiException("Missing the required parameter 'sysid' when calling ddProductListV2(Async)");
+        }
+
+        return ddProductListV2Call(appid, sign, timestamp, page, size, sysid, canCombineProduct, checkStatus, cursorId, endTime, lookupOption, name, needCheckOut, needRectificationInfo, productId, productType, queryOptions, sellerNick, skuCodes, startTime, status, storeId, updateEndTime, updateStartTime, useCursor, _callback);
+
+    }
+
+    /**
+     * 获取商品列表 V2
+     * 分页或游标查询抖店店铺商品列表。  - **sysid**：&#x60;207&#x60;（抖店上货云） - 权限标识：&#x60;dd_product_list_v2&#x60; - 上游：&#x60;/product/listV2&#x60;  支持按 &#x60;status&#x60; / &#x60;check_status&#x60; / 时间范围 / 标题模糊等条件筛选；返回 &#x60;data&#x60; 为官方 snake_case 分页结构。
+     * @param appid 合作伙伴 AppId (required)
+     * @param sign 请求签名，算法见接入指南 (required)
+     * @param timestamp Unix 时间戳（秒） (required)
+     * @param page 页码，从 1 开始，最大 100；page*size 最大不超过 10000 (required)
+     * @param size 每页数量，范围 1~100；page*size 最大不超过 10000 (required)
+     * @param sysid 系统 ID，上货云传 207 (required)
+     * @param canCombineProduct 能否参加搭配：true/false (optional)
+     * @param checkStatus 商品审核状态：1 未提交，2 待审核，3 审核通过，4 审核未通过，5 封禁，7 审核通过待上架 (optional)
+     * @param cursorId 游标 ID，结合 use_cursor&#x3D;true 使用；首次不传，后续传上次返回的 cursor_id (optional)
+     * @param endTime 商品创建结束时间，Unix 秒级时间戳 (optional)
+     * @param lookupOption 查询选项 JSON，如 {\\\&quot;need_name_affix\\\&quot;:false,\\\&quot;need_title_limit\\\&quot;:false} (optional)
+     * @param name 商品标题，支持模糊匹配 (optional)
+     * @param needCheckOut 是否需要核销：true/false (optional)
+     * @param needRectificationInfo 是否需要自动整改信息：true/false (optional)
+     * @param productId 商品 ID 列表 JSON 数组字符串，最多 100 个，如 [\\\&quot;123456\\\&quot;] (optional)
+     * @param productType 商品类型：0 普通，1 新客商品，3 虚拟，6 玉石闪购，7 云闪购，127 其他 (optional)
+     * @param queryOptions 查询定制参数 JSON，如 {\\\&quot;exist_category_misplaced\\\&quot;:false,\\\&quot;need_audit_reject_suggest\\\&quot;:false} (optional)
+     * @param sellerNick 抖店店铺标识（上货云授权后的 shop_id） (optional)
+     * @param skuCodes SKU 商家编码列表 JSON 数组字符串，最多 50 个 (optional)
+     * @param startTime 商品创建开始时间，Unix 秒级时间戳 (optional)
+     * @param status 商品在店铺中状态：0 在线，1 下线，2 删除 (optional)
+     * @param storeId 小时达商家门店 ID，即时零售单店版无需传 (optional)
+     * @param updateEndTime 商品更新结束时间，Unix 秒级时间戳（不含入参时间） (optional)
+     * @param updateStartTime 商品更新开始时间，Unix 秒级时间戳（不含入参时间） (optional)
+     * @param useCursor 是否使用游标：true/false；开启后 page 失效，按 cursor_id 遍历全量 (optional)
+     * @return DdProductListV2200Response
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> 业务响应（HTTP 200，以 code 判断成败） </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td>  </td><td>  -  </td></tr>
+     </table>
+     */
+    public DdProductListV2200Response ddProductListV2(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nonnull String page, @jakarta.annotation.Nonnull String size, @jakarta.annotation.Nonnull String sysid, @jakarta.annotation.Nullable String canCombineProduct, @jakarta.annotation.Nullable String checkStatus, @jakarta.annotation.Nullable String cursorId, @jakarta.annotation.Nullable String endTime, @jakarta.annotation.Nullable String lookupOption, @jakarta.annotation.Nullable String name, @jakarta.annotation.Nullable String needCheckOut, @jakarta.annotation.Nullable String needRectificationInfo, @jakarta.annotation.Nullable String productId, @jakarta.annotation.Nullable String productType, @jakarta.annotation.Nullable String queryOptions, @jakarta.annotation.Nullable String sellerNick, @jakarta.annotation.Nullable String skuCodes, @jakarta.annotation.Nullable String startTime, @jakarta.annotation.Nullable String status, @jakarta.annotation.Nullable String storeId, @jakarta.annotation.Nullable String updateEndTime, @jakarta.annotation.Nullable String updateStartTime, @jakarta.annotation.Nullable String useCursor) throws ApiException {
+        ApiResponse<DdProductListV2200Response> localVarResp = ddProductListV2WithHttpInfo(appid, sign, timestamp, page, size, sysid, canCombineProduct, checkStatus, cursorId, endTime, lookupOption, name, needCheckOut, needRectificationInfo, productId, productType, queryOptions, sellerNick, skuCodes, startTime, status, storeId, updateEndTime, updateStartTime, useCursor);
+        return localVarResp.getData();
+    }
+
+    /**
+     * 获取商品列表 V2
+     * 分页或游标查询抖店店铺商品列表。  - **sysid**：&#x60;207&#x60;（抖店上货云） - 权限标识：&#x60;dd_product_list_v2&#x60; - 上游：&#x60;/product/listV2&#x60;  支持按 &#x60;status&#x60; / &#x60;check_status&#x60; / 时间范围 / 标题模糊等条件筛选；返回 &#x60;data&#x60; 为官方 snake_case 分页结构。
+     * @param appid 合作伙伴 AppId (required)
+     * @param sign 请求签名，算法见接入指南 (required)
+     * @param timestamp Unix 时间戳（秒） (required)
+     * @param page 页码，从 1 开始，最大 100；page*size 最大不超过 10000 (required)
+     * @param size 每页数量，范围 1~100；page*size 最大不超过 10000 (required)
+     * @param sysid 系统 ID，上货云传 207 (required)
+     * @param canCombineProduct 能否参加搭配：true/false (optional)
+     * @param checkStatus 商品审核状态：1 未提交，2 待审核，3 审核通过，4 审核未通过，5 封禁，7 审核通过待上架 (optional)
+     * @param cursorId 游标 ID，结合 use_cursor&#x3D;true 使用；首次不传，后续传上次返回的 cursor_id (optional)
+     * @param endTime 商品创建结束时间，Unix 秒级时间戳 (optional)
+     * @param lookupOption 查询选项 JSON，如 {\\\&quot;need_name_affix\\\&quot;:false,\\\&quot;need_title_limit\\\&quot;:false} (optional)
+     * @param name 商品标题，支持模糊匹配 (optional)
+     * @param needCheckOut 是否需要核销：true/false (optional)
+     * @param needRectificationInfo 是否需要自动整改信息：true/false (optional)
+     * @param productId 商品 ID 列表 JSON 数组字符串，最多 100 个，如 [\\\&quot;123456\\\&quot;] (optional)
+     * @param productType 商品类型：0 普通，1 新客商品，3 虚拟，6 玉石闪购，7 云闪购，127 其他 (optional)
+     * @param queryOptions 查询定制参数 JSON，如 {\\\&quot;exist_category_misplaced\\\&quot;:false,\\\&quot;need_audit_reject_suggest\\\&quot;:false} (optional)
+     * @param sellerNick 抖店店铺标识（上货云授权后的 shop_id） (optional)
+     * @param skuCodes SKU 商家编码列表 JSON 数组字符串，最多 50 个 (optional)
+     * @param startTime 商品创建开始时间，Unix 秒级时间戳 (optional)
+     * @param status 商品在店铺中状态：0 在线，1 下线，2 删除 (optional)
+     * @param storeId 小时达商家门店 ID，即时零售单店版无需传 (optional)
+     * @param updateEndTime 商品更新结束时间，Unix 秒级时间戳（不含入参时间） (optional)
+     * @param updateStartTime 商品更新开始时间，Unix 秒级时间戳（不含入参时间） (optional)
+     * @param useCursor 是否使用游标：true/false；开启后 page 失效，按 cursor_id 遍历全量 (optional)
+     * @return ApiResponse&lt;DdProductListV2200Response&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> 业务响应（HTTP 200，以 code 判断成败） </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td>  </td><td>  -  </td></tr>
+     </table>
+     */
+    public ApiResponse<DdProductListV2200Response> ddProductListV2WithHttpInfo(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nonnull String page, @jakarta.annotation.Nonnull String size, @jakarta.annotation.Nonnull String sysid, @jakarta.annotation.Nullable String canCombineProduct, @jakarta.annotation.Nullable String checkStatus, @jakarta.annotation.Nullable String cursorId, @jakarta.annotation.Nullable String endTime, @jakarta.annotation.Nullable String lookupOption, @jakarta.annotation.Nullable String name, @jakarta.annotation.Nullable String needCheckOut, @jakarta.annotation.Nullable String needRectificationInfo, @jakarta.annotation.Nullable String productId, @jakarta.annotation.Nullable String productType, @jakarta.annotation.Nullable String queryOptions, @jakarta.annotation.Nullable String sellerNick, @jakarta.annotation.Nullable String skuCodes, @jakarta.annotation.Nullable String startTime, @jakarta.annotation.Nullable String status, @jakarta.annotation.Nullable String storeId, @jakarta.annotation.Nullable String updateEndTime, @jakarta.annotation.Nullable String updateStartTime, @jakarta.annotation.Nullable String useCursor) throws ApiException {
+        okhttp3.Call localVarCall = ddProductListV2ValidateBeforeCall(appid, sign, timestamp, page, size, sysid, canCombineProduct, checkStatus, cursorId, endTime, lookupOption, name, needCheckOut, needRectificationInfo, productId, productType, queryOptions, sellerNick, skuCodes, startTime, status, storeId, updateEndTime, updateStartTime, useCursor, null);
+        Type localVarReturnType = new TypeToken<DdProductListV2200Response>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * 获取商品列表 V2 (asynchronously)
+     * 分页或游标查询抖店店铺商品列表。  - **sysid**：&#x60;207&#x60;（抖店上货云） - 权限标识：&#x60;dd_product_list_v2&#x60; - 上游：&#x60;/product/listV2&#x60;  支持按 &#x60;status&#x60; / &#x60;check_status&#x60; / 时间范围 / 标题模糊等条件筛选；返回 &#x60;data&#x60; 为官方 snake_case 分页结构。
+     * @param appid 合作伙伴 AppId (required)
+     * @param sign 请求签名，算法见接入指南 (required)
+     * @param timestamp Unix 时间戳（秒） (required)
+     * @param page 页码，从 1 开始，最大 100；page*size 最大不超过 10000 (required)
+     * @param size 每页数量，范围 1~100；page*size 最大不超过 10000 (required)
+     * @param sysid 系统 ID，上货云传 207 (required)
+     * @param canCombineProduct 能否参加搭配：true/false (optional)
+     * @param checkStatus 商品审核状态：1 未提交，2 待审核，3 审核通过，4 审核未通过，5 封禁，7 审核通过待上架 (optional)
+     * @param cursorId 游标 ID，结合 use_cursor&#x3D;true 使用；首次不传，后续传上次返回的 cursor_id (optional)
+     * @param endTime 商品创建结束时间，Unix 秒级时间戳 (optional)
+     * @param lookupOption 查询选项 JSON，如 {\\\&quot;need_name_affix\\\&quot;:false,\\\&quot;need_title_limit\\\&quot;:false} (optional)
+     * @param name 商品标题，支持模糊匹配 (optional)
+     * @param needCheckOut 是否需要核销：true/false (optional)
+     * @param needRectificationInfo 是否需要自动整改信息：true/false (optional)
+     * @param productId 商品 ID 列表 JSON 数组字符串，最多 100 个，如 [\\\&quot;123456\\\&quot;] (optional)
+     * @param productType 商品类型：0 普通，1 新客商品，3 虚拟，6 玉石闪购，7 云闪购，127 其他 (optional)
+     * @param queryOptions 查询定制参数 JSON，如 {\\\&quot;exist_category_misplaced\\\&quot;:false,\\\&quot;need_audit_reject_suggest\\\&quot;:false} (optional)
+     * @param sellerNick 抖店店铺标识（上货云授权后的 shop_id） (optional)
+     * @param skuCodes SKU 商家编码列表 JSON 数组字符串，最多 50 个 (optional)
+     * @param startTime 商品创建开始时间，Unix 秒级时间戳 (optional)
+     * @param status 商品在店铺中状态：0 在线，1 下线，2 删除 (optional)
+     * @param storeId 小时达商家门店 ID，即时零售单店版无需传 (optional)
+     * @param updateEndTime 商品更新结束时间，Unix 秒级时间戳（不含入参时间） (optional)
+     * @param updateStartTime 商品更新开始时间，Unix 秒级时间戳（不含入参时间） (optional)
+     * @param useCursor 是否使用游标：true/false；开启后 page 失效，按 cursor_id 遍历全量 (optional)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> 业务响应（HTTP 200，以 code 判断成败） </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td>  </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call ddProductListV2Async(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nonnull String page, @jakarta.annotation.Nonnull String size, @jakarta.annotation.Nonnull String sysid, @jakarta.annotation.Nullable String canCombineProduct, @jakarta.annotation.Nullable String checkStatus, @jakarta.annotation.Nullable String cursorId, @jakarta.annotation.Nullable String endTime, @jakarta.annotation.Nullable String lookupOption, @jakarta.annotation.Nullable String name, @jakarta.annotation.Nullable String needCheckOut, @jakarta.annotation.Nullable String needRectificationInfo, @jakarta.annotation.Nullable String productId, @jakarta.annotation.Nullable String productType, @jakarta.annotation.Nullable String queryOptions, @jakarta.annotation.Nullable String sellerNick, @jakarta.annotation.Nullable String skuCodes, @jakarta.annotation.Nullable String startTime, @jakarta.annotation.Nullable String status, @jakarta.annotation.Nullable String storeId, @jakarta.annotation.Nullable String updateEndTime, @jakarta.annotation.Nullable String updateStartTime, @jakarta.annotation.Nullable String useCursor, final ApiCallback<DdProductListV2200Response> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = ddProductListV2ValidateBeforeCall(appid, sign, timestamp, page, size, sysid, canCombineProduct, checkStatus, cursorId, endTime, lookupOption, name, needCheckOut, needRectificationInfo, productId, productType, queryOptions, sellerNick, skuCodes, startTime, status, storeId, updateEndTime, updateStartTime, useCursor, _callback);
+        Type localVarReturnType = new TypeToken<DdProductListV2200Response>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for ddSkuEditPrice
+     * @param appid 合作伙伴 AppId (required)
+     * @param sign 请求签名，算法见接入指南 (required)
+     * @param timestamp Unix 时间戳（秒） (required)
+     * @param price 售价（单位：分） (required)
+     * @param sysid 系统 ID，上货云传 207 (required)
+     * @param code SKU 编码 (optional)
+     * @param outProductId 外部商品 ID (optional)
+     * @param outSkuId 外部 SKU ID (optional)
+     * @param productId 商品 ID (optional)
+     * @param sellerNick 抖店店铺标识（上货云授权后的 shop_id） (optional)
+     * @param skuId SKU ID（按 SKU ID / code / out_sku_id 等定位目标 SKU） (optional)
+     * @param storeId 门店 ID；即时零售连锁版传入主品 ID + 门店 ID 对子品操作，单店版无需传入 (optional)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> 业务响应（HTTP 200，以 code 判断成败） </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td>  </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call ddSkuEditPriceCall(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nonnull String price, @jakarta.annotation.Nonnull String sysid, @jakarta.annotation.Nullable String code, @jakarta.annotation.Nullable String outProductId, @jakarta.annotation.Nullable String outSkuId, @jakarta.annotation.Nullable String productId, @jakarta.annotation.Nullable String sellerNick, @jakarta.annotation.Nullable String skuId, @jakarta.annotation.Nullable String storeId, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/dd/sku/editprice";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        if (appid != null) {
+            localVarFormParams.put("appid", appid);
+        }
+
+        if (sign != null) {
+            localVarFormParams.put("sign", sign);
+        }
+
+        if (timestamp != null) {
+            localVarFormParams.put("timestamp", timestamp);
+        }
+
+        if (code != null) {
+            localVarFormParams.put("code", code);
+        }
+
+        if (outProductId != null) {
+            localVarFormParams.put("out_product_id", outProductId);
+        }
+
+        if (outSkuId != null) {
+            localVarFormParams.put("out_sku_id", outSkuId);
+        }
+
+        if (price != null) {
+            localVarFormParams.put("price", price);
+        }
+
+        if (productId != null) {
+            localVarFormParams.put("product_id", productId);
+        }
+
+        if (sellerNick != null) {
+            localVarFormParams.put("seller_nick", sellerNick);
+        }
+
+        if (skuId != null) {
+            localVarFormParams.put("sku_id", skuId);
+        }
+
+        if (storeId != null) {
+            localVarFormParams.put("store_id", storeId);
+        }
+
+        if (sysid != null) {
+            localVarFormParams.put("sysid", sysid);
+        }
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/x-www-form-urlencoded"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call ddSkuEditPriceValidateBeforeCall(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nonnull String price, @jakarta.annotation.Nonnull String sysid, @jakarta.annotation.Nullable String code, @jakarta.annotation.Nullable String outProductId, @jakarta.annotation.Nullable String outSkuId, @jakarta.annotation.Nullable String productId, @jakarta.annotation.Nullable String sellerNick, @jakarta.annotation.Nullable String skuId, @jakarta.annotation.Nullable String storeId, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'appid' is set
+        if (appid == null) {
+            throw new ApiException("Missing the required parameter 'appid' when calling ddSkuEditPrice(Async)");
+        }
+
+        // verify the required parameter 'sign' is set
+        if (sign == null) {
+            throw new ApiException("Missing the required parameter 'sign' when calling ddSkuEditPrice(Async)");
+        }
+
+        // verify the required parameter 'timestamp' is set
+        if (timestamp == null) {
+            throw new ApiException("Missing the required parameter 'timestamp' when calling ddSkuEditPrice(Async)");
+        }
+
+        // verify the required parameter 'price' is set
+        if (price == null) {
+            throw new ApiException("Missing the required parameter 'price' when calling ddSkuEditPrice(Async)");
+        }
+
+        // verify the required parameter 'sysid' is set
+        if (sysid == null) {
+            throw new ApiException("Missing the required parameter 'sysid' when calling ddSkuEditPrice(Async)");
+        }
+
+        return ddSkuEditPriceCall(appid, sign, timestamp, price, sysid, code, outProductId, outSkuId, productId, sellerNick, skuId, storeId, _callback);
+
+    }
+
+    /**
+     * 修改 SKU 价格
+     * 编辑抖店商品 SKU 售价。  - **sysid**：&#x60;207&#x60;（抖店上货云） - 权限标识：&#x60;dd_sku_editprice&#x60; - 上游：&#x60;/sku/editPrice&#x60;  价格 &#x60;price&#x60; 单位为**分**；成功时 &#x60;code&#x3D;0&#x60;，&#x60;data&#x60; 为空对象或 &#x60;null&#x60;。
+     * @param appid 合作伙伴 AppId (required)
+     * @param sign 请求签名，算法见接入指南 (required)
+     * @param timestamp Unix 时间戳（秒） (required)
+     * @param price 售价（单位：分） (required)
+     * @param sysid 系统 ID，上货云传 207 (required)
+     * @param code SKU 编码 (optional)
+     * @param outProductId 外部商品 ID (optional)
+     * @param outSkuId 外部 SKU ID (optional)
+     * @param productId 商品 ID (optional)
+     * @param sellerNick 抖店店铺标识（上货云授权后的 shop_id） (optional)
+     * @param skuId SKU ID（按 SKU ID / code / out_sku_id 等定位目标 SKU） (optional)
+     * @param storeId 门店 ID；即时零售连锁版传入主品 ID + 门店 ID 对子品操作，单店版无需传入 (optional)
+     * @return DdSkuEditPrice200Response
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> 业务响应（HTTP 200，以 code 判断成败） </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td>  </td><td>  -  </td></tr>
+     </table>
+     */
+    public DdSkuEditPrice200Response ddSkuEditPrice(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nonnull String price, @jakarta.annotation.Nonnull String sysid, @jakarta.annotation.Nullable String code, @jakarta.annotation.Nullable String outProductId, @jakarta.annotation.Nullable String outSkuId, @jakarta.annotation.Nullable String productId, @jakarta.annotation.Nullable String sellerNick, @jakarta.annotation.Nullable String skuId, @jakarta.annotation.Nullable String storeId) throws ApiException {
+        ApiResponse<DdSkuEditPrice200Response> localVarResp = ddSkuEditPriceWithHttpInfo(appid, sign, timestamp, price, sysid, code, outProductId, outSkuId, productId, sellerNick, skuId, storeId);
+        return localVarResp.getData();
+    }
+
+    /**
+     * 修改 SKU 价格
+     * 编辑抖店商品 SKU 售价。  - **sysid**：&#x60;207&#x60;（抖店上货云） - 权限标识：&#x60;dd_sku_editprice&#x60; - 上游：&#x60;/sku/editPrice&#x60;  价格 &#x60;price&#x60; 单位为**分**；成功时 &#x60;code&#x3D;0&#x60;，&#x60;data&#x60; 为空对象或 &#x60;null&#x60;。
+     * @param appid 合作伙伴 AppId (required)
+     * @param sign 请求签名，算法见接入指南 (required)
+     * @param timestamp Unix 时间戳（秒） (required)
+     * @param price 售价（单位：分） (required)
+     * @param sysid 系统 ID，上货云传 207 (required)
+     * @param code SKU 编码 (optional)
+     * @param outProductId 外部商品 ID (optional)
+     * @param outSkuId 外部 SKU ID (optional)
+     * @param productId 商品 ID (optional)
+     * @param sellerNick 抖店店铺标识（上货云授权后的 shop_id） (optional)
+     * @param skuId SKU ID（按 SKU ID / code / out_sku_id 等定位目标 SKU） (optional)
+     * @param storeId 门店 ID；即时零售连锁版传入主品 ID + 门店 ID 对子品操作，单店版无需传入 (optional)
+     * @return ApiResponse&lt;DdSkuEditPrice200Response&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> 业务响应（HTTP 200，以 code 判断成败） </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td>  </td><td>  -  </td></tr>
+     </table>
+     */
+    public ApiResponse<DdSkuEditPrice200Response> ddSkuEditPriceWithHttpInfo(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nonnull String price, @jakarta.annotation.Nonnull String sysid, @jakarta.annotation.Nullable String code, @jakarta.annotation.Nullable String outProductId, @jakarta.annotation.Nullable String outSkuId, @jakarta.annotation.Nullable String productId, @jakarta.annotation.Nullable String sellerNick, @jakarta.annotation.Nullable String skuId, @jakarta.annotation.Nullable String storeId) throws ApiException {
+        okhttp3.Call localVarCall = ddSkuEditPriceValidateBeforeCall(appid, sign, timestamp, price, sysid, code, outProductId, outSkuId, productId, sellerNick, skuId, storeId, null);
+        Type localVarReturnType = new TypeToken<DdSkuEditPrice200Response>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * 修改 SKU 价格 (asynchronously)
+     * 编辑抖店商品 SKU 售价。  - **sysid**：&#x60;207&#x60;（抖店上货云） - 权限标识：&#x60;dd_sku_editprice&#x60; - 上游：&#x60;/sku/editPrice&#x60;  价格 &#x60;price&#x60; 单位为**分**；成功时 &#x60;code&#x3D;0&#x60;，&#x60;data&#x60; 为空对象或 &#x60;null&#x60;。
+     * @param appid 合作伙伴 AppId (required)
+     * @param sign 请求签名，算法见接入指南 (required)
+     * @param timestamp Unix 时间戳（秒） (required)
+     * @param price 售价（单位：分） (required)
+     * @param sysid 系统 ID，上货云传 207 (required)
+     * @param code SKU 编码 (optional)
+     * @param outProductId 外部商品 ID (optional)
+     * @param outSkuId 外部 SKU ID (optional)
+     * @param productId 商品 ID (optional)
+     * @param sellerNick 抖店店铺标识（上货云授权后的 shop_id） (optional)
+     * @param skuId SKU ID（按 SKU ID / code / out_sku_id 等定位目标 SKU） (optional)
+     * @param storeId 门店 ID；即时零售连锁版传入主品 ID + 门店 ID 对子品操作，单店版无需传入 (optional)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> 业务响应（HTTP 200，以 code 判断成败） </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td>  </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call ddSkuEditPriceAsync(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nonnull String price, @jakarta.annotation.Nonnull String sysid, @jakarta.annotation.Nullable String code, @jakarta.annotation.Nullable String outProductId, @jakarta.annotation.Nullable String outSkuId, @jakarta.annotation.Nullable String productId, @jakarta.annotation.Nullable String sellerNick, @jakarta.annotation.Nullable String skuId, @jakarta.annotation.Nullable String storeId, final ApiCallback<DdSkuEditPrice200Response> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = ddSkuEditPriceValidateBeforeCall(appid, sign, timestamp, price, sysid, code, outProductId, outSkuId, productId, sellerNick, skuId, storeId, _callback);
+        Type localVarReturnType = new TypeToken<DdSkuEditPrice200Response>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }

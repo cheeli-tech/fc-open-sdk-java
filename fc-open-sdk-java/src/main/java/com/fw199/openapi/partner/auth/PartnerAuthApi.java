@@ -281,10 +281,10 @@ public class PartnerAuthApi {
      * @param appid 合作伙伴 AppId (required)
      * @param sign 请求签名，算法见接入指南 (required)
      * @param timestamp Unix 时间戳（秒） (required)
-     * @param sysid 平台应用 sysid，如 101 云海、204 抖店智慧打单、301 拼多多云兔、500 等 (required)
+     * @param sysid 平台应用 sysid，如 101 云海、204 抖店智慧打单、301 拼多多云兔、304 拼多多上货、500 等 (required)
      * @param shopCode 店铺授权码；sysid&#x3D;204/301 时与 shop_name 一起必填 (optional)
      * @param shopName 店铺名称；sysid&#x3D;204/301 时与 shop_code 一起必填 (optional)
-     * @param stateId 授权链接中的 state_id；多数平台必填，sysid&#x3D;204/301 可不传 (optional)
+     * @param stateId 授权链接中的 state_id；多数平台必填，sysid&#x3D;204/301 可不传；sysid&#x3D;304 必填 (optional)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -397,14 +397,14 @@ public class PartnerAuthApi {
 
     /**
      * 获取商家店铺信息（授权结果）
-     * 商家完成平台授权后，合作伙伴用授权链接中的 &#x60;state_id&#x60;（或 &#x60;shop_name&#x60;/&#x60;shop_code&#x60;）拉取店铺信息。  **常见 sysid**  | sysid | 说明 | 关键参数 | |-------|------|----------| | 101 / 104 / 105 / 106 / 400 / 500 等 | 云海/通天等，读授权缓存 | &#x60;state_id&#x60; | | 204 | 抖店智慧打单 | &#x60;shop_name&#x60; + &#x60;shop_code&#x60; | | 301 | 拼多多云兔打单 | &#x60;shop_name&#x60; + &#x60;shop_code&#x60; | | 300 / 303 | 拼多多九米 / 云打印 | &#x60;state_id&#x60; | | 550 / 551 | 微信小店 / 供货商订单宝 | &#x60;state_id&#x60; |  授权无效或过期返回 code&#x3D;11；sysid 无效返回 code&#x3D;10。
+     * 商家完成平台授权后，合作伙伴用授权链接中的 &#x60;state_id&#x60;（或 &#x60;shop_name&#x60;/&#x60;shop_code&#x60;）拉取店铺信息。  **常见 sysid**  | sysid | 说明 | 关键参数 | |-------|------|----------| | 101 / 104 / 105 / 106 / 400 / 500 等 | 云海/通天等，读授权缓存 | &#x60;state_id&#x60; | | 204 | 抖店智慧打单 | &#x60;shop_name&#x60; + &#x60;shop_code&#x60; | | 301 | 拼多多云兔打单 | &#x60;shop_name&#x60; + &#x60;shop_code&#x60; | | 304 | 拼多多上货 | &#x60;state_id&#x60; | | 300 / 303 | 拼多多九米 / 云打印 | &#x60;state_id&#x60; | | 550 / 551 | 微信小店 / 供货商订单宝 | &#x60;state_id&#x60; |  授权无效或过期返回 code&#x3D;11；sysid 无效返回 code&#x3D;10。
      * @param appid 合作伙伴 AppId (required)
      * @param sign 请求签名，算法见接入指南 (required)
      * @param timestamp Unix 时间戳（秒） (required)
-     * @param sysid 平台应用 sysid，如 101 云海、204 抖店智慧打单、301 拼多多云兔、500 等 (required)
+     * @param sysid 平台应用 sysid，如 101 云海、204 抖店智慧打单、301 拼多多云兔、304 拼多多上货、500 等 (required)
      * @param shopCode 店铺授权码；sysid&#x3D;204/301 时与 shop_name 一起必填 (optional)
      * @param shopName 店铺名称；sysid&#x3D;204/301 时与 shop_code 一起必填 (optional)
-     * @param stateId 授权链接中的 state_id；多数平台必填，sysid&#x3D;204/301 可不传 (optional)
+     * @param stateId 授权链接中的 state_id；多数平台必填，sysid&#x3D;204/301 可不传；sysid&#x3D;304 必填 (optional)
      * @return PartnerGetShopInfo200Response
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -422,14 +422,14 @@ public class PartnerAuthApi {
 
     /**
      * 获取商家店铺信息（授权结果）
-     * 商家完成平台授权后，合作伙伴用授权链接中的 &#x60;state_id&#x60;（或 &#x60;shop_name&#x60;/&#x60;shop_code&#x60;）拉取店铺信息。  **常见 sysid**  | sysid | 说明 | 关键参数 | |-------|------|----------| | 101 / 104 / 105 / 106 / 400 / 500 等 | 云海/通天等，读授权缓存 | &#x60;state_id&#x60; | | 204 | 抖店智慧打单 | &#x60;shop_name&#x60; + &#x60;shop_code&#x60; | | 301 | 拼多多云兔打单 | &#x60;shop_name&#x60; + &#x60;shop_code&#x60; | | 300 / 303 | 拼多多九米 / 云打印 | &#x60;state_id&#x60; | | 550 / 551 | 微信小店 / 供货商订单宝 | &#x60;state_id&#x60; |  授权无效或过期返回 code&#x3D;11；sysid 无效返回 code&#x3D;10。
+     * 商家完成平台授权后，合作伙伴用授权链接中的 &#x60;state_id&#x60;（或 &#x60;shop_name&#x60;/&#x60;shop_code&#x60;）拉取店铺信息。  **常见 sysid**  | sysid | 说明 | 关键参数 | |-------|------|----------| | 101 / 104 / 105 / 106 / 400 / 500 等 | 云海/通天等，读授权缓存 | &#x60;state_id&#x60; | | 204 | 抖店智慧打单 | &#x60;shop_name&#x60; + &#x60;shop_code&#x60; | | 301 | 拼多多云兔打单 | &#x60;shop_name&#x60; + &#x60;shop_code&#x60; | | 304 | 拼多多上货 | &#x60;state_id&#x60; | | 300 / 303 | 拼多多九米 / 云打印 | &#x60;state_id&#x60; | | 550 / 551 | 微信小店 / 供货商订单宝 | &#x60;state_id&#x60; |  授权无效或过期返回 code&#x3D;11；sysid 无效返回 code&#x3D;10。
      * @param appid 合作伙伴 AppId (required)
      * @param sign 请求签名，算法见接入指南 (required)
      * @param timestamp Unix 时间戳（秒） (required)
-     * @param sysid 平台应用 sysid，如 101 云海、204 抖店智慧打单、301 拼多多云兔、500 等 (required)
+     * @param sysid 平台应用 sysid，如 101 云海、204 抖店智慧打单、301 拼多多云兔、304 拼多多上货、500 等 (required)
      * @param shopCode 店铺授权码；sysid&#x3D;204/301 时与 shop_name 一起必填 (optional)
      * @param shopName 店铺名称；sysid&#x3D;204/301 时与 shop_code 一起必填 (optional)
-     * @param stateId 授权链接中的 state_id；多数平台必填，sysid&#x3D;204/301 可不传 (optional)
+     * @param stateId 授权链接中的 state_id；多数平台必填，sysid&#x3D;204/301 可不传；sysid&#x3D;304 必填 (optional)
      * @return ApiResponse&lt;PartnerGetShopInfo200Response&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -448,14 +448,14 @@ public class PartnerAuthApi {
 
     /**
      * 获取商家店铺信息（授权结果） (asynchronously)
-     * 商家完成平台授权后，合作伙伴用授权链接中的 &#x60;state_id&#x60;（或 &#x60;shop_name&#x60;/&#x60;shop_code&#x60;）拉取店铺信息。  **常见 sysid**  | sysid | 说明 | 关键参数 | |-------|------|----------| | 101 / 104 / 105 / 106 / 400 / 500 等 | 云海/通天等，读授权缓存 | &#x60;state_id&#x60; | | 204 | 抖店智慧打单 | &#x60;shop_name&#x60; + &#x60;shop_code&#x60; | | 301 | 拼多多云兔打单 | &#x60;shop_name&#x60; + &#x60;shop_code&#x60; | | 300 / 303 | 拼多多九米 / 云打印 | &#x60;state_id&#x60; | | 550 / 551 | 微信小店 / 供货商订单宝 | &#x60;state_id&#x60; |  授权无效或过期返回 code&#x3D;11；sysid 无效返回 code&#x3D;10。
+     * 商家完成平台授权后，合作伙伴用授权链接中的 &#x60;state_id&#x60;（或 &#x60;shop_name&#x60;/&#x60;shop_code&#x60;）拉取店铺信息。  **常见 sysid**  | sysid | 说明 | 关键参数 | |-------|------|----------| | 101 / 104 / 105 / 106 / 400 / 500 等 | 云海/通天等，读授权缓存 | &#x60;state_id&#x60; | | 204 | 抖店智慧打单 | &#x60;shop_name&#x60; + &#x60;shop_code&#x60; | | 301 | 拼多多云兔打单 | &#x60;shop_name&#x60; + &#x60;shop_code&#x60; | | 304 | 拼多多上货 | &#x60;state_id&#x60; | | 300 / 303 | 拼多多九米 / 云打印 | &#x60;state_id&#x60; | | 550 / 551 | 微信小店 / 供货商订单宝 | &#x60;state_id&#x60; |  授权无效或过期返回 code&#x3D;11；sysid 无效返回 code&#x3D;10。
      * @param appid 合作伙伴 AppId (required)
      * @param sign 请求签名，算法见接入指南 (required)
      * @param timestamp Unix 时间戳（秒） (required)
-     * @param sysid 平台应用 sysid，如 101 云海、204 抖店智慧打单、301 拼多多云兔、500 等 (required)
+     * @param sysid 平台应用 sysid，如 101 云海、204 抖店智慧打单、301 拼多多云兔、304 拼多多上货、500 等 (required)
      * @param shopCode 店铺授权码；sysid&#x3D;204/301 时与 shop_name 一起必填 (optional)
      * @param shopName 店铺名称；sysid&#x3D;204/301 时与 shop_code 一起必填 (optional)
-     * @param stateId 授权链接中的 state_id；多数平台必填，sysid&#x3D;204/301 可不传 (optional)
+     * @param stateId 授权链接中的 state_id；多数平台必填，sysid&#x3D;204/301 可不传；sysid&#x3D;304 必填 (optional)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object

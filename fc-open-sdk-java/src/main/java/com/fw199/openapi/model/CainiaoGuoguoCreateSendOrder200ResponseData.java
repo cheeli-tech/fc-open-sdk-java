@@ -70,6 +70,11 @@ public class CainiaoGuoguoCreateSendOrder200ResponseData {
   @jakarta.annotation.Nullable
   private String externalUserId;
 
+  public static final String SERIALIZED_NAME_FC_ORDER_NO = "fc_order_no";
+  @SerializedName(SERIALIZED_NAME_FC_ORDER_NO)
+  @jakarta.annotation.Nullable
+  private String fcOrderNo;
+
   public static final String SERIALIZED_NAME_GOT_CODE = "gotCode";
   @SerializedName(SERIALIZED_NAME_GOT_CODE)
   @jakarta.annotation.Nullable
@@ -84,6 +89,11 @@ public class CainiaoGuoguoCreateSendOrder200ResponseData {
   @SerializedName(SERIALIZED_NAME_ORDER_ID)
   @jakarta.annotation.Nullable
   private Long orderId;
+
+  public static final String SERIALIZED_NAME_OUT_ORDER_ID = "outOrderId";
+  @SerializedName(SERIALIZED_NAME_OUT_ORDER_ID)
+  @jakarta.annotation.Nullable
+  private String outOrderId;
 
   public CainiaoGuoguoCreateSendOrder200ResponseData() {
   }
@@ -164,6 +174,25 @@ public class CainiaoGuoguoCreateSendOrder200ResponseData {
   }
 
 
+  public CainiaoGuoguoCreateSendOrder200ResponseData fcOrderNo(@jakarta.annotation.Nullable String fcOrderNo) {
+    this.fcOrderNo = fcOrderNo;
+    return this;
+  }
+
+  /**
+   * 蜂巢单号；调菜鸟时作为 outOrderId
+   * @return fcOrderNo
+   */
+  @jakarta.annotation.Nullable
+  public String getFcOrderNo() {
+    return fcOrderNo;
+  }
+
+  public void setFcOrderNo(@jakarta.annotation.Nullable String fcOrderNo) {
+    this.fcOrderNo = fcOrderNo;
+  }
+
+
   public CainiaoGuoguoCreateSendOrder200ResponseData gotCode(@jakarta.annotation.Nullable String gotCode) {
     this.gotCode = gotCode;
     return this;
@@ -218,6 +247,25 @@ public class CainiaoGuoguoCreateSendOrder200ResponseData {
 
   public void setOrderId(@jakarta.annotation.Nullable Long orderId) {
     this.orderId = orderId;
+  }
+
+
+  public CainiaoGuoguoCreateSendOrder200ResponseData outOrderId(@jakarta.annotation.Nullable String outOrderId) {
+    this.outOrderId = outOrderId;
+    return this;
+  }
+
+  /**
+   * 开发者传入的外部订单号
+   * @return outOrderId
+   */
+  @jakarta.annotation.Nullable
+  public String getOutOrderId() {
+    return outOrderId;
+  }
+
+  public void setOutOrderId(@jakarta.annotation.Nullable String outOrderId) {
+    this.outOrderId = outOrderId;
   }
 
   /**
@@ -279,15 +327,17 @@ public class CainiaoGuoguoCreateSendOrder200ResponseData {
         Objects.equals(this.cnAccountId, cainiaoGuoguoCreateSendOrder200ResponseData.cnAccountId) &&
         Objects.equals(this.cpCode, cainiaoGuoguoCreateSendOrder200ResponseData.cpCode) &&
         Objects.equals(this.externalUserId, cainiaoGuoguoCreateSendOrder200ResponseData.externalUserId) &&
+        Objects.equals(this.fcOrderNo, cainiaoGuoguoCreateSendOrder200ResponseData.fcOrderNo) &&
         Objects.equals(this.gotCode, cainiaoGuoguoCreateSendOrder200ResponseData.gotCode) &&
         Objects.equals(this.mailNo, cainiaoGuoguoCreateSendOrder200ResponseData.mailNo) &&
-        Objects.equals(this.orderId, cainiaoGuoguoCreateSendOrder200ResponseData.orderId)&&
+        Objects.equals(this.orderId, cainiaoGuoguoCreateSendOrder200ResponseData.orderId) &&
+        Objects.equals(this.outOrderId, cainiaoGuoguoCreateSendOrder200ResponseData.outOrderId)&&
         Objects.equals(this.additionalProperties, cainiaoGuoguoCreateSendOrder200ResponseData.additionalProperties);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(checkPackageCode, cnAccountId, cpCode, externalUserId, gotCode, mailNo, orderId, additionalProperties);
+    return Objects.hash(checkPackageCode, cnAccountId, cpCode, externalUserId, fcOrderNo, gotCode, mailNo, orderId, outOrderId, additionalProperties);
   }
 
   @Override
@@ -298,9 +348,11 @@ public class CainiaoGuoguoCreateSendOrder200ResponseData {
     sb.append("    cnAccountId: ").append(toIndentedString(cnAccountId)).append("\n");
     sb.append("    cpCode: ").append(toIndentedString(cpCode)).append("\n");
     sb.append("    externalUserId: ").append(toIndentedString(externalUserId)).append("\n");
+    sb.append("    fcOrderNo: ").append(toIndentedString(fcOrderNo)).append("\n");
     sb.append("    gotCode: ").append(toIndentedString(gotCode)).append("\n");
     sb.append("    mailNo: ").append(toIndentedString(mailNo)).append("\n");
     sb.append("    orderId: ").append(toIndentedString(orderId)).append("\n");
+    sb.append("    outOrderId: ").append(toIndentedString(outOrderId)).append("\n");
     sb.append("    additionalProperties: ").append(toIndentedString(additionalProperties)).append("\n");
     sb.append("}");
     return sb.toString();
@@ -320,7 +372,7 @@ public class CainiaoGuoguoCreateSendOrder200ResponseData {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("checkPackageCode", "cnAccountId", "cpCode", "externalUserId", "gotCode", "mailNo", "orderId"));
+    openapiFields = new HashSet<String>(Arrays.asList("checkPackageCode", "cnAccountId", "cpCode", "externalUserId", "fc_order_no", "gotCode", "mailNo", "orderId", "outOrderId"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(0);
@@ -351,11 +403,17 @@ public class CainiaoGuoguoCreateSendOrder200ResponseData {
       if ((jsonObj.get("externalUserId") != null && !jsonObj.get("externalUserId").isJsonNull()) && !jsonObj.get("externalUserId").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `externalUserId` to be a primitive type in the JSON string but got `%s`", jsonObj.get("externalUserId").toString()));
       }
+      if ((jsonObj.get("fc_order_no") != null && !jsonObj.get("fc_order_no").isJsonNull()) && !jsonObj.get("fc_order_no").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `fc_order_no` to be a primitive type in the JSON string but got `%s`", jsonObj.get("fc_order_no").toString()));
+      }
       if ((jsonObj.get("gotCode") != null && !jsonObj.get("gotCode").isJsonNull()) && !jsonObj.get("gotCode").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `gotCode` to be a primitive type in the JSON string but got `%s`", jsonObj.get("gotCode").toString()));
       }
       if ((jsonObj.get("mailNo") != null && !jsonObj.get("mailNo").isJsonNull()) && !jsonObj.get("mailNo").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `mailNo` to be a primitive type in the JSON string but got `%s`", jsonObj.get("mailNo").toString()));
+      }
+      if ((jsonObj.get("outOrderId") != null && !jsonObj.get("outOrderId").isJsonNull()) && !jsonObj.get("outOrderId").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `outOrderId` to be a primitive type in the JSON string but got `%s`", jsonObj.get("outOrderId").toString()));
       }
   }
 

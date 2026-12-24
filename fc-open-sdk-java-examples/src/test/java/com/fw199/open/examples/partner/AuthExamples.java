@@ -24,9 +24,9 @@ import static org.junit.jupiter.api.Assertions.assertNotNull;
  * 配置 {@code local.properties}：
  * <ul>
  *   <li>{@code FC_APP_ID} / {@code FC_APP_SECRET}</li>
- *   <li>{@code FC_SYSID}：默认 {@code 301}（云兔，需 shop_name+shop_code）</li>
+ *   <li>{@code FC_SYSID}：默认 {@code 301}（需 shop_name+shop_code）；{@code 304} 需先走授权再传 {@code FC_STATE_ID}</li>
  *   <li>{@code FC_SHOP_NAME} / {@code FC_SHOP_CODE}：sysid=204/301</li>
- *   <li>{@code FC_STATE_ID}：其它多数平台</li>
+ *   <li>{@code FC_STATE_ID}：其它多数平台；sysid=304 必填</li>
  *   <li>{@code FC_EVENT_OP}：消息更新平台，默认 {@code pdd}</li>
  *   <li>{@code FC_EVENT_SYSID}：消息更新 sysid，默认 {@code 300}（拼多多九米）</li>
  *   <li>{@code FC_EVENT_SELLER_NICK} / {@code FC_PDD_SELLER_NICK}：消息更新店铺</li>
@@ -46,11 +46,14 @@ public class AuthExamples {
         Assumptions.assumeFalse(appId.isEmpty() || appSecret.isEmpty(),
                 "跳过：未配置 FC_APP_ID / FC_APP_SECRET");
 
-        String sysid = ExampleConfig.value("FC_SYSID", "301");
+        String sysid = ExampleConfig.value("FC_SYSID", "552");
 
-        String stateId = ExampleConfig.value("FC_STATE_ID", "");
-        String shopName = "书香门第学海无涯";
-        String shopCode = "k3mghLc7qs";
+        String stateId = "gh_7d0d740f5d2d";
+//        String shopName = "书香门第学海无涯";
+        String shopName = "";
+//        String shopCode = "k3mghLc7qs";
+//        String shopCode = "7HAgWfBzmFAv";
+        String shopCode = "";
         // 只放会真正 POST 的字段，与 PartnerAuthApi 一致
         Map<String, String> biz = new LinkedHashMap<String, String>();
         biz.put("sysid", sysid);

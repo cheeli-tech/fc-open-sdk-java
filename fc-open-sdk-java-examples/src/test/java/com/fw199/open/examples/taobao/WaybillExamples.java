@@ -9,6 +9,8 @@ import com.fw199.openapi.model.TaobaoCainiaoCloudprintStdtemplatesGet200Response
 import com.fw199.openapi.model.TaobaoCainiaoCloudprintStdtemplatesGet200ResponseDataResult;
 import com.fw199.openapi.model.TaobaoCainiaoCloudprintStdtemplatesGet200ResponseDataResultDatasStandardTemplateResultInner;
 import com.fw199.openapi.model.TaobaoCainiaoCloudprintStdtemplatesGet200ResponseDataResultDatasStandardTemplateResultInnerStandardTemplatesStandardTemplateDoInner;
+import com.fw199.openapi.model.TaobaoCainiaoWaybillIiGetBatchV2200Response;
+import com.fw199.openapi.model.TaobaoCainiaoWaybillIiGetBatchV2200ResponseDataInner;
 import com.fw199.openapi.model.TaobaoCainiaoWaybillIiSearch200Response;
 import com.fw199.openapi.model.TaobaoCainiaoWaybillIiSearch200ResponseData;
 import com.fw199.openapi.model.TaobaoCainiaoWaybillIiSearch200ResponseDataWaybillApplySubscriptionCols;
@@ -40,7 +42,9 @@ import static org.junit.jupiter.api.Assertions.assertNotNull;
  * <ul>
  *   <li>{@code POST /gateway/taobao/cainiao/cloudprint/getstdtemplates}</li>
  *   <li>{@code POST /gateway/taobao/cainiao/waybill/search}</li>
+ *   <li>{@code POST /gateway/taobao/cainiao/waybill/v2/batchget}</li>
  * </ul>
+ * 批量取号还需 {@code FC_TB_WAYBILL_REQUEST_DATA}（JSON 字符串），确认后设置 {@code FC_TB_WAYBILL_GET=true}。
  */
 public class WaybillExamples {
 
@@ -190,5 +194,66 @@ public class WaybillExamples {
             }
         }
         System.out.println("cainiaoWaybillIiSearch raw: " + client.getJSON().serialize(resp));
+    }
+
+    /**
+     * 电子面单云打印批量取号（{@code cainiao.waybill.ii.get}）。
+     * <p>
+     * 成功会真实取号并计费，请只对测试单执行。{@code request_data} 里的 {@code oaid}
+     * 传订单列表/详情返回的蜂巢加密值。
+     */
+    @Test
+    public void cainiaoWaybillIiGetBatchV2() throws Exception {
+        String appId = ExampleConfig.value("FC_APP_ID", "");
+        String appSecret = ExampleConfig.value("FC_APP_SECRET", "");
+        Assumptions.assumeFalse(appId.isEmpty() || appSecret.isEmpty(),
+                "跳过：未配置 FC_APP_ID / FC_APP_SECRET");
+        String tbSellerNick = ExampleConfig.value("FC_TB_SELLER_NICK",
+                ExampleConfig.value("FC_SELLER_NICK", ""));
+        Assumptions.assumeFalse(tbSellerNick.isEmpty(),
+                "跳过：未配置 FC_TB_SELLER_NICK / FC_SELLER_NICK");
+        String requestData = ExampleConfig.value("FC_TB_WAYBILL_REQUEST_DATA", "");
+        Assumptions.assumeFalse(requestData.isEmpty(),
+                "跳过：未配置 FC_TB_WAYBILL_REQUEST_DATA");
+        Assumptions.assumeFalse(!"true".equalsIgnoreCase(ExampleConfig.value("FC_TB_WAYBILL_GET", "")),
+                "跳过：批量取号会真实出号并计费，确认后设置 FC_TB_WAYBILL_GET=true");
+
+        String sysid = ExampleConfig.value("FC_TB_SYSID", "101");
+
+        Map<String, String> biz = new LinkedHashMap<String, String>();
+        biz.put("tb_seller_nick", tbSellerNick);
+        biz.put("sysid", sysid);
+        biz.put("request_data", requestData);
+        Map<String, String> form = SignedForm.build(appId, appSecret, biz);
+
+        ApiClient client = OpenApiClients.create(ExampleConfig.gateway());
+        TaobaoWaybillApi api = new TaobaoWaybillApi(client);
+
+        // 参数顺序：appid, sign, timestamp, requestData, sysid, tbSellerNick
+        TaobaoCainiaoWaybillIiGetBatchV2200Response resp = api.taobaoCainiaoWaybillIiGetBatchV2(
+                form.get("appid"),
+                form.get("sign"),
+                form.get("timestamp"),
+                requestData,
+                sysid,
+                tbSellerNick);
+
+        assertNotNull(resp);
+        assertEquals(Integer.valueOf(0), resp.getCode(),
+                "message=" + resp.getMessage() + " trace_id=" + resp.getTraceId()
+                        + "（请确认已开通 tb_cainiao_waybill_ii_get，且店铺 " + tbSellerNick
+                        + " 已在 sysid=" + sysid + " 授权给当前 appid）");
+        List<TaobaoCainiaoWaybillIiGetBatchV2200ResponseDataInner> items = resp.getData();
+        assertNotNull(items);
+        System.out.println("cainiaoWaybillIiGetBatchV2 ok: sysid=" + sysid
+                + " items=" + items.size());
+        if (!items.isEmpty()) {
+            TaobaoCainiaoWaybillIiGetBatchV2200ResponseDataInner first = items.get(0);
+            System.out.println("first object_id=" + first.getObjectId()
+                    + " waybill_code=" + first.getWaybillCode()
+                    + " code=" + first.getCode()
+                    + " message=" + first.getMessage());
+        }
+        System.out.println("cainiaoWaybillIiGetBatchV2 raw: " + client.getJSON().serialize(resp));
     }
 }

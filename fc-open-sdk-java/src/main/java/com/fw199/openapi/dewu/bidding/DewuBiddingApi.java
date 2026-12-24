@@ -26,6 +26,14 @@ import com.google.gson.reflect.TypeToken;
 import java.io.IOException;
 
 
+import com.fw199.openapi.model.DewuBiddingBrandDeliverCancel200Response;
+import com.fw199.openapi.model.DewuBiddingBrandDeliverCreate200Response;
+import com.fw199.openapi.model.DewuBiddingBrandDeliverDetail200Response;
+import com.fw199.openapi.model.DewuBiddingBrandDeliverList200Response;
+import com.fw199.openapi.model.DewuBiddingBrandDeliverRealtimeQty200Response;
+import com.fw199.openapi.model.DewuBiddingBrandDeliverSpuSaleableQuery200Response;
+import com.fw199.openapi.model.DewuBiddingBrandDeliverUpdate200Response;
+import com.fw199.openapi.model.DewuBiddingBrandDeliverUpdateSaleType200Response;
 import com.fw199.openapi.model.DewuBiddingSubsidyList200Response;
 
 import java.lang.reflect.Type;
@@ -71,6 +79,1650 @@ public class DewuBiddingApi {
         this.localCustomBaseUrl = customBaseUrl;
     }
 
+    /**
+     * Build call for dewuBiddingBrandDeliverCancel
+     * @param appid 合作伙伴 AppId (required)
+     * @param sign 请求签名，算法见接入指南 (required)
+     * @param timestamp Unix 时间戳（秒） (required)
+     * @param biddingNo 出价编号 (optional)
+     * @param sellerNick 得物商家标识 (optional)
+     * @param sysid 系统 ID，默认 580（千里马得物） (optional)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> 业务响应（HTTP 200，以 code 判断成败） </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td>  </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call dewuBiddingBrandDeliverCancelCall(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nullable String biddingNo, @jakarta.annotation.Nullable String sellerNick, @jakarta.annotation.Nullable String sysid, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/dewu/bidding/branddeliver/cancel";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        if (appid != null) {
+            localVarFormParams.put("appid", appid);
+        }
+
+        if (sign != null) {
+            localVarFormParams.put("sign", sign);
+        }
+
+        if (timestamp != null) {
+            localVarFormParams.put("timestamp", timestamp);
+        }
+
+        if (biddingNo != null) {
+            localVarFormParams.put("bidding_no", biddingNo);
+        }
+
+        if (sellerNick != null) {
+            localVarFormParams.put("seller_nick", sellerNick);
+        }
+
+        if (sysid != null) {
+            localVarFormParams.put("sysid", sysid);
+        }
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/x-www-form-urlencoded"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call dewuBiddingBrandDeliverCancelValidateBeforeCall(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nullable String biddingNo, @jakarta.annotation.Nullable String sellerNick, @jakarta.annotation.Nullable String sysid, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'appid' is set
+        if (appid == null) {
+            throw new ApiException("Missing the required parameter 'appid' when calling dewuBiddingBrandDeliverCancel(Async)");
+        }
+
+        // verify the required parameter 'sign' is set
+        if (sign == null) {
+            throw new ApiException("Missing the required parameter 'sign' when calling dewuBiddingBrandDeliverCancel(Async)");
+        }
+
+        // verify the required parameter 'timestamp' is set
+        if (timestamp == null) {
+            throw new ApiException("Missing the required parameter 'timestamp' when calling dewuBiddingBrandDeliverCancel(Async)");
+        }
+
+        return dewuBiddingBrandDeliverCancelCall(appid, sign, timestamp, biddingNo, sellerNick, sysid, _callback);
+
+    }
+
+    /**
+     * 取消出价【品牌直发】
+     * 取消品牌直发出价。  - **sysid**：默认 &#x60;580&#x60;（千里马得物） - 权限标识：&#x60;dewu_bidding_brand_deliver_cancel&#x60; - 上游：&#x60;POST /dop/api/v1/bidding/brand_deliver/cancel&#x60;（[得物开放平台 apiId&#x3D;1017](https://open.dewu.com/#/api?apiId&#x3D;1017)）
+     * @param appid 合作伙伴 AppId (required)
+     * @param sign 请求签名，算法见接入指南 (required)
+     * @param timestamp Unix 时间戳（秒） (required)
+     * @param biddingNo 出价编号 (optional)
+     * @param sellerNick 得物商家标识 (optional)
+     * @param sysid 系统 ID，默认 580（千里马得物） (optional)
+     * @return DewuBiddingBrandDeliverCancel200Response
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> 业务响应（HTTP 200，以 code 判断成败） </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td>  </td><td>  -  </td></tr>
+     </table>
+     */
+    public DewuBiddingBrandDeliverCancel200Response dewuBiddingBrandDeliverCancel(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nullable String biddingNo, @jakarta.annotation.Nullable String sellerNick, @jakarta.annotation.Nullable String sysid) throws ApiException {
+        ApiResponse<DewuBiddingBrandDeliverCancel200Response> localVarResp = dewuBiddingBrandDeliverCancelWithHttpInfo(appid, sign, timestamp, biddingNo, sellerNick, sysid);
+        return localVarResp.getData();
+    }
+
+    /**
+     * 取消出价【品牌直发】
+     * 取消品牌直发出价。  - **sysid**：默认 &#x60;580&#x60;（千里马得物） - 权限标识：&#x60;dewu_bidding_brand_deliver_cancel&#x60; - 上游：&#x60;POST /dop/api/v1/bidding/brand_deliver/cancel&#x60;（[得物开放平台 apiId&#x3D;1017](https://open.dewu.com/#/api?apiId&#x3D;1017)）
+     * @param appid 合作伙伴 AppId (required)
+     * @param sign 请求签名，算法见接入指南 (required)
+     * @param timestamp Unix 时间戳（秒） (required)
+     * @param biddingNo 出价编号 (optional)
+     * @param sellerNick 得物商家标识 (optional)
+     * @param sysid 系统 ID，默认 580（千里马得物） (optional)
+     * @return ApiResponse&lt;DewuBiddingBrandDeliverCancel200Response&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> 业务响应（HTTP 200，以 code 判断成败） </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td>  </td><td>  -  </td></tr>
+     </table>
+     */
+    public ApiResponse<DewuBiddingBrandDeliverCancel200Response> dewuBiddingBrandDeliverCancelWithHttpInfo(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nullable String biddingNo, @jakarta.annotation.Nullable String sellerNick, @jakarta.annotation.Nullable String sysid) throws ApiException {
+        okhttp3.Call localVarCall = dewuBiddingBrandDeliverCancelValidateBeforeCall(appid, sign, timestamp, biddingNo, sellerNick, sysid, null);
+        Type localVarReturnType = new TypeToken<DewuBiddingBrandDeliverCancel200Response>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * 取消出价【品牌直发】 (asynchronously)
+     * 取消品牌直发出价。  - **sysid**：默认 &#x60;580&#x60;（千里马得物） - 权限标识：&#x60;dewu_bidding_brand_deliver_cancel&#x60; - 上游：&#x60;POST /dop/api/v1/bidding/brand_deliver/cancel&#x60;（[得物开放平台 apiId&#x3D;1017](https://open.dewu.com/#/api?apiId&#x3D;1017)）
+     * @param appid 合作伙伴 AppId (required)
+     * @param sign 请求签名，算法见接入指南 (required)
+     * @param timestamp Unix 时间戳（秒） (required)
+     * @param biddingNo 出价编号 (optional)
+     * @param sellerNick 得物商家标识 (optional)
+     * @param sysid 系统 ID，默认 580（千里马得物） (optional)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> 业务响应（HTTP 200，以 code 判断成败） </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td>  </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call dewuBiddingBrandDeliverCancelAsync(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nullable String biddingNo, @jakarta.annotation.Nullable String sellerNick, @jakarta.annotation.Nullable String sysid, final ApiCallback<DewuBiddingBrandDeliverCancel200Response> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = dewuBiddingBrandDeliverCancelValidateBeforeCall(appid, sign, timestamp, biddingNo, sellerNick, sysid, _callback);
+        Type localVarReturnType = new TypeToken<DewuBiddingBrandDeliverCancel200Response>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for dewuBiddingBrandDeliverCreate
+     * @param appid 合作伙伴 AppId (required)
+     * @param sign 请求签名，算法见接入指南 (required)
+     * @param timestamp Unix 时间戳（秒） (required)
+     * @param price 出价价格（单位：分，通常以 900 结尾，如 19900） (required)
+     * @param qty 出价数量，最小 1 (required)
+     * @param saleType 销售类型：0 品牌直发现货，7 品牌直发预售，可选 (optional)
+     * @param sellableAreaNo 可售区域单号（可通过 spusaleablequery 获取），可选 (optional)
+     * @param sellableAreaType 区域出价类型：1 全国可售，2 部分区域（传 2 时 sellable_area_no 必填），可选 (optional)
+     * @param sellerNick 得物商家标识 (optional)
+     * @param skuId 商品 SKU ID (optional)
+     * @param sysid 系统 ID，默认 580（千里马得物） (optional)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> 业务响应（HTTP 200，以 code 判断成败） </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td>  </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call dewuBiddingBrandDeliverCreateCall(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nonnull String price, @jakarta.annotation.Nonnull String qty, @jakarta.annotation.Nullable String saleType, @jakarta.annotation.Nullable String sellableAreaNo, @jakarta.annotation.Nullable String sellableAreaType, @jakarta.annotation.Nullable String sellerNick, @jakarta.annotation.Nullable String skuId, @jakarta.annotation.Nullable String sysid, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/dewu/bidding/branddeliver/create";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        if (appid != null) {
+            localVarFormParams.put("appid", appid);
+        }
+
+        if (sign != null) {
+            localVarFormParams.put("sign", sign);
+        }
+
+        if (timestamp != null) {
+            localVarFormParams.put("timestamp", timestamp);
+        }
+
+        if (price != null) {
+            localVarFormParams.put("price", price);
+        }
+
+        if (qty != null) {
+            localVarFormParams.put("qty", qty);
+        }
+
+        if (saleType != null) {
+            localVarFormParams.put("sale_type", saleType);
+        }
+
+        if (sellableAreaNo != null) {
+            localVarFormParams.put("sellable_area_no", sellableAreaNo);
+        }
+
+        if (sellableAreaType != null) {
+            localVarFormParams.put("sellable_area_type", sellableAreaType);
+        }
+
+        if (sellerNick != null) {
+            localVarFormParams.put("seller_nick", sellerNick);
+        }
+
+        if (skuId != null) {
+            localVarFormParams.put("sku_id", skuId);
+        }
+
+        if (sysid != null) {
+            localVarFormParams.put("sysid", sysid);
+        }
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/x-www-form-urlencoded"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call dewuBiddingBrandDeliverCreateValidateBeforeCall(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nonnull String price, @jakarta.annotation.Nonnull String qty, @jakarta.annotation.Nullable String saleType, @jakarta.annotation.Nullable String sellableAreaNo, @jakarta.annotation.Nullable String sellableAreaType, @jakarta.annotation.Nullable String sellerNick, @jakarta.annotation.Nullable String skuId, @jakarta.annotation.Nullable String sysid, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'appid' is set
+        if (appid == null) {
+            throw new ApiException("Missing the required parameter 'appid' when calling dewuBiddingBrandDeliverCreate(Async)");
+        }
+
+        // verify the required parameter 'sign' is set
+        if (sign == null) {
+            throw new ApiException("Missing the required parameter 'sign' when calling dewuBiddingBrandDeliverCreate(Async)");
+        }
+
+        // verify the required parameter 'timestamp' is set
+        if (timestamp == null) {
+            throw new ApiException("Missing the required parameter 'timestamp' when calling dewuBiddingBrandDeliverCreate(Async)");
+        }
+
+        // verify the required parameter 'price' is set
+        if (price == null) {
+            throw new ApiException("Missing the required parameter 'price' when calling dewuBiddingBrandDeliverCreate(Async)");
+        }
+
+        // verify the required parameter 'qty' is set
+        if (qty == null) {
+            throw new ApiException("Missing the required parameter 'qty' when calling dewuBiddingBrandDeliverCreate(Async)");
+        }
+
+        return dewuBiddingBrandDeliverCreateCall(appid, sign, timestamp, price, qty, saleType, sellableAreaNo, sellableAreaType, sellerNick, skuId, sysid, _callback);
+
+    }
+
+    /**
+     * 新增出价【品牌直发】
+     * 新增品牌直发出价。若返回低价提示（&#x60;bid_status&#x3D;25&#x60;），请调用待确认出价列表与出价确认接口。  - **sysid**：默认 &#x60;580&#x60;（千里马得物） - 权限标识：&#x60;dewu_bidding_brand_deliver_create&#x60; - 上游：&#x60;POST /dop/api/v1/bidding/brand_deliver/create&#x60;（[得物开放平台 apiId&#x3D;1015](https://open.dewu.com/#/api?apiId&#x3D;1015)）
+     * @param appid 合作伙伴 AppId (required)
+     * @param sign 请求签名，算法见接入指南 (required)
+     * @param timestamp Unix 时间戳（秒） (required)
+     * @param price 出价价格（单位：分，通常以 900 结尾，如 19900） (required)
+     * @param qty 出价数量，最小 1 (required)
+     * @param saleType 销售类型：0 品牌直发现货，7 品牌直发预售，可选 (optional)
+     * @param sellableAreaNo 可售区域单号（可通过 spusaleablequery 获取），可选 (optional)
+     * @param sellableAreaType 区域出价类型：1 全国可售，2 部分区域（传 2 时 sellable_area_no 必填），可选 (optional)
+     * @param sellerNick 得物商家标识 (optional)
+     * @param skuId 商品 SKU ID (optional)
+     * @param sysid 系统 ID，默认 580（千里马得物） (optional)
+     * @return DewuBiddingBrandDeliverCreate200Response
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> 业务响应（HTTP 200，以 code 判断成败） </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td>  </td><td>  -  </td></tr>
+     </table>
+     */
+    public DewuBiddingBrandDeliverCreate200Response dewuBiddingBrandDeliverCreate(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nonnull String price, @jakarta.annotation.Nonnull String qty, @jakarta.annotation.Nullable String saleType, @jakarta.annotation.Nullable String sellableAreaNo, @jakarta.annotation.Nullable String sellableAreaType, @jakarta.annotation.Nullable String sellerNick, @jakarta.annotation.Nullable String skuId, @jakarta.annotation.Nullable String sysid) throws ApiException {
+        ApiResponse<DewuBiddingBrandDeliverCreate200Response> localVarResp = dewuBiddingBrandDeliverCreateWithHttpInfo(appid, sign, timestamp, price, qty, saleType, sellableAreaNo, sellableAreaType, sellerNick, skuId, sysid);
+        return localVarResp.getData();
+    }
+
+    /**
+     * 新增出价【品牌直发】
+     * 新增品牌直发出价。若返回低价提示（&#x60;bid_status&#x3D;25&#x60;），请调用待确认出价列表与出价确认接口。  - **sysid**：默认 &#x60;580&#x60;（千里马得物） - 权限标识：&#x60;dewu_bidding_brand_deliver_create&#x60; - 上游：&#x60;POST /dop/api/v1/bidding/brand_deliver/create&#x60;（[得物开放平台 apiId&#x3D;1015](https://open.dewu.com/#/api?apiId&#x3D;1015)）
+     * @param appid 合作伙伴 AppId (required)
+     * @param sign 请求签名，算法见接入指南 (required)
+     * @param timestamp Unix 时间戳（秒） (required)
+     * @param price 出价价格（单位：分，通常以 900 结尾，如 19900） (required)
+     * @param qty 出价数量，最小 1 (required)
+     * @param saleType 销售类型：0 品牌直发现货，7 品牌直发预售，可选 (optional)
+     * @param sellableAreaNo 可售区域单号（可通过 spusaleablequery 获取），可选 (optional)
+     * @param sellableAreaType 区域出价类型：1 全国可售，2 部分区域（传 2 时 sellable_area_no 必填），可选 (optional)
+     * @param sellerNick 得物商家标识 (optional)
+     * @param skuId 商品 SKU ID (optional)
+     * @param sysid 系统 ID，默认 580（千里马得物） (optional)
+     * @return ApiResponse&lt;DewuBiddingBrandDeliverCreate200Response&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> 业务响应（HTTP 200，以 code 判断成败） </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td>  </td><td>  -  </td></tr>
+     </table>
+     */
+    public ApiResponse<DewuBiddingBrandDeliverCreate200Response> dewuBiddingBrandDeliverCreateWithHttpInfo(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nonnull String price, @jakarta.annotation.Nonnull String qty, @jakarta.annotation.Nullable String saleType, @jakarta.annotation.Nullable String sellableAreaNo, @jakarta.annotation.Nullable String sellableAreaType, @jakarta.annotation.Nullable String sellerNick, @jakarta.annotation.Nullable String skuId, @jakarta.annotation.Nullable String sysid) throws ApiException {
+        okhttp3.Call localVarCall = dewuBiddingBrandDeliverCreateValidateBeforeCall(appid, sign, timestamp, price, qty, saleType, sellableAreaNo, sellableAreaType, sellerNick, skuId, sysid, null);
+        Type localVarReturnType = new TypeToken<DewuBiddingBrandDeliverCreate200Response>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * 新增出价【品牌直发】 (asynchronously)
+     * 新增品牌直发出价。若返回低价提示（&#x60;bid_status&#x3D;25&#x60;），请调用待确认出价列表与出价确认接口。  - **sysid**：默认 &#x60;580&#x60;（千里马得物） - 权限标识：&#x60;dewu_bidding_brand_deliver_create&#x60; - 上游：&#x60;POST /dop/api/v1/bidding/brand_deliver/create&#x60;（[得物开放平台 apiId&#x3D;1015](https://open.dewu.com/#/api?apiId&#x3D;1015)）
+     * @param appid 合作伙伴 AppId (required)
+     * @param sign 请求签名，算法见接入指南 (required)
+     * @param timestamp Unix 时间戳（秒） (required)
+     * @param price 出价价格（单位：分，通常以 900 结尾，如 19900） (required)
+     * @param qty 出价数量，最小 1 (required)
+     * @param saleType 销售类型：0 品牌直发现货，7 品牌直发预售，可选 (optional)
+     * @param sellableAreaNo 可售区域单号（可通过 spusaleablequery 获取），可选 (optional)
+     * @param sellableAreaType 区域出价类型：1 全国可售，2 部分区域（传 2 时 sellable_area_no 必填），可选 (optional)
+     * @param sellerNick 得物商家标识 (optional)
+     * @param skuId 商品 SKU ID (optional)
+     * @param sysid 系统 ID，默认 580（千里马得物） (optional)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> 业务响应（HTTP 200，以 code 判断成败） </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td>  </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call dewuBiddingBrandDeliverCreateAsync(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nonnull String price, @jakarta.annotation.Nonnull String qty, @jakarta.annotation.Nullable String saleType, @jakarta.annotation.Nullable String sellableAreaNo, @jakarta.annotation.Nullable String sellableAreaType, @jakarta.annotation.Nullable String sellerNick, @jakarta.annotation.Nullable String skuId, @jakarta.annotation.Nullable String sysid, final ApiCallback<DewuBiddingBrandDeliverCreate200Response> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = dewuBiddingBrandDeliverCreateValidateBeforeCall(appid, sign, timestamp, price, qty, saleType, sellableAreaNo, sellableAreaType, sellerNick, skuId, sysid, _callback);
+        Type localVarReturnType = new TypeToken<DewuBiddingBrandDeliverCreate200Response>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for dewuBiddingBrandDeliverDetail
+     * @param appid 合作伙伴 AppId (required)
+     * @param sign 请求签名，算法见接入指南 (required)
+     * @param timestamp Unix 时间戳（秒） (required)
+     * @param biddingNo 出价编号 (optional)
+     * @param sellerNick 得物商家标识 (optional)
+     * @param sysid 系统 ID，默认 580（千里马得物） (optional)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> 业务响应（HTTP 200，以 code 判断成败） </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td>  </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call dewuBiddingBrandDeliverDetailCall(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nullable String biddingNo, @jakarta.annotation.Nullable String sellerNick, @jakarta.annotation.Nullable String sysid, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/dewu/bidding/branddeliver/detail";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        if (appid != null) {
+            localVarFormParams.put("appid", appid);
+        }
+
+        if (sign != null) {
+            localVarFormParams.put("sign", sign);
+        }
+
+        if (timestamp != null) {
+            localVarFormParams.put("timestamp", timestamp);
+        }
+
+        if (biddingNo != null) {
+            localVarFormParams.put("bidding_no", biddingNo);
+        }
+
+        if (sellerNick != null) {
+            localVarFormParams.put("seller_nick", sellerNick);
+        }
+
+        if (sysid != null) {
+            localVarFormParams.put("sysid", sysid);
+        }
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/x-www-form-urlencoded"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call dewuBiddingBrandDeliverDetailValidateBeforeCall(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nullable String biddingNo, @jakarta.annotation.Nullable String sellerNick, @jakarta.annotation.Nullable String sysid, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'appid' is set
+        if (appid == null) {
+            throw new ApiException("Missing the required parameter 'appid' when calling dewuBiddingBrandDeliverDetail(Async)");
+        }
+
+        // verify the required parameter 'sign' is set
+        if (sign == null) {
+            throw new ApiException("Missing the required parameter 'sign' when calling dewuBiddingBrandDeliverDetail(Async)");
+        }
+
+        // verify the required parameter 'timestamp' is set
+        if (timestamp == null) {
+            throw new ApiException("Missing the required parameter 'timestamp' when calling dewuBiddingBrandDeliverDetail(Async)");
+        }
+
+        return dewuBiddingBrandDeliverDetailCall(appid, sign, timestamp, biddingNo, sellerNick, sysid, _callback);
+
+    }
+
+    /**
+     * 根据出价编号获取出价详情【品牌直发】
+     * 根据出价编号查询品牌直发出价详细信息。  - **sysid**：默认 &#x60;580&#x60;（千里马得物） - 权限标识：&#x60;dewu_bidding_brand_deliver_detail&#x60; - 上游：&#x60;GET /dop/api/v1/bidding/brand_deliver/detail&#x60;（[得物开放平台 apiId&#x3D;1172](https://open.dewu.com/#/api?apiId&#x3D;1172)）
+     * @param appid 合作伙伴 AppId (required)
+     * @param sign 请求签名，算法见接入指南 (required)
+     * @param timestamp Unix 时间戳（秒） (required)
+     * @param biddingNo 出价编号 (optional)
+     * @param sellerNick 得物商家标识 (optional)
+     * @param sysid 系统 ID，默认 580（千里马得物） (optional)
+     * @return DewuBiddingBrandDeliverDetail200Response
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> 业务响应（HTTP 200，以 code 判断成败） </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td>  </td><td>  -  </td></tr>
+     </table>
+     */
+    public DewuBiddingBrandDeliverDetail200Response dewuBiddingBrandDeliverDetail(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nullable String biddingNo, @jakarta.annotation.Nullable String sellerNick, @jakarta.annotation.Nullable String sysid) throws ApiException {
+        ApiResponse<DewuBiddingBrandDeliverDetail200Response> localVarResp = dewuBiddingBrandDeliverDetailWithHttpInfo(appid, sign, timestamp, biddingNo, sellerNick, sysid);
+        return localVarResp.getData();
+    }
+
+    /**
+     * 根据出价编号获取出价详情【品牌直发】
+     * 根据出价编号查询品牌直发出价详细信息。  - **sysid**：默认 &#x60;580&#x60;（千里马得物） - 权限标识：&#x60;dewu_bidding_brand_deliver_detail&#x60; - 上游：&#x60;GET /dop/api/v1/bidding/brand_deliver/detail&#x60;（[得物开放平台 apiId&#x3D;1172](https://open.dewu.com/#/api?apiId&#x3D;1172)）
+     * @param appid 合作伙伴 AppId (required)
+     * @param sign 请求签名，算法见接入指南 (required)
+     * @param timestamp Unix 时间戳（秒） (required)
+     * @param biddingNo 出价编号 (optional)
+     * @param sellerNick 得物商家标识 (optional)
+     * @param sysid 系统 ID，默认 580（千里马得物） (optional)
+     * @return ApiResponse&lt;DewuBiddingBrandDeliverDetail200Response&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> 业务响应（HTTP 200，以 code 判断成败） </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td>  </td><td>  -  </td></tr>
+     </table>
+     */
+    public ApiResponse<DewuBiddingBrandDeliverDetail200Response> dewuBiddingBrandDeliverDetailWithHttpInfo(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nullable String biddingNo, @jakarta.annotation.Nullable String sellerNick, @jakarta.annotation.Nullable String sysid) throws ApiException {
+        okhttp3.Call localVarCall = dewuBiddingBrandDeliverDetailValidateBeforeCall(appid, sign, timestamp, biddingNo, sellerNick, sysid, null);
+        Type localVarReturnType = new TypeToken<DewuBiddingBrandDeliverDetail200Response>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * 根据出价编号获取出价详情【品牌直发】 (asynchronously)
+     * 根据出价编号查询品牌直发出价详细信息。  - **sysid**：默认 &#x60;580&#x60;（千里马得物） - 权限标识：&#x60;dewu_bidding_brand_deliver_detail&#x60; - 上游：&#x60;GET /dop/api/v1/bidding/brand_deliver/detail&#x60;（[得物开放平台 apiId&#x3D;1172](https://open.dewu.com/#/api?apiId&#x3D;1172)）
+     * @param appid 合作伙伴 AppId (required)
+     * @param sign 请求签名，算法见接入指南 (required)
+     * @param timestamp Unix 时间戳（秒） (required)
+     * @param biddingNo 出价编号 (optional)
+     * @param sellerNick 得物商家标识 (optional)
+     * @param sysid 系统 ID，默认 580（千里马得物） (optional)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> 业务响应（HTTP 200，以 code 判断成败） </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td>  </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call dewuBiddingBrandDeliverDetailAsync(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nullable String biddingNo, @jakarta.annotation.Nullable String sellerNick, @jakarta.annotation.Nullable String sysid, final ApiCallback<DewuBiddingBrandDeliverDetail200Response> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = dewuBiddingBrandDeliverDetailValidateBeforeCall(appid, sign, timestamp, biddingNo, sellerNick, sysid, _callback);
+        Type localVarReturnType = new TypeToken<DewuBiddingBrandDeliverDetail200Response>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for dewuBiddingBrandDeliverList
+     * @param appid 合作伙伴 AppId (required)
+     * @param sign 请求签名，算法见接入指南 (required)
+     * @param timestamp Unix 时间戳（秒） (required)
+     * @param endModified 查询结束更新时间（yyyy-MM-dd HH:mm:ss），跨度最大 60 天 (optional)
+     * @param merchantSkuCode 商家商品编码，可选；与 sku_id 同传须一一对应 (optional)
+     * @param otherMerchantSkuCode 辅助商家商品编码，可选；传入 sku_id 或 merchant_sku_code 时忽略 (optional)
+     * @param pageNo 页码，从 1 开始，默认 1 (optional)
+     * @param pageSize 每页数量，默认 30，最大 30 (optional)
+     * @param sellerNick 得物商家标识 (optional)
+     * @param skuId 商品 SKU ID，可选 (optional)
+     * @param spuId 商品 SPU ID，可选 (optional)
+     * @param startModified 查询起始更新时间（yyyy-MM-dd HH:mm:ss），不能早于当前时间前 60 天 (optional)
+     * @param sysid 系统 ID，默认 580（千里马得物） (optional)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> 业务响应（HTTP 200，以 code 判断成败） </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td>  </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call dewuBiddingBrandDeliverListCall(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nullable String endModified, @jakarta.annotation.Nullable String merchantSkuCode, @jakarta.annotation.Nullable String otherMerchantSkuCode, @jakarta.annotation.Nullable String pageNo, @jakarta.annotation.Nullable String pageSize, @jakarta.annotation.Nullable String sellerNick, @jakarta.annotation.Nullable String skuId, @jakarta.annotation.Nullable String spuId, @jakarta.annotation.Nullable String startModified, @jakarta.annotation.Nullable String sysid, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/dewu/bidding/branddeliver/list";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        if (appid != null) {
+            localVarFormParams.put("appid", appid);
+        }
+
+        if (sign != null) {
+            localVarFormParams.put("sign", sign);
+        }
+
+        if (timestamp != null) {
+            localVarFormParams.put("timestamp", timestamp);
+        }
+
+        if (endModified != null) {
+            localVarFormParams.put("end_modified", endModified);
+        }
+
+        if (merchantSkuCode != null) {
+            localVarFormParams.put("merchant_sku_code", merchantSkuCode);
+        }
+
+        if (otherMerchantSkuCode != null) {
+            localVarFormParams.put("other_merchant_sku_code", otherMerchantSkuCode);
+        }
+
+        if (pageNo != null) {
+            localVarFormParams.put("page_no", pageNo);
+        }
+
+        if (pageSize != null) {
+            localVarFormParams.put("page_size", pageSize);
+        }
+
+        if (sellerNick != null) {
+            localVarFormParams.put("seller_nick", sellerNick);
+        }
+
+        if (skuId != null) {
+            localVarFormParams.put("sku_id", skuId);
+        }
+
+        if (spuId != null) {
+            localVarFormParams.put("spu_id", spuId);
+        }
+
+        if (startModified != null) {
+            localVarFormParams.put("start_modified", startModified);
+        }
+
+        if (sysid != null) {
+            localVarFormParams.put("sysid", sysid);
+        }
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/x-www-form-urlencoded"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call dewuBiddingBrandDeliverListValidateBeforeCall(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nullable String endModified, @jakarta.annotation.Nullable String merchantSkuCode, @jakarta.annotation.Nullable String otherMerchantSkuCode, @jakarta.annotation.Nullable String pageNo, @jakarta.annotation.Nullable String pageSize, @jakarta.annotation.Nullable String sellerNick, @jakarta.annotation.Nullable String skuId, @jakarta.annotation.Nullable String spuId, @jakarta.annotation.Nullable String startModified, @jakarta.annotation.Nullable String sysid, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'appid' is set
+        if (appid == null) {
+            throw new ApiException("Missing the required parameter 'appid' when calling dewuBiddingBrandDeliverList(Async)");
+        }
+
+        // verify the required parameter 'sign' is set
+        if (sign == null) {
+            throw new ApiException("Missing the required parameter 'sign' when calling dewuBiddingBrandDeliverList(Async)");
+        }
+
+        // verify the required parameter 'timestamp' is set
+        if (timestamp == null) {
+            throw new ApiException("Missing the required parameter 'timestamp' when calling dewuBiddingBrandDeliverList(Async)");
+        }
+
+        return dewuBiddingBrandDeliverListCall(appid, sign, timestamp, endModified, merchantSkuCode, otherMerchantSkuCode, pageNo, pageSize, sellerNick, skuId, spuId, startModified, sysid, _callback);
+
+    }
+
+    /**
+     * 获取商家出价列表信息【品牌直发】
+     * 分页查询商家品牌直发出价列表。  - **sysid**：默认 &#x60;580&#x60;（千里马得物） - 权限标识：&#x60;dewu_bidding_brand_deliver_list&#x60; - 上游：&#x60;POST /dop/api/v1/bidding/brand_deliver/list&#x60;（[得物开放平台 apiId&#x3D;1013](https://open.dewu.com/#/api?apiId&#x3D;1013)）
+     * @param appid 合作伙伴 AppId (required)
+     * @param sign 请求签名，算法见接入指南 (required)
+     * @param timestamp Unix 时间戳（秒） (required)
+     * @param endModified 查询结束更新时间（yyyy-MM-dd HH:mm:ss），跨度最大 60 天 (optional)
+     * @param merchantSkuCode 商家商品编码，可选；与 sku_id 同传须一一对应 (optional)
+     * @param otherMerchantSkuCode 辅助商家商品编码，可选；传入 sku_id 或 merchant_sku_code 时忽略 (optional)
+     * @param pageNo 页码，从 1 开始，默认 1 (optional)
+     * @param pageSize 每页数量，默认 30，最大 30 (optional)
+     * @param sellerNick 得物商家标识 (optional)
+     * @param skuId 商品 SKU ID，可选 (optional)
+     * @param spuId 商品 SPU ID，可选 (optional)
+     * @param startModified 查询起始更新时间（yyyy-MM-dd HH:mm:ss），不能早于当前时间前 60 天 (optional)
+     * @param sysid 系统 ID，默认 580（千里马得物） (optional)
+     * @return DewuBiddingBrandDeliverList200Response
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> 业务响应（HTTP 200，以 code 判断成败） </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td>  </td><td>  -  </td></tr>
+     </table>
+     */
+    public DewuBiddingBrandDeliverList200Response dewuBiddingBrandDeliverList(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nullable String endModified, @jakarta.annotation.Nullable String merchantSkuCode, @jakarta.annotation.Nullable String otherMerchantSkuCode, @jakarta.annotation.Nullable String pageNo, @jakarta.annotation.Nullable String pageSize, @jakarta.annotation.Nullable String sellerNick, @jakarta.annotation.Nullable String skuId, @jakarta.annotation.Nullable String spuId, @jakarta.annotation.Nullable String startModified, @jakarta.annotation.Nullable String sysid) throws ApiException {
+        ApiResponse<DewuBiddingBrandDeliverList200Response> localVarResp = dewuBiddingBrandDeliverListWithHttpInfo(appid, sign, timestamp, endModified, merchantSkuCode, otherMerchantSkuCode, pageNo, pageSize, sellerNick, skuId, spuId, startModified, sysid);
+        return localVarResp.getData();
+    }
+
+    /**
+     * 获取商家出价列表信息【品牌直发】
+     * 分页查询商家品牌直发出价列表。  - **sysid**：默认 &#x60;580&#x60;（千里马得物） - 权限标识：&#x60;dewu_bidding_brand_deliver_list&#x60; - 上游：&#x60;POST /dop/api/v1/bidding/brand_deliver/list&#x60;（[得物开放平台 apiId&#x3D;1013](https://open.dewu.com/#/api?apiId&#x3D;1013)）
+     * @param appid 合作伙伴 AppId (required)
+     * @param sign 请求签名，算法见接入指南 (required)
+     * @param timestamp Unix 时间戳（秒） (required)
+     * @param endModified 查询结束更新时间（yyyy-MM-dd HH:mm:ss），跨度最大 60 天 (optional)
+     * @param merchantSkuCode 商家商品编码，可选；与 sku_id 同传须一一对应 (optional)
+     * @param otherMerchantSkuCode 辅助商家商品编码，可选；传入 sku_id 或 merchant_sku_code 时忽略 (optional)
+     * @param pageNo 页码，从 1 开始，默认 1 (optional)
+     * @param pageSize 每页数量，默认 30，最大 30 (optional)
+     * @param sellerNick 得物商家标识 (optional)
+     * @param skuId 商品 SKU ID，可选 (optional)
+     * @param spuId 商品 SPU ID，可选 (optional)
+     * @param startModified 查询起始更新时间（yyyy-MM-dd HH:mm:ss），不能早于当前时间前 60 天 (optional)
+     * @param sysid 系统 ID，默认 580（千里马得物） (optional)
+     * @return ApiResponse&lt;DewuBiddingBrandDeliverList200Response&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> 业务响应（HTTP 200，以 code 判断成败） </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td>  </td><td>  -  </td></tr>
+     </table>
+     */
+    public ApiResponse<DewuBiddingBrandDeliverList200Response> dewuBiddingBrandDeliverListWithHttpInfo(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nullable String endModified, @jakarta.annotation.Nullable String merchantSkuCode, @jakarta.annotation.Nullable String otherMerchantSkuCode, @jakarta.annotation.Nullable String pageNo, @jakarta.annotation.Nullable String pageSize, @jakarta.annotation.Nullable String sellerNick, @jakarta.annotation.Nullable String skuId, @jakarta.annotation.Nullable String spuId, @jakarta.annotation.Nullable String startModified, @jakarta.annotation.Nullable String sysid) throws ApiException {
+        okhttp3.Call localVarCall = dewuBiddingBrandDeliverListValidateBeforeCall(appid, sign, timestamp, endModified, merchantSkuCode, otherMerchantSkuCode, pageNo, pageSize, sellerNick, skuId, spuId, startModified, sysid, null);
+        Type localVarReturnType = new TypeToken<DewuBiddingBrandDeliverList200Response>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * 获取商家出价列表信息【品牌直发】 (asynchronously)
+     * 分页查询商家品牌直发出价列表。  - **sysid**：默认 &#x60;580&#x60;（千里马得物） - 权限标识：&#x60;dewu_bidding_brand_deliver_list&#x60; - 上游：&#x60;POST /dop/api/v1/bidding/brand_deliver/list&#x60;（[得物开放平台 apiId&#x3D;1013](https://open.dewu.com/#/api?apiId&#x3D;1013)）
+     * @param appid 合作伙伴 AppId (required)
+     * @param sign 请求签名，算法见接入指南 (required)
+     * @param timestamp Unix 时间戳（秒） (required)
+     * @param endModified 查询结束更新时间（yyyy-MM-dd HH:mm:ss），跨度最大 60 天 (optional)
+     * @param merchantSkuCode 商家商品编码，可选；与 sku_id 同传须一一对应 (optional)
+     * @param otherMerchantSkuCode 辅助商家商品编码，可选；传入 sku_id 或 merchant_sku_code 时忽略 (optional)
+     * @param pageNo 页码，从 1 开始，默认 1 (optional)
+     * @param pageSize 每页数量，默认 30，最大 30 (optional)
+     * @param sellerNick 得物商家标识 (optional)
+     * @param skuId 商品 SKU ID，可选 (optional)
+     * @param spuId 商品 SPU ID，可选 (optional)
+     * @param startModified 查询起始更新时间（yyyy-MM-dd HH:mm:ss），不能早于当前时间前 60 天 (optional)
+     * @param sysid 系统 ID，默认 580（千里马得物） (optional)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> 业务响应（HTTP 200，以 code 判断成败） </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td>  </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call dewuBiddingBrandDeliverListAsync(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nullable String endModified, @jakarta.annotation.Nullable String merchantSkuCode, @jakarta.annotation.Nullable String otherMerchantSkuCode, @jakarta.annotation.Nullable String pageNo, @jakarta.annotation.Nullable String pageSize, @jakarta.annotation.Nullable String sellerNick, @jakarta.annotation.Nullable String skuId, @jakarta.annotation.Nullable String spuId, @jakarta.annotation.Nullable String startModified, @jakarta.annotation.Nullable String sysid, final ApiCallback<DewuBiddingBrandDeliverList200Response> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = dewuBiddingBrandDeliverListValidateBeforeCall(appid, sign, timestamp, endModified, merchantSkuCode, otherMerchantSkuCode, pageNo, pageSize, sellerNick, skuId, spuId, startModified, sysid, _callback);
+        Type localVarReturnType = new TypeToken<DewuBiddingBrandDeliverList200Response>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for dewuBiddingBrandDeliverRealtimeQty
+     * @param appid 合作伙伴 AppId (required)
+     * @param sign 请求签名，算法见接入指南 (required)
+     * @param timestamp Unix 时间戳（秒） (required)
+     * @param sellerNick 得物商家标识 (optional)
+     * @param skuId 商品 SKU ID (optional)
+     * @param sysid 系统 ID，默认 580（千里马得物） (optional)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> 业务响应（HTTP 200，以 code 判断成败） </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td>  </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call dewuBiddingBrandDeliverRealtimeQtyCall(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nullable String sellerNick, @jakarta.annotation.Nullable String skuId, @jakarta.annotation.Nullable String sysid, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/dewu/bidding/branddeliver/realtimeqty";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        if (appid != null) {
+            localVarFormParams.put("appid", appid);
+        }
+
+        if (sign != null) {
+            localVarFormParams.put("sign", sign);
+        }
+
+        if (timestamp != null) {
+            localVarFormParams.put("timestamp", timestamp);
+        }
+
+        if (sellerNick != null) {
+            localVarFormParams.put("seller_nick", sellerNick);
+        }
+
+        if (skuId != null) {
+            localVarFormParams.put("sku_id", skuId);
+        }
+
+        if (sysid != null) {
+            localVarFormParams.put("sysid", sysid);
+        }
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/x-www-form-urlencoded"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call dewuBiddingBrandDeliverRealtimeQtyValidateBeforeCall(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nullable String sellerNick, @jakarta.annotation.Nullable String skuId, @jakarta.annotation.Nullable String sysid, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'appid' is set
+        if (appid == null) {
+            throw new ApiException("Missing the required parameter 'appid' when calling dewuBiddingBrandDeliverRealtimeQty(Async)");
+        }
+
+        // verify the required parameter 'sign' is set
+        if (sign == null) {
+            throw new ApiException("Missing the required parameter 'sign' when calling dewuBiddingBrandDeliverRealtimeQty(Async)");
+        }
+
+        // verify the required parameter 'timestamp' is set
+        if (timestamp == null) {
+            throw new ApiException("Missing the required parameter 'timestamp' when calling dewuBiddingBrandDeliverRealtimeQty(Async)");
+        }
+
+        return dewuBiddingBrandDeliverRealtimeQtyCall(appid, sign, timestamp, sellerNick, skuId, sysid, _callback);
+
+    }
+
+    /**
+     * 获取卖家在售SKU实时库存【品牌直发】
+     * 查询品牌直发在售 SKU 实时库存。  - **sysid**：默认 &#x60;580&#x60;（千里马得物） - 权限标识：&#x60;dewu_bidding_brand_deliver_realtime_qty&#x60; - 上游：&#x60;POST /dop/api/v1/bidding/brand_deliver/realtime_qty&#x60;（[得物开放平台 apiId&#x3D;1014](https://open.dewu.com/#/api?apiId&#x3D;1014)）
+     * @param appid 合作伙伴 AppId (required)
+     * @param sign 请求签名，算法见接入指南 (required)
+     * @param timestamp Unix 时间戳（秒） (required)
+     * @param sellerNick 得物商家标识 (optional)
+     * @param skuId 商品 SKU ID (optional)
+     * @param sysid 系统 ID，默认 580（千里马得物） (optional)
+     * @return DewuBiddingBrandDeliverRealtimeQty200Response
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> 业务响应（HTTP 200，以 code 判断成败） </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td>  </td><td>  -  </td></tr>
+     </table>
+     */
+    public DewuBiddingBrandDeliverRealtimeQty200Response dewuBiddingBrandDeliverRealtimeQty(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nullable String sellerNick, @jakarta.annotation.Nullable String skuId, @jakarta.annotation.Nullable String sysid) throws ApiException {
+        ApiResponse<DewuBiddingBrandDeliverRealtimeQty200Response> localVarResp = dewuBiddingBrandDeliverRealtimeQtyWithHttpInfo(appid, sign, timestamp, sellerNick, skuId, sysid);
+        return localVarResp.getData();
+    }
+
+    /**
+     * 获取卖家在售SKU实时库存【品牌直发】
+     * 查询品牌直发在售 SKU 实时库存。  - **sysid**：默认 &#x60;580&#x60;（千里马得物） - 权限标识：&#x60;dewu_bidding_brand_deliver_realtime_qty&#x60; - 上游：&#x60;POST /dop/api/v1/bidding/brand_deliver/realtime_qty&#x60;（[得物开放平台 apiId&#x3D;1014](https://open.dewu.com/#/api?apiId&#x3D;1014)）
+     * @param appid 合作伙伴 AppId (required)
+     * @param sign 请求签名，算法见接入指南 (required)
+     * @param timestamp Unix 时间戳（秒） (required)
+     * @param sellerNick 得物商家标识 (optional)
+     * @param skuId 商品 SKU ID (optional)
+     * @param sysid 系统 ID，默认 580（千里马得物） (optional)
+     * @return ApiResponse&lt;DewuBiddingBrandDeliverRealtimeQty200Response&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> 业务响应（HTTP 200，以 code 判断成败） </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td>  </td><td>  -  </td></tr>
+     </table>
+     */
+    public ApiResponse<DewuBiddingBrandDeliverRealtimeQty200Response> dewuBiddingBrandDeliverRealtimeQtyWithHttpInfo(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nullable String sellerNick, @jakarta.annotation.Nullable String skuId, @jakarta.annotation.Nullable String sysid) throws ApiException {
+        okhttp3.Call localVarCall = dewuBiddingBrandDeliverRealtimeQtyValidateBeforeCall(appid, sign, timestamp, sellerNick, skuId, sysid, null);
+        Type localVarReturnType = new TypeToken<DewuBiddingBrandDeliverRealtimeQty200Response>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * 获取卖家在售SKU实时库存【品牌直发】 (asynchronously)
+     * 查询品牌直发在售 SKU 实时库存。  - **sysid**：默认 &#x60;580&#x60;（千里马得物） - 权限标识：&#x60;dewu_bidding_brand_deliver_realtime_qty&#x60; - 上游：&#x60;POST /dop/api/v1/bidding/brand_deliver/realtime_qty&#x60;（[得物开放平台 apiId&#x3D;1014](https://open.dewu.com/#/api?apiId&#x3D;1014)）
+     * @param appid 合作伙伴 AppId (required)
+     * @param sign 请求签名，算法见接入指南 (required)
+     * @param timestamp Unix 时间戳（秒） (required)
+     * @param sellerNick 得物商家标识 (optional)
+     * @param skuId 商品 SKU ID (optional)
+     * @param sysid 系统 ID，默认 580（千里马得物） (optional)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> 业务响应（HTTP 200，以 code 判断成败） </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td>  </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call dewuBiddingBrandDeliverRealtimeQtyAsync(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nullable String sellerNick, @jakarta.annotation.Nullable String skuId, @jakarta.annotation.Nullable String sysid, final ApiCallback<DewuBiddingBrandDeliverRealtimeQty200Response> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = dewuBiddingBrandDeliverRealtimeQtyValidateBeforeCall(appid, sign, timestamp, sellerNick, skuId, sysid, _callback);
+        Type localVarReturnType = new TypeToken<DewuBiddingBrandDeliverRealtimeQty200Response>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for dewuBiddingBrandDeliverSpuSaleableQuery
+     * @param appid 合作伙伴 AppId (required)
+     * @param sign 请求签名，算法见接入指南 (required)
+     * @param timestamp Unix 时间戳（秒） (required)
+     * @param sellerNick 得物商家标识 (optional)
+     * @param spuId 商品 SPU ID，可选 (optional)
+     * @param sysid 系统 ID，默认 580（千里马得物） (optional)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> 业务响应（HTTP 200，以 code 判断成败） </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td>  </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call dewuBiddingBrandDeliverSpuSaleableQueryCall(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nullable String sellerNick, @jakarta.annotation.Nullable String spuId, @jakarta.annotation.Nullable String sysid, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/dewu/bidding/branddeliver/spusaleablequery";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        if (appid != null) {
+            localVarFormParams.put("appid", appid);
+        }
+
+        if (sign != null) {
+            localVarFormParams.put("sign", sign);
+        }
+
+        if (timestamp != null) {
+            localVarFormParams.put("timestamp", timestamp);
+        }
+
+        if (sellerNick != null) {
+            localVarFormParams.put("seller_nick", sellerNick);
+        }
+
+        if (spuId != null) {
+            localVarFormParams.put("spu_id", spuId);
+        }
+
+        if (sysid != null) {
+            localVarFormParams.put("sysid", sysid);
+        }
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/x-www-form-urlencoded"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call dewuBiddingBrandDeliverSpuSaleableQueryValidateBeforeCall(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nullable String sellerNick, @jakarta.annotation.Nullable String spuId, @jakarta.annotation.Nullable String sysid, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'appid' is set
+        if (appid == null) {
+            throw new ApiException("Missing the required parameter 'appid' when calling dewuBiddingBrandDeliverSpuSaleableQuery(Async)");
+        }
+
+        // verify the required parameter 'sign' is set
+        if (sign == null) {
+            throw new ApiException("Missing the required parameter 'sign' when calling dewuBiddingBrandDeliverSpuSaleableQuery(Async)");
+        }
+
+        // verify the required parameter 'timestamp' is set
+        if (timestamp == null) {
+            throw new ApiException("Missing the required parameter 'timestamp' when calling dewuBiddingBrandDeliverSpuSaleableQuery(Async)");
+        }
+
+        return dewuBiddingBrandDeliverSpuSaleableQueryCall(appid, sign, timestamp, sellerNick, spuId, sysid, _callback);
+
+    }
+
+    /**
+     * 根据SPUID查询可售区域能力【品牌直发】
+     * 查询品牌直发 SPU 的可售区域能力列表。  - **sysid**：默认 &#x60;580&#x60;（千里马得物） - 权限标识：&#x60;dewu_bidding_brand_deliver_spu_saleable_query&#x60; - 上游：&#x60;POST /dop/api/v1/bidding/area/spu_saleable_query&#x60;（[得物开放平台 apiId&#x3D;1531](https://open.dewu.com/#/api?apiId&#x3D;1531)）
+     * @param appid 合作伙伴 AppId (required)
+     * @param sign 请求签名，算法见接入指南 (required)
+     * @param timestamp Unix 时间戳（秒） (required)
+     * @param sellerNick 得物商家标识 (optional)
+     * @param spuId 商品 SPU ID，可选 (optional)
+     * @param sysid 系统 ID，默认 580（千里马得物） (optional)
+     * @return DewuBiddingBrandDeliverSpuSaleableQuery200Response
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> 业务响应（HTTP 200，以 code 判断成败） </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td>  </td><td>  -  </td></tr>
+     </table>
+     */
+    public DewuBiddingBrandDeliverSpuSaleableQuery200Response dewuBiddingBrandDeliverSpuSaleableQuery(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nullable String sellerNick, @jakarta.annotation.Nullable String spuId, @jakarta.annotation.Nullable String sysid) throws ApiException {
+        ApiResponse<DewuBiddingBrandDeliverSpuSaleableQuery200Response> localVarResp = dewuBiddingBrandDeliverSpuSaleableQueryWithHttpInfo(appid, sign, timestamp, sellerNick, spuId, sysid);
+        return localVarResp.getData();
+    }
+
+    /**
+     * 根据SPUID查询可售区域能力【品牌直发】
+     * 查询品牌直发 SPU 的可售区域能力列表。  - **sysid**：默认 &#x60;580&#x60;（千里马得物） - 权限标识：&#x60;dewu_bidding_brand_deliver_spu_saleable_query&#x60; - 上游：&#x60;POST /dop/api/v1/bidding/area/spu_saleable_query&#x60;（[得物开放平台 apiId&#x3D;1531](https://open.dewu.com/#/api?apiId&#x3D;1531)）
+     * @param appid 合作伙伴 AppId (required)
+     * @param sign 请求签名，算法见接入指南 (required)
+     * @param timestamp Unix 时间戳（秒） (required)
+     * @param sellerNick 得物商家标识 (optional)
+     * @param spuId 商品 SPU ID，可选 (optional)
+     * @param sysid 系统 ID，默认 580（千里马得物） (optional)
+     * @return ApiResponse&lt;DewuBiddingBrandDeliverSpuSaleableQuery200Response&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> 业务响应（HTTP 200，以 code 判断成败） </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td>  </td><td>  -  </td></tr>
+     </table>
+     */
+    public ApiResponse<DewuBiddingBrandDeliverSpuSaleableQuery200Response> dewuBiddingBrandDeliverSpuSaleableQueryWithHttpInfo(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nullable String sellerNick, @jakarta.annotation.Nullable String spuId, @jakarta.annotation.Nullable String sysid) throws ApiException {
+        okhttp3.Call localVarCall = dewuBiddingBrandDeliverSpuSaleableQueryValidateBeforeCall(appid, sign, timestamp, sellerNick, spuId, sysid, null);
+        Type localVarReturnType = new TypeToken<DewuBiddingBrandDeliverSpuSaleableQuery200Response>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * 根据SPUID查询可售区域能力【品牌直发】 (asynchronously)
+     * 查询品牌直发 SPU 的可售区域能力列表。  - **sysid**：默认 &#x60;580&#x60;（千里马得物） - 权限标识：&#x60;dewu_bidding_brand_deliver_spu_saleable_query&#x60; - 上游：&#x60;POST /dop/api/v1/bidding/area/spu_saleable_query&#x60;（[得物开放平台 apiId&#x3D;1531](https://open.dewu.com/#/api?apiId&#x3D;1531)）
+     * @param appid 合作伙伴 AppId (required)
+     * @param sign 请求签名，算法见接入指南 (required)
+     * @param timestamp Unix 时间戳（秒） (required)
+     * @param sellerNick 得物商家标识 (optional)
+     * @param spuId 商品 SPU ID，可选 (optional)
+     * @param sysid 系统 ID，默认 580（千里马得物） (optional)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> 业务响应（HTTP 200，以 code 判断成败） </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td>  </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call dewuBiddingBrandDeliverSpuSaleableQueryAsync(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nullable String sellerNick, @jakarta.annotation.Nullable String spuId, @jakarta.annotation.Nullable String sysid, final ApiCallback<DewuBiddingBrandDeliverSpuSaleableQuery200Response> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = dewuBiddingBrandDeliverSpuSaleableQueryValidateBeforeCall(appid, sign, timestamp, sellerNick, spuId, sysid, _callback);
+        Type localVarReturnType = new TypeToken<DewuBiddingBrandDeliverSpuSaleableQuery200Response>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for dewuBiddingBrandDeliverUpdate
+     * @param appid 合作伙伴 AppId (required)
+     * @param sign 请求签名，算法见接入指南 (required)
+     * @param timestamp Unix 时间戳（秒） (required)
+     * @param price 出价价格（单位：分，如 19900） (required)
+     * @param qty 出价数量，最小为 1（不支持改为 0） (required)
+     * @param biddingNo 出价编号 (optional)
+     * @param oldQty 当前出价对应的库存数量 (optional)
+     * @param sellableAreaNo 可售区域单号，可选 (optional)
+     * @param sellableAreaType 区域出价类型：1 全国可售，2 部分区域，可选 (optional)
+     * @param sellerNick 得物商家标识 (optional)
+     * @param sysid 系统 ID，默认 580（千里马得物） (optional)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> 业务响应（HTTP 200，以 code 判断成败） </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td>  </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call dewuBiddingBrandDeliverUpdateCall(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nonnull String price, @jakarta.annotation.Nonnull String qty, @jakarta.annotation.Nullable String biddingNo, @jakarta.annotation.Nullable String oldQty, @jakarta.annotation.Nullable String sellableAreaNo, @jakarta.annotation.Nullable String sellableAreaType, @jakarta.annotation.Nullable String sellerNick, @jakarta.annotation.Nullable String sysid, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/dewu/bidding/branddeliver/update";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        if (appid != null) {
+            localVarFormParams.put("appid", appid);
+        }
+
+        if (sign != null) {
+            localVarFormParams.put("sign", sign);
+        }
+
+        if (timestamp != null) {
+            localVarFormParams.put("timestamp", timestamp);
+        }
+
+        if (biddingNo != null) {
+            localVarFormParams.put("bidding_no", biddingNo);
+        }
+
+        if (oldQty != null) {
+            localVarFormParams.put("old_qty", oldQty);
+        }
+
+        if (price != null) {
+            localVarFormParams.put("price", price);
+        }
+
+        if (qty != null) {
+            localVarFormParams.put("qty", qty);
+        }
+
+        if (sellableAreaNo != null) {
+            localVarFormParams.put("sellable_area_no", sellableAreaNo);
+        }
+
+        if (sellableAreaType != null) {
+            localVarFormParams.put("sellable_area_type", sellableAreaType);
+        }
+
+        if (sellerNick != null) {
+            localVarFormParams.put("seller_nick", sellerNick);
+        }
+
+        if (sysid != null) {
+            localVarFormParams.put("sysid", sysid);
+        }
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/x-www-form-urlencoded"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call dewuBiddingBrandDeliverUpdateValidateBeforeCall(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nonnull String price, @jakarta.annotation.Nonnull String qty, @jakarta.annotation.Nullable String biddingNo, @jakarta.annotation.Nullable String oldQty, @jakarta.annotation.Nullable String sellableAreaNo, @jakarta.annotation.Nullable String sellableAreaType, @jakarta.annotation.Nullable String sellerNick, @jakarta.annotation.Nullable String sysid, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'appid' is set
+        if (appid == null) {
+            throw new ApiException("Missing the required parameter 'appid' when calling dewuBiddingBrandDeliverUpdate(Async)");
+        }
+
+        // verify the required parameter 'sign' is set
+        if (sign == null) {
+            throw new ApiException("Missing the required parameter 'sign' when calling dewuBiddingBrandDeliverUpdate(Async)");
+        }
+
+        // verify the required parameter 'timestamp' is set
+        if (timestamp == null) {
+            throw new ApiException("Missing the required parameter 'timestamp' when calling dewuBiddingBrandDeliverUpdate(Async)");
+        }
+
+        // verify the required parameter 'price' is set
+        if (price == null) {
+            throw new ApiException("Missing the required parameter 'price' when calling dewuBiddingBrandDeliverUpdate(Async)");
+        }
+
+        // verify the required parameter 'qty' is set
+        if (qty == null) {
+            throw new ApiException("Missing the required parameter 'qty' when calling dewuBiddingBrandDeliverUpdate(Async)");
+        }
+
+        return dewuBiddingBrandDeliverUpdateCall(appid, sign, timestamp, price, qty, biddingNo, oldQty, sellableAreaNo, sellableAreaType, sellerNick, sysid, _callback);
+
+    }
+
+    /**
+     * 修改出价【品牌直发】
+     * 修改品牌直发出价（不支持将数量改为 0；修改成功后源 &#x60;bidding_no&#x60; 会变化，请用返回的新编号替换）。  - **sysid**：默认 &#x60;580&#x60;（千里马得物） - 权限标识：&#x60;dewu_bidding_brand_deliver_update&#x60; - 上游：&#x60;POST /dop/api/v1/bidding/brand_deliver/update&#x60;（[得物开放平台 apiId&#x3D;1016](https://open.dewu.com/#/api?apiId&#x3D;1016)）
+     * @param appid 合作伙伴 AppId (required)
+     * @param sign 请求签名，算法见接入指南 (required)
+     * @param timestamp Unix 时间戳（秒） (required)
+     * @param price 出价价格（单位：分，如 19900） (required)
+     * @param qty 出价数量，最小为 1（不支持改为 0） (required)
+     * @param biddingNo 出价编号 (optional)
+     * @param oldQty 当前出价对应的库存数量 (optional)
+     * @param sellableAreaNo 可售区域单号，可选 (optional)
+     * @param sellableAreaType 区域出价类型：1 全国可售，2 部分区域，可选 (optional)
+     * @param sellerNick 得物商家标识 (optional)
+     * @param sysid 系统 ID，默认 580（千里马得物） (optional)
+     * @return DewuBiddingBrandDeliverUpdate200Response
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> 业务响应（HTTP 200，以 code 判断成败） </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td>  </td><td>  -  </td></tr>
+     </table>
+     */
+    public DewuBiddingBrandDeliverUpdate200Response dewuBiddingBrandDeliverUpdate(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nonnull String price, @jakarta.annotation.Nonnull String qty, @jakarta.annotation.Nullable String biddingNo, @jakarta.annotation.Nullable String oldQty, @jakarta.annotation.Nullable String sellableAreaNo, @jakarta.annotation.Nullable String sellableAreaType, @jakarta.annotation.Nullable String sellerNick, @jakarta.annotation.Nullable String sysid) throws ApiException {
+        ApiResponse<DewuBiddingBrandDeliverUpdate200Response> localVarResp = dewuBiddingBrandDeliverUpdateWithHttpInfo(appid, sign, timestamp, price, qty, biddingNo, oldQty, sellableAreaNo, sellableAreaType, sellerNick, sysid);
+        return localVarResp.getData();
+    }
+
+    /**
+     * 修改出价【品牌直发】
+     * 修改品牌直发出价（不支持将数量改为 0；修改成功后源 &#x60;bidding_no&#x60; 会变化，请用返回的新编号替换）。  - **sysid**：默认 &#x60;580&#x60;（千里马得物） - 权限标识：&#x60;dewu_bidding_brand_deliver_update&#x60; - 上游：&#x60;POST /dop/api/v1/bidding/brand_deliver/update&#x60;（[得物开放平台 apiId&#x3D;1016](https://open.dewu.com/#/api?apiId&#x3D;1016)）
+     * @param appid 合作伙伴 AppId (required)
+     * @param sign 请求签名，算法见接入指南 (required)
+     * @param timestamp Unix 时间戳（秒） (required)
+     * @param price 出价价格（单位：分，如 19900） (required)
+     * @param qty 出价数量，最小为 1（不支持改为 0） (required)
+     * @param biddingNo 出价编号 (optional)
+     * @param oldQty 当前出价对应的库存数量 (optional)
+     * @param sellableAreaNo 可售区域单号，可选 (optional)
+     * @param sellableAreaType 区域出价类型：1 全国可售，2 部分区域，可选 (optional)
+     * @param sellerNick 得物商家标识 (optional)
+     * @param sysid 系统 ID，默认 580（千里马得物） (optional)
+     * @return ApiResponse&lt;DewuBiddingBrandDeliverUpdate200Response&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> 业务响应（HTTP 200，以 code 判断成败） </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td>  </td><td>  -  </td></tr>
+     </table>
+     */
+    public ApiResponse<DewuBiddingBrandDeliverUpdate200Response> dewuBiddingBrandDeliverUpdateWithHttpInfo(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nonnull String price, @jakarta.annotation.Nonnull String qty, @jakarta.annotation.Nullable String biddingNo, @jakarta.annotation.Nullable String oldQty, @jakarta.annotation.Nullable String sellableAreaNo, @jakarta.annotation.Nullable String sellableAreaType, @jakarta.annotation.Nullable String sellerNick, @jakarta.annotation.Nullable String sysid) throws ApiException {
+        okhttp3.Call localVarCall = dewuBiddingBrandDeliverUpdateValidateBeforeCall(appid, sign, timestamp, price, qty, biddingNo, oldQty, sellableAreaNo, sellableAreaType, sellerNick, sysid, null);
+        Type localVarReturnType = new TypeToken<DewuBiddingBrandDeliverUpdate200Response>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * 修改出价【品牌直发】 (asynchronously)
+     * 修改品牌直发出价（不支持将数量改为 0；修改成功后源 &#x60;bidding_no&#x60; 会变化，请用返回的新编号替换）。  - **sysid**：默认 &#x60;580&#x60;（千里马得物） - 权限标识：&#x60;dewu_bidding_brand_deliver_update&#x60; - 上游：&#x60;POST /dop/api/v1/bidding/brand_deliver/update&#x60;（[得物开放平台 apiId&#x3D;1016](https://open.dewu.com/#/api?apiId&#x3D;1016)）
+     * @param appid 合作伙伴 AppId (required)
+     * @param sign 请求签名，算法见接入指南 (required)
+     * @param timestamp Unix 时间戳（秒） (required)
+     * @param price 出价价格（单位：分，如 19900） (required)
+     * @param qty 出价数量，最小为 1（不支持改为 0） (required)
+     * @param biddingNo 出价编号 (optional)
+     * @param oldQty 当前出价对应的库存数量 (optional)
+     * @param sellableAreaNo 可售区域单号，可选 (optional)
+     * @param sellableAreaType 区域出价类型：1 全国可售，2 部分区域，可选 (optional)
+     * @param sellerNick 得物商家标识 (optional)
+     * @param sysid 系统 ID，默认 580（千里马得物） (optional)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> 业务响应（HTTP 200，以 code 判断成败） </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td>  </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call dewuBiddingBrandDeliverUpdateAsync(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nonnull String price, @jakarta.annotation.Nonnull String qty, @jakarta.annotation.Nullable String biddingNo, @jakarta.annotation.Nullable String oldQty, @jakarta.annotation.Nullable String sellableAreaNo, @jakarta.annotation.Nullable String sellableAreaType, @jakarta.annotation.Nullable String sellerNick, @jakarta.annotation.Nullable String sysid, final ApiCallback<DewuBiddingBrandDeliverUpdate200Response> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = dewuBiddingBrandDeliverUpdateValidateBeforeCall(appid, sign, timestamp, price, qty, biddingNo, oldQty, sellableAreaNo, sellableAreaType, sellerNick, sysid, _callback);
+        Type localVarReturnType = new TypeToken<DewuBiddingBrandDeliverUpdate200Response>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for dewuBiddingBrandDeliverUpdateSaleType
+     * @param appid 合作伙伴 AppId (required)
+     * @param sign 请求签名，算法见接入指南 (required)
+     * @param timestamp Unix 时间戳（秒） (required)
+     * @param saleType 销售类型：0 品牌直发现货，7 品牌直发预售 (optional)
+     * @param sellerNick 得物商家标识 (optional)
+     * @param skuId 商品 SKU ID (optional)
+     * @param sysid 系统 ID，默认 580（千里马得物） (optional)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> 业务响应（HTTP 200，以 code 判断成败） </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td>  </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call dewuBiddingBrandDeliverUpdateSaleTypeCall(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nullable String saleType, @jakarta.annotation.Nullable String sellerNick, @jakarta.annotation.Nullable String skuId, @jakarta.annotation.Nullable String sysid, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/dewu/bidding/branddeliver/updatesaletype";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        if (appid != null) {
+            localVarFormParams.put("appid", appid);
+        }
+
+        if (sign != null) {
+            localVarFormParams.put("sign", sign);
+        }
+
+        if (timestamp != null) {
+            localVarFormParams.put("timestamp", timestamp);
+        }
+
+        if (saleType != null) {
+            localVarFormParams.put("sale_type", saleType);
+        }
+
+        if (sellerNick != null) {
+            localVarFormParams.put("seller_nick", sellerNick);
+        }
+
+        if (skuId != null) {
+            localVarFormParams.put("sku_id", skuId);
+        }
+
+        if (sysid != null) {
+            localVarFormParams.put("sysid", sysid);
+        }
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/x-www-form-urlencoded"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call dewuBiddingBrandDeliverUpdateSaleTypeValidateBeforeCall(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nullable String saleType, @jakarta.annotation.Nullable String sellerNick, @jakarta.annotation.Nullable String skuId, @jakarta.annotation.Nullable String sysid, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'appid' is set
+        if (appid == null) {
+            throw new ApiException("Missing the required parameter 'appid' when calling dewuBiddingBrandDeliverUpdateSaleType(Async)");
+        }
+
+        // verify the required parameter 'sign' is set
+        if (sign == null) {
+            throw new ApiException("Missing the required parameter 'sign' when calling dewuBiddingBrandDeliverUpdateSaleType(Async)");
+        }
+
+        // verify the required parameter 'timestamp' is set
+        if (timestamp == null) {
+            throw new ApiException("Missing the required parameter 'timestamp' when calling dewuBiddingBrandDeliverUpdateSaleType(Async)");
+        }
+
+        return dewuBiddingBrandDeliverUpdateSaleTypeCall(appid, sign, timestamp, saleType, sellerNick, skuId, sysid, _callback);
+
+    }
+
+    /**
+     * 更新销售类型【品牌直发】
+     * 按 SKU 维度批量更新品牌直发出价的销售类型（0 现货，7 预售）。  - **sysid**：默认 &#x60;580&#x60;（千里马得物） - 权限标识：&#x60;dewu_bidding_brand_deliver_update_sale_type&#x60; - 上游：&#x60;POST /dop/api/v1/bidding/brand_deliver/update_sale_type&#x60;（[得物开放平台 apiId&#x3D;1224](https://open.dewu.com/#/api?apiId&#x3D;1224)）
+     * @param appid 合作伙伴 AppId (required)
+     * @param sign 请求签名，算法见接入指南 (required)
+     * @param timestamp Unix 时间戳（秒） (required)
+     * @param saleType 销售类型：0 品牌直发现货，7 品牌直发预售 (optional)
+     * @param sellerNick 得物商家标识 (optional)
+     * @param skuId 商品 SKU ID (optional)
+     * @param sysid 系统 ID，默认 580（千里马得物） (optional)
+     * @return DewuBiddingBrandDeliverUpdateSaleType200Response
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> 业务响应（HTTP 200，以 code 判断成败） </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td>  </td><td>  -  </td></tr>
+     </table>
+     */
+    public DewuBiddingBrandDeliverUpdateSaleType200Response dewuBiddingBrandDeliverUpdateSaleType(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nullable String saleType, @jakarta.annotation.Nullable String sellerNick, @jakarta.annotation.Nullable String skuId, @jakarta.annotation.Nullable String sysid) throws ApiException {
+        ApiResponse<DewuBiddingBrandDeliverUpdateSaleType200Response> localVarResp = dewuBiddingBrandDeliverUpdateSaleTypeWithHttpInfo(appid, sign, timestamp, saleType, sellerNick, skuId, sysid);
+        return localVarResp.getData();
+    }
+
+    /**
+     * 更新销售类型【品牌直发】
+     * 按 SKU 维度批量更新品牌直发出价的销售类型（0 现货，7 预售）。  - **sysid**：默认 &#x60;580&#x60;（千里马得物） - 权限标识：&#x60;dewu_bidding_brand_deliver_update_sale_type&#x60; - 上游：&#x60;POST /dop/api/v1/bidding/brand_deliver/update_sale_type&#x60;（[得物开放平台 apiId&#x3D;1224](https://open.dewu.com/#/api?apiId&#x3D;1224)）
+     * @param appid 合作伙伴 AppId (required)
+     * @param sign 请求签名，算法见接入指南 (required)
+     * @param timestamp Unix 时间戳（秒） (required)
+     * @param saleType 销售类型：0 品牌直发现货，7 品牌直发预售 (optional)
+     * @param sellerNick 得物商家标识 (optional)
+     * @param skuId 商品 SKU ID (optional)
+     * @param sysid 系统 ID，默认 580（千里马得物） (optional)
+     * @return ApiResponse&lt;DewuBiddingBrandDeliverUpdateSaleType200Response&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> 业务响应（HTTP 200，以 code 判断成败） </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td>  </td><td>  -  </td></tr>
+     </table>
+     */
+    public ApiResponse<DewuBiddingBrandDeliverUpdateSaleType200Response> dewuBiddingBrandDeliverUpdateSaleTypeWithHttpInfo(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nullable String saleType, @jakarta.annotation.Nullable String sellerNick, @jakarta.annotation.Nullable String skuId, @jakarta.annotation.Nullable String sysid) throws ApiException {
+        okhttp3.Call localVarCall = dewuBiddingBrandDeliverUpdateSaleTypeValidateBeforeCall(appid, sign, timestamp, saleType, sellerNick, skuId, sysid, null);
+        Type localVarReturnType = new TypeToken<DewuBiddingBrandDeliverUpdateSaleType200Response>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * 更新销售类型【品牌直发】 (asynchronously)
+     * 按 SKU 维度批量更新品牌直发出价的销售类型（0 现货，7 预售）。  - **sysid**：默认 &#x60;580&#x60;（千里马得物） - 权限标识：&#x60;dewu_bidding_brand_deliver_update_sale_type&#x60; - 上游：&#x60;POST /dop/api/v1/bidding/brand_deliver/update_sale_type&#x60;（[得物开放平台 apiId&#x3D;1224](https://open.dewu.com/#/api?apiId&#x3D;1224)）
+     * @param appid 合作伙伴 AppId (required)
+     * @param sign 请求签名，算法见接入指南 (required)
+     * @param timestamp Unix 时间戳（秒） (required)
+     * @param saleType 销售类型：0 品牌直发现货，7 品牌直发预售 (optional)
+     * @param sellerNick 得物商家标识 (optional)
+     * @param skuId 商品 SKU ID (optional)
+     * @param sysid 系统 ID，默认 580（千里马得物） (optional)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> 业务响应（HTTP 200，以 code 判断成败） </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td>  </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call dewuBiddingBrandDeliverUpdateSaleTypeAsync(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nullable String saleType, @jakarta.annotation.Nullable String sellerNick, @jakarta.annotation.Nullable String skuId, @jakarta.annotation.Nullable String sysid, final ApiCallback<DewuBiddingBrandDeliverUpdateSaleType200Response> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = dewuBiddingBrandDeliverUpdateSaleTypeValidateBeforeCall(appid, sign, timestamp, saleType, sellerNick, skuId, sysid, _callback);
+        Type localVarReturnType = new TypeToken<DewuBiddingBrandDeliverUpdateSaleType200Response>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
     /**
      * Build call for dewuBiddingSubsidyList
      * @param appid 合作伙伴 AppId (required)

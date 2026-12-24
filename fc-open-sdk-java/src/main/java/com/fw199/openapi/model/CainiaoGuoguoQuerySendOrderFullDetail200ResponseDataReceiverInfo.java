@@ -50,7 +50,22 @@ import com.fw199.openapi.JSON;
  */
 @jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.22.0")
 public class CainiaoGuoguoQuerySendOrderFullDetail200ResponseDataReceiverInfo {
-  public static final String SERIALIZED_NAME_FULL_ADDRESS_DETAIL = "fullAddressDetail";
+  public static final String SERIALIZED_NAME_ADDRESS = "address";
+  @SerializedName(SERIALIZED_NAME_ADDRESS)
+  @jakarta.annotation.Nullable
+  private String address;
+
+  public static final String SERIALIZED_NAME_AREA = "area";
+  @SerializedName(SERIALIZED_NAME_AREA)
+  @jakarta.annotation.Nullable
+  private String area;
+
+  public static final String SERIALIZED_NAME_CITY = "city";
+  @SerializedName(SERIALIZED_NAME_CITY)
+  @jakarta.annotation.Nullable
+  private String city;
+
+  public static final String SERIALIZED_NAME_FULL_ADDRESS_DETAIL = "full_address_detail";
   @SerializedName(SERIALIZED_NAME_FULL_ADDRESS_DETAIL)
   @jakarta.annotation.Nullable
   private String fullAddressDetail;
@@ -65,8 +80,70 @@ public class CainiaoGuoguoQuerySendOrderFullDetail200ResponseDataReceiverInfo {
   @jakarta.annotation.Nullable
   private String name;
 
+  public static final String SERIALIZED_NAME_PROVINCE = "province";
+  @SerializedName(SERIALIZED_NAME_PROVINCE)
+  @jakarta.annotation.Nullable
+  private String province;
+
   public CainiaoGuoguoQuerySendOrderFullDetail200ResponseDataReceiverInfo() {
   }
+
+  public CainiaoGuoguoQuerySendOrderFullDetail200ResponseDataReceiverInfo address(@jakarta.annotation.Nullable String address) {
+    this.address = address;
+    return this;
+  }
+
+  /**
+   * 街道及详细地址
+   * @return address
+   */
+  @jakarta.annotation.Nullable
+  public String getAddress() {
+    return address;
+  }
+
+  public void setAddress(@jakarta.annotation.Nullable String address) {
+    this.address = address;
+  }
+
+
+  public CainiaoGuoguoQuerySendOrderFullDetail200ResponseDataReceiverInfo area(@jakarta.annotation.Nullable String area) {
+    this.area = area;
+    return this;
+  }
+
+  /**
+   * 区
+   * @return area
+   */
+  @jakarta.annotation.Nullable
+  public String getArea() {
+    return area;
+  }
+
+  public void setArea(@jakarta.annotation.Nullable String area) {
+    this.area = area;
+  }
+
+
+  public CainiaoGuoguoQuerySendOrderFullDetail200ResponseDataReceiverInfo city(@jakarta.annotation.Nullable String city) {
+    this.city = city;
+    return this;
+  }
+
+  /**
+   * 市
+   * @return city
+   */
+  @jakarta.annotation.Nullable
+  public String getCity() {
+    return city;
+  }
+
+  public void setCity(@jakarta.annotation.Nullable String city) {
+    this.city = city;
+  }
+
 
   public CainiaoGuoguoQuerySendOrderFullDetail200ResponseDataReceiverInfo fullAddressDetail(@jakarta.annotation.Nullable String fullAddressDetail) {
     this.fullAddressDetail = fullAddressDetail;
@@ -124,6 +201,25 @@ public class CainiaoGuoguoQuerySendOrderFullDetail200ResponseDataReceiverInfo {
     this.name = name;
   }
 
+
+  public CainiaoGuoguoQuerySendOrderFullDetail200ResponseDataReceiverInfo province(@jakarta.annotation.Nullable String province) {
+    this.province = province;
+    return this;
+  }
+
+  /**
+   * 省
+   * @return province
+   */
+  @jakarta.annotation.Nullable
+  public String getProvince() {
+    return province;
+  }
+
+  public void setProvince(@jakarta.annotation.Nullable String province) {
+    this.province = province;
+  }
+
   /**
    * A container for additional, undeclared properties.
    * This is a holder for any undeclared properties as specified with
@@ -179,24 +275,32 @@ public class CainiaoGuoguoQuerySendOrderFullDetail200ResponseDataReceiverInfo {
       return false;
     }
     CainiaoGuoguoQuerySendOrderFullDetail200ResponseDataReceiverInfo cainiaoGuoguoQuerySendOrderFullDetail200ResponseDataReceiverInfo = (CainiaoGuoguoQuerySendOrderFullDetail200ResponseDataReceiverInfo) o;
-    return Objects.equals(this.fullAddressDetail, cainiaoGuoguoQuerySendOrderFullDetail200ResponseDataReceiverInfo.fullAddressDetail) &&
+    return Objects.equals(this.address, cainiaoGuoguoQuerySendOrderFullDetail200ResponseDataReceiverInfo.address) &&
+        Objects.equals(this.area, cainiaoGuoguoQuerySendOrderFullDetail200ResponseDataReceiverInfo.area) &&
+        Objects.equals(this.city, cainiaoGuoguoQuerySendOrderFullDetail200ResponseDataReceiverInfo.city) &&
+        Objects.equals(this.fullAddressDetail, cainiaoGuoguoQuerySendOrderFullDetail200ResponseDataReceiverInfo.fullAddressDetail) &&
         Objects.equals(this.mobile, cainiaoGuoguoQuerySendOrderFullDetail200ResponseDataReceiverInfo.mobile) &&
-        Objects.equals(this.name, cainiaoGuoguoQuerySendOrderFullDetail200ResponseDataReceiverInfo.name)&&
+        Objects.equals(this.name, cainiaoGuoguoQuerySendOrderFullDetail200ResponseDataReceiverInfo.name) &&
+        Objects.equals(this.province, cainiaoGuoguoQuerySendOrderFullDetail200ResponseDataReceiverInfo.province)&&
         Objects.equals(this.additionalProperties, cainiaoGuoguoQuerySendOrderFullDetail200ResponseDataReceiverInfo.additionalProperties);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(fullAddressDetail, mobile, name, additionalProperties);
+    return Objects.hash(address, area, city, fullAddressDetail, mobile, name, province, additionalProperties);
   }
 
   @Override
   public String toString() {
     StringBuilder sb = new StringBuilder();
     sb.append("class CainiaoGuoguoQuerySendOrderFullDetail200ResponseDataReceiverInfo {\n");
+    sb.append("    address: ").append(toIndentedString(address)).append("\n");
+    sb.append("    area: ").append(toIndentedString(area)).append("\n");
+    sb.append("    city: ").append(toIndentedString(city)).append("\n");
     sb.append("    fullAddressDetail: ").append(toIndentedString(fullAddressDetail)).append("\n");
     sb.append("    mobile: ").append(toIndentedString(mobile)).append("\n");
     sb.append("    name: ").append(toIndentedString(name)).append("\n");
+    sb.append("    province: ").append(toIndentedString(province)).append("\n");
     sb.append("    additionalProperties: ").append(toIndentedString(additionalProperties)).append("\n");
     sb.append("}");
     return sb.toString();
@@ -216,7 +320,7 @@ public class CainiaoGuoguoQuerySendOrderFullDetail200ResponseDataReceiverInfo {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("fullAddressDetail", "mobile", "name"));
+    openapiFields = new HashSet<String>(Arrays.asList("address", "area", "city", "full_address_detail", "mobile", "name", "province"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(0);
@@ -235,14 +339,26 @@ public class CainiaoGuoguoQuerySendOrderFullDetail200ResponseDataReceiverInfo {
         }
       }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
-      if ((jsonObj.get("fullAddressDetail") != null && !jsonObj.get("fullAddressDetail").isJsonNull()) && !jsonObj.get("fullAddressDetail").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `fullAddressDetail` to be a primitive type in the JSON string but got `%s`", jsonObj.get("fullAddressDetail").toString()));
+      if ((jsonObj.get("address") != null && !jsonObj.get("address").isJsonNull()) && !jsonObj.get("address").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `address` to be a primitive type in the JSON string but got `%s`", jsonObj.get("address").toString()));
+      }
+      if ((jsonObj.get("area") != null && !jsonObj.get("area").isJsonNull()) && !jsonObj.get("area").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `area` to be a primitive type in the JSON string but got `%s`", jsonObj.get("area").toString()));
+      }
+      if ((jsonObj.get("city") != null && !jsonObj.get("city").isJsonNull()) && !jsonObj.get("city").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `city` to be a primitive type in the JSON string but got `%s`", jsonObj.get("city").toString()));
+      }
+      if ((jsonObj.get("full_address_detail") != null && !jsonObj.get("full_address_detail").isJsonNull()) && !jsonObj.get("full_address_detail").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `full_address_detail` to be a primitive type in the JSON string but got `%s`", jsonObj.get("full_address_detail").toString()));
       }
       if ((jsonObj.get("mobile") != null && !jsonObj.get("mobile").isJsonNull()) && !jsonObj.get("mobile").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `mobile` to be a primitive type in the JSON string but got `%s`", jsonObj.get("mobile").toString()));
       }
       if ((jsonObj.get("name") != null && !jsonObj.get("name").isJsonNull()) && !jsonObj.get("name").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `name` to be a primitive type in the JSON string but got `%s`", jsonObj.get("name").toString()));
+      }
+      if ((jsonObj.get("province") != null && !jsonObj.get("province").isJsonNull()) && !jsonObj.get("province").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `province` to be a primitive type in the JSON string but got `%s`", jsonObj.get("province").toString()));
       }
   }
 

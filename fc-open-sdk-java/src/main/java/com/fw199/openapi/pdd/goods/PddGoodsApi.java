@@ -26,8 +26,30 @@ import com.google.gson.reflect.TypeToken;
 import java.io.IOException;
 
 
+import java.io.File;
+import com.fw199.openapi.model.PddGoodsAdd200Response;
+import com.fw199.openapi.model.PddGoodsAuthCatsGet200Response;
+import com.fw199.openapi.model.PddGoodsCatRuleGet200Response;
+import com.fw199.openapi.model.PddGoodsCatsGet200Response;
+import com.fw199.openapi.model.PddGoodsCommitDetailGet200Response;
+import com.fw199.openapi.model.PddGoodsCommitListGet200Response;
+import com.fw199.openapi.model.PddGoodsCountryGet200Response;
+import com.fw199.openapi.model.PddGoodsDelete200Response;
 import com.fw199.openapi.model.PddGoodsDetailGet200Response;
+import com.fw199.openapi.model.PddGoodsFileSpaceImageUpload200Response;
+import com.fw199.openapi.model.PddGoodsImageUpload200Response;
 import com.fw199.openapi.model.PddGoodsListGet200Response;
+import com.fw199.openapi.model.PddGoodsLogisticsTemplateGet200Response;
+import com.fw199.openapi.model.PddGoodsMaterialCreate200Response;
+import com.fw199.openapi.model.PddGoodsOuterCatMappingBatchGet200Response;
+import com.fw199.openapi.model.PddGoodsQuantityUpdate200Response;
+import com.fw199.openapi.model.PddGoodsSaleStatusSet200Response;
+import com.fw199.openapi.model.PddGoodsSkusGet200Response;
+import com.fw199.openapi.model.PddGoodsSpecGet200Response;
+import com.fw199.openapi.model.PddGoodsSpecIdGet200Response;
+import com.fw199.openapi.model.PddGoodsTemplatePropertyValueSearch200Response;
+import com.fw199.openapi.model.PddGoodsUpdate200Response;
+import com.fw199.openapi.model.PddOneExpressCostTemplate200Response;
 
 import java.lang.reflect.Type;
 import java.util.ArrayList;
@@ -73,13 +95,1530 @@ public class PddGoodsApi {
     }
 
     /**
+     * Build call for pddGoodsAdd
+     * @param appid 合作伙伴 AppId (required)
+     * @param sign 请求签名，算法见接入指南 (required)
+     * @param timestamp Unix 时间戳（秒） (required)
+     * @param requestData 商品数据 JSON 对象（字段同拼多多官方 pdd.goods.add / pdd.goods.information.update） (optional)
+     * @param sellerNick 拼多多账号，非店铺名称 (optional)
+     * @param sysid 系统 ID：空/默认走拼多多官方；301 云兔打单；304 拼多多上货（商品类接口） (optional)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> 业务响应（HTTP 200，以 code 判断成败） </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td>  </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call pddGoodsAddCall(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nullable String requestData, @jakarta.annotation.Nullable String sellerNick, @jakarta.annotation.Nullable String sysid, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/pdd/goods/add";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        if (appid != null) {
+            localVarFormParams.put("appid", appid);
+        }
+
+        if (sign != null) {
+            localVarFormParams.put("sign", sign);
+        }
+
+        if (timestamp != null) {
+            localVarFormParams.put("timestamp", timestamp);
+        }
+
+        if (requestData != null) {
+            localVarFormParams.put("request_data", requestData);
+        }
+
+        if (sellerNick != null) {
+            localVarFormParams.put("seller_nick", sellerNick);
+        }
+
+        if (sysid != null) {
+            localVarFormParams.put("sysid", sysid);
+        }
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/x-www-form-urlencoded"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call pddGoodsAddValidateBeforeCall(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nullable String requestData, @jakarta.annotation.Nullable String sellerNick, @jakarta.annotation.Nullable String sysid, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'appid' is set
+        if (appid == null) {
+            throw new ApiException("Missing the required parameter 'appid' when calling pddGoodsAdd(Async)");
+        }
+
+        // verify the required parameter 'sign' is set
+        if (sign == null) {
+            throw new ApiException("Missing the required parameter 'sign' when calling pddGoodsAdd(Async)");
+        }
+
+        // verify the required parameter 'timestamp' is set
+        if (timestamp == null) {
+            throw new ApiException("Missing the required parameter 'timestamp' when calling pddGoodsAdd(Async)");
+        }
+
+        return pddGoodsAddCall(appid, sign, timestamp, requestData, sellerNick, sysid, _callback);
+
+    }
+
+    /**
+     * 商品新增接口
+     * 单个商品发布，需配合商品图片上传接口上传主图及详情图；&#x60;request_data&#x60; 为拼多多官方 pdd.goods.add 入参 JSON。每天发布数量受限。  - **sysid 空/默认**：走蜂巢拼多多商品链路 - **sysid&#x3D;304（拼多多上货）**：内部经上游中转接口调用拼多多官方 &#x60;pdd.goods.add&#x60;，data 与默认链路一致（官方响应去掉外层 &#x60;xxx_response&#x60;）；上游成功后才计费  权限标识：&#x60;pdd_goods_add&#x60;。  线上文档：[商品新增接口](https://docs.fw199.com/open-platform/pdd-goods-add/)
+     * @param appid 合作伙伴 AppId (required)
+     * @param sign 请求签名，算法见接入指南 (required)
+     * @param timestamp Unix 时间戳（秒） (required)
+     * @param requestData 商品数据 JSON 对象（字段同拼多多官方 pdd.goods.add / pdd.goods.information.update） (optional)
+     * @param sellerNick 拼多多账号，非店铺名称 (optional)
+     * @param sysid 系统 ID：空/默认走拼多多官方；301 云兔打单；304 拼多多上货（商品类接口） (optional)
+     * @return PddGoodsAdd200Response
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> 业务响应（HTTP 200，以 code 判断成败） </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td>  </td><td>  -  </td></tr>
+     </table>
+     */
+    public PddGoodsAdd200Response pddGoodsAdd(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nullable String requestData, @jakarta.annotation.Nullable String sellerNick, @jakarta.annotation.Nullable String sysid) throws ApiException {
+        ApiResponse<PddGoodsAdd200Response> localVarResp = pddGoodsAddWithHttpInfo(appid, sign, timestamp, requestData, sellerNick, sysid);
+        return localVarResp.getData();
+    }
+
+    /**
+     * 商品新增接口
+     * 单个商品发布，需配合商品图片上传接口上传主图及详情图；&#x60;request_data&#x60; 为拼多多官方 pdd.goods.add 入参 JSON。每天发布数量受限。  - **sysid 空/默认**：走蜂巢拼多多商品链路 - **sysid&#x3D;304（拼多多上货）**：内部经上游中转接口调用拼多多官方 &#x60;pdd.goods.add&#x60;，data 与默认链路一致（官方响应去掉外层 &#x60;xxx_response&#x60;）；上游成功后才计费  权限标识：&#x60;pdd_goods_add&#x60;。  线上文档：[商品新增接口](https://docs.fw199.com/open-platform/pdd-goods-add/)
+     * @param appid 合作伙伴 AppId (required)
+     * @param sign 请求签名，算法见接入指南 (required)
+     * @param timestamp Unix 时间戳（秒） (required)
+     * @param requestData 商品数据 JSON 对象（字段同拼多多官方 pdd.goods.add / pdd.goods.information.update） (optional)
+     * @param sellerNick 拼多多账号，非店铺名称 (optional)
+     * @param sysid 系统 ID：空/默认走拼多多官方；301 云兔打单；304 拼多多上货（商品类接口） (optional)
+     * @return ApiResponse&lt;PddGoodsAdd200Response&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> 业务响应（HTTP 200，以 code 判断成败） </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td>  </td><td>  -  </td></tr>
+     </table>
+     */
+    public ApiResponse<PddGoodsAdd200Response> pddGoodsAddWithHttpInfo(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nullable String requestData, @jakarta.annotation.Nullable String sellerNick, @jakarta.annotation.Nullable String sysid) throws ApiException {
+        okhttp3.Call localVarCall = pddGoodsAddValidateBeforeCall(appid, sign, timestamp, requestData, sellerNick, sysid, null);
+        Type localVarReturnType = new TypeToken<PddGoodsAdd200Response>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * 商品新增接口 (asynchronously)
+     * 单个商品发布，需配合商品图片上传接口上传主图及详情图；&#x60;request_data&#x60; 为拼多多官方 pdd.goods.add 入参 JSON。每天发布数量受限。  - **sysid 空/默认**：走蜂巢拼多多商品链路 - **sysid&#x3D;304（拼多多上货）**：内部经上游中转接口调用拼多多官方 &#x60;pdd.goods.add&#x60;，data 与默认链路一致（官方响应去掉外层 &#x60;xxx_response&#x60;）；上游成功后才计费  权限标识：&#x60;pdd_goods_add&#x60;。  线上文档：[商品新增接口](https://docs.fw199.com/open-platform/pdd-goods-add/)
+     * @param appid 合作伙伴 AppId (required)
+     * @param sign 请求签名，算法见接入指南 (required)
+     * @param timestamp Unix 时间戳（秒） (required)
+     * @param requestData 商品数据 JSON 对象（字段同拼多多官方 pdd.goods.add / pdd.goods.information.update） (optional)
+     * @param sellerNick 拼多多账号，非店铺名称 (optional)
+     * @param sysid 系统 ID：空/默认走拼多多官方；301 云兔打单；304 拼多多上货（商品类接口） (optional)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> 业务响应（HTTP 200，以 code 判断成败） </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td>  </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call pddGoodsAddAsync(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nullable String requestData, @jakarta.annotation.Nullable String sellerNick, @jakarta.annotation.Nullable String sysid, final ApiCallback<PddGoodsAdd200Response> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = pddGoodsAddValidateBeforeCall(appid, sign, timestamp, requestData, sellerNick, sysid, _callback);
+        Type localVarReturnType = new TypeToken<PddGoodsAdd200Response>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for pddGoodsAuthCatsGet
+     * @param appid 合作伙伴 AppId (required)
+     * @param sign 请求签名，算法见接入指南 (required)
+     * @param timestamp Unix 时间戳（秒） (required)
+     * @param parentCatId 父类目 ID，默认 0；为 0 时返回一级类目 (optional)
+     * @param sellerNick 拼多多账号，非店铺名称 (optional)
+     * @param sysid 系统 ID：空/默认走拼多多官方；301 云兔打单；304 拼多多上货（商品类接口） (optional)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> 业务响应（HTTP 200，以 code 判断成败） </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td>  </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call pddGoodsAuthCatsGetCall(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nullable String parentCatId, @jakarta.annotation.Nullable String sellerNick, @jakarta.annotation.Nullable String sysid, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/pdd/goods/auth/cats/get";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        if (appid != null) {
+            localVarFormParams.put("appid", appid);
+        }
+
+        if (sign != null) {
+            localVarFormParams.put("sign", sign);
+        }
+
+        if (timestamp != null) {
+            localVarFormParams.put("timestamp", timestamp);
+        }
+
+        if (parentCatId != null) {
+            localVarFormParams.put("parent_cat_id", parentCatId);
+        }
+
+        if (sellerNick != null) {
+            localVarFormParams.put("seller_nick", sellerNick);
+        }
+
+        if (sysid != null) {
+            localVarFormParams.put("sysid", sysid);
+        }
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/x-www-form-urlencoded"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call pddGoodsAuthCatsGetValidateBeforeCall(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nullable String parentCatId, @jakarta.annotation.Nullable String sellerNick, @jakarta.annotation.Nullable String sysid, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'appid' is set
+        if (appid == null) {
+            throw new ApiException("Missing the required parameter 'appid' when calling pddGoodsAuthCatsGet(Async)");
+        }
+
+        // verify the required parameter 'sign' is set
+        if (sign == null) {
+            throw new ApiException("Missing the required parameter 'sign' when calling pddGoodsAuthCatsGet(Async)");
+        }
+
+        // verify the required parameter 'timestamp' is set
+        if (timestamp == null) {
+            throw new ApiException("Missing the required parameter 'timestamp' when calling pddGoodsAuthCatsGet(Async)");
+        }
+
+        return pddGoodsAuthCatsGetCall(appid, sign, timestamp, parentCatId, sellerNick, sysid, _callback);
+
+    }
+
+    /**
+     * 获取当前授权商家可发布的商品类目信息
+     * 获取当前授权商家可发布的商品类目。  - **sysid 空/默认**：走蜂巢拼多多商品链路 - **sysid&#x3D;304（拼多多上货）**：内部经上游中转接口调用拼多多官方 &#x60;pdd.goods.authorization.cats&#x60;，data 与默认链路一致（官方响应去掉外层 &#x60;xxx_response&#x60;）；上游成功后才计费  权限标识：&#x60;pdd_goods_auth_cats_get&#x60;。  线上文档：[获取当前授权商家可发布的商品类目信息](https://docs.fw199.com/open-platform/pdd-goods-auth-cats-get/)
+     * @param appid 合作伙伴 AppId (required)
+     * @param sign 请求签名，算法见接入指南 (required)
+     * @param timestamp Unix 时间戳（秒） (required)
+     * @param parentCatId 父类目 ID，默认 0；为 0 时返回一级类目 (optional)
+     * @param sellerNick 拼多多账号，非店铺名称 (optional)
+     * @param sysid 系统 ID：空/默认走拼多多官方；301 云兔打单；304 拼多多上货（商品类接口） (optional)
+     * @return PddGoodsAuthCatsGet200Response
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> 业务响应（HTTP 200，以 code 判断成败） </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td>  </td><td>  -  </td></tr>
+     </table>
+     */
+    public PddGoodsAuthCatsGet200Response pddGoodsAuthCatsGet(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nullable String parentCatId, @jakarta.annotation.Nullable String sellerNick, @jakarta.annotation.Nullable String sysid) throws ApiException {
+        ApiResponse<PddGoodsAuthCatsGet200Response> localVarResp = pddGoodsAuthCatsGetWithHttpInfo(appid, sign, timestamp, parentCatId, sellerNick, sysid);
+        return localVarResp.getData();
+    }
+
+    /**
+     * 获取当前授权商家可发布的商品类目信息
+     * 获取当前授权商家可发布的商品类目。  - **sysid 空/默认**：走蜂巢拼多多商品链路 - **sysid&#x3D;304（拼多多上货）**：内部经上游中转接口调用拼多多官方 &#x60;pdd.goods.authorization.cats&#x60;，data 与默认链路一致（官方响应去掉外层 &#x60;xxx_response&#x60;）；上游成功后才计费  权限标识：&#x60;pdd_goods_auth_cats_get&#x60;。  线上文档：[获取当前授权商家可发布的商品类目信息](https://docs.fw199.com/open-platform/pdd-goods-auth-cats-get/)
+     * @param appid 合作伙伴 AppId (required)
+     * @param sign 请求签名，算法见接入指南 (required)
+     * @param timestamp Unix 时间戳（秒） (required)
+     * @param parentCatId 父类目 ID，默认 0；为 0 时返回一级类目 (optional)
+     * @param sellerNick 拼多多账号，非店铺名称 (optional)
+     * @param sysid 系统 ID：空/默认走拼多多官方；301 云兔打单；304 拼多多上货（商品类接口） (optional)
+     * @return ApiResponse&lt;PddGoodsAuthCatsGet200Response&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> 业务响应（HTTP 200，以 code 判断成败） </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td>  </td><td>  -  </td></tr>
+     </table>
+     */
+    public ApiResponse<PddGoodsAuthCatsGet200Response> pddGoodsAuthCatsGetWithHttpInfo(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nullable String parentCatId, @jakarta.annotation.Nullable String sellerNick, @jakarta.annotation.Nullable String sysid) throws ApiException {
+        okhttp3.Call localVarCall = pddGoodsAuthCatsGetValidateBeforeCall(appid, sign, timestamp, parentCatId, sellerNick, sysid, null);
+        Type localVarReturnType = new TypeToken<PddGoodsAuthCatsGet200Response>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * 获取当前授权商家可发布的商品类目信息 (asynchronously)
+     * 获取当前授权商家可发布的商品类目。  - **sysid 空/默认**：走蜂巢拼多多商品链路 - **sysid&#x3D;304（拼多多上货）**：内部经上游中转接口调用拼多多官方 &#x60;pdd.goods.authorization.cats&#x60;，data 与默认链路一致（官方响应去掉外层 &#x60;xxx_response&#x60;）；上游成功后才计费  权限标识：&#x60;pdd_goods_auth_cats_get&#x60;。  线上文档：[获取当前授权商家可发布的商品类目信息](https://docs.fw199.com/open-platform/pdd-goods-auth-cats-get/)
+     * @param appid 合作伙伴 AppId (required)
+     * @param sign 请求签名，算法见接入指南 (required)
+     * @param timestamp Unix 时间戳（秒） (required)
+     * @param parentCatId 父类目 ID，默认 0；为 0 时返回一级类目 (optional)
+     * @param sellerNick 拼多多账号，非店铺名称 (optional)
+     * @param sysid 系统 ID：空/默认走拼多多官方；301 云兔打单；304 拼多多上货（商品类接口） (optional)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> 业务响应（HTTP 200，以 code 判断成败） </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td>  </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call pddGoodsAuthCatsGetAsync(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nullable String parentCatId, @jakarta.annotation.Nullable String sellerNick, @jakarta.annotation.Nullable String sysid, final ApiCallback<PddGoodsAuthCatsGet200Response> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = pddGoodsAuthCatsGetValidateBeforeCall(appid, sign, timestamp, parentCatId, sellerNick, sysid, _callback);
+        Type localVarReturnType = new TypeToken<PddGoodsAuthCatsGet200Response>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for pddGoodsCatRuleGet
+     * @param appid 合作伙伴 AppId (required)
+     * @param sign 请求签名，算法见接入指南 (required)
+     * @param timestamp Unix 时间戳（秒） (required)
+     * @param catId 类目 ID (optional)
+     * @param goodsId 商品 ID，编辑时传被编辑商品 ID，发布时传 0 (optional)
+     * @param sellerNick 拼多多账号，非店铺名称 (optional)
+     * @param sysid 系统 ID：空/默认走拼多多官方；301 云兔打单；304 拼多多上货（商品类接口） (optional)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> 业务响应（HTTP 200，以 code 判断成败） </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td>  </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call pddGoodsCatRuleGetCall(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nullable String catId, @jakarta.annotation.Nullable String goodsId, @jakarta.annotation.Nullable String sellerNick, @jakarta.annotation.Nullable String sysid, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/pdd/goods/cat/rule/get";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        if (appid != null) {
+            localVarFormParams.put("appid", appid);
+        }
+
+        if (sign != null) {
+            localVarFormParams.put("sign", sign);
+        }
+
+        if (timestamp != null) {
+            localVarFormParams.put("timestamp", timestamp);
+        }
+
+        if (catId != null) {
+            localVarFormParams.put("cat_id", catId);
+        }
+
+        if (goodsId != null) {
+            localVarFormParams.put("goods_id", goodsId);
+        }
+
+        if (sellerNick != null) {
+            localVarFormParams.put("seller_nick", sellerNick);
+        }
+
+        if (sysid != null) {
+            localVarFormParams.put("sysid", sysid);
+        }
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/x-www-form-urlencoded"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call pddGoodsCatRuleGetValidateBeforeCall(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nullable String catId, @jakarta.annotation.Nullable String goodsId, @jakarta.annotation.Nullable String sellerNick, @jakarta.annotation.Nullable String sysid, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'appid' is set
+        if (appid == null) {
+            throw new ApiException("Missing the required parameter 'appid' when calling pddGoodsCatRuleGet(Async)");
+        }
+
+        // verify the required parameter 'sign' is set
+        if (sign == null) {
+            throw new ApiException("Missing the required parameter 'sign' when calling pddGoodsCatRuleGet(Async)");
+        }
+
+        // verify the required parameter 'timestamp' is set
+        if (timestamp == null) {
+            throw new ApiException("Missing the required parameter 'timestamp' when calling pddGoodsCatRuleGet(Async)");
+        }
+
+        return pddGoodsCatRuleGetCall(appid, sign, timestamp, catId, goodsId, sellerNick, sysid, _callback);
+
+    }
+
+    /**
+     * 类目商品发布规则查询接口
+     * 查询类目商品发布规则（属性、SKU、服务等规则）。  - **sysid 空/默认**：走蜂巢拼多多商品链路 - **sysid&#x3D;304（拼多多上货）**：内部经上游中转接口调用拼多多官方 &#x60;pdd.goods.cat.rule.get&#x60;，data 与默认链路一致（官方响应去掉外层 &#x60;xxx_response&#x60;）；上游成功后才计费  权限标识：&#x60;pdd_goods_cat_rule_get&#x60;。  线上文档：[类目商品发布规则查询接口](https://docs.fw199.com/open-platform/pdd_goods_cat_rule_get/)
+     * @param appid 合作伙伴 AppId (required)
+     * @param sign 请求签名，算法见接入指南 (required)
+     * @param timestamp Unix 时间戳（秒） (required)
+     * @param catId 类目 ID (optional)
+     * @param goodsId 商品 ID，编辑时传被编辑商品 ID，发布时传 0 (optional)
+     * @param sellerNick 拼多多账号，非店铺名称 (optional)
+     * @param sysid 系统 ID：空/默认走拼多多官方；301 云兔打单；304 拼多多上货（商品类接口） (optional)
+     * @return PddGoodsCatRuleGet200Response
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> 业务响应（HTTP 200，以 code 判断成败） </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td>  </td><td>  -  </td></tr>
+     </table>
+     */
+    public PddGoodsCatRuleGet200Response pddGoodsCatRuleGet(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nullable String catId, @jakarta.annotation.Nullable String goodsId, @jakarta.annotation.Nullable String sellerNick, @jakarta.annotation.Nullable String sysid) throws ApiException {
+        ApiResponse<PddGoodsCatRuleGet200Response> localVarResp = pddGoodsCatRuleGetWithHttpInfo(appid, sign, timestamp, catId, goodsId, sellerNick, sysid);
+        return localVarResp.getData();
+    }
+
+    /**
+     * 类目商品发布规则查询接口
+     * 查询类目商品发布规则（属性、SKU、服务等规则）。  - **sysid 空/默认**：走蜂巢拼多多商品链路 - **sysid&#x3D;304（拼多多上货）**：内部经上游中转接口调用拼多多官方 &#x60;pdd.goods.cat.rule.get&#x60;，data 与默认链路一致（官方响应去掉外层 &#x60;xxx_response&#x60;）；上游成功后才计费  权限标识：&#x60;pdd_goods_cat_rule_get&#x60;。  线上文档：[类目商品发布规则查询接口](https://docs.fw199.com/open-platform/pdd_goods_cat_rule_get/)
+     * @param appid 合作伙伴 AppId (required)
+     * @param sign 请求签名，算法见接入指南 (required)
+     * @param timestamp Unix 时间戳（秒） (required)
+     * @param catId 类目 ID (optional)
+     * @param goodsId 商品 ID，编辑时传被编辑商品 ID，发布时传 0 (optional)
+     * @param sellerNick 拼多多账号，非店铺名称 (optional)
+     * @param sysid 系统 ID：空/默认走拼多多官方；301 云兔打单；304 拼多多上货（商品类接口） (optional)
+     * @return ApiResponse&lt;PddGoodsCatRuleGet200Response&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> 业务响应（HTTP 200，以 code 判断成败） </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td>  </td><td>  -  </td></tr>
+     </table>
+     */
+    public ApiResponse<PddGoodsCatRuleGet200Response> pddGoodsCatRuleGetWithHttpInfo(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nullable String catId, @jakarta.annotation.Nullable String goodsId, @jakarta.annotation.Nullable String sellerNick, @jakarta.annotation.Nullable String sysid) throws ApiException {
+        okhttp3.Call localVarCall = pddGoodsCatRuleGetValidateBeforeCall(appid, sign, timestamp, catId, goodsId, sellerNick, sysid, null);
+        Type localVarReturnType = new TypeToken<PddGoodsCatRuleGet200Response>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * 类目商品发布规则查询接口 (asynchronously)
+     * 查询类目商品发布规则（属性、SKU、服务等规则）。  - **sysid 空/默认**：走蜂巢拼多多商品链路 - **sysid&#x3D;304（拼多多上货）**：内部经上游中转接口调用拼多多官方 &#x60;pdd.goods.cat.rule.get&#x60;，data 与默认链路一致（官方响应去掉外层 &#x60;xxx_response&#x60;）；上游成功后才计费  权限标识：&#x60;pdd_goods_cat_rule_get&#x60;。  线上文档：[类目商品发布规则查询接口](https://docs.fw199.com/open-platform/pdd_goods_cat_rule_get/)
+     * @param appid 合作伙伴 AppId (required)
+     * @param sign 请求签名，算法见接入指南 (required)
+     * @param timestamp Unix 时间戳（秒） (required)
+     * @param catId 类目 ID (optional)
+     * @param goodsId 商品 ID，编辑时传被编辑商品 ID，发布时传 0 (optional)
+     * @param sellerNick 拼多多账号，非店铺名称 (optional)
+     * @param sysid 系统 ID：空/默认走拼多多官方；301 云兔打单；304 拼多多上货（商品类接口） (optional)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> 业务响应（HTTP 200，以 code 判断成败） </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td>  </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call pddGoodsCatRuleGetAsync(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nullable String catId, @jakarta.annotation.Nullable String goodsId, @jakarta.annotation.Nullable String sellerNick, @jakarta.annotation.Nullable String sysid, final ApiCallback<PddGoodsCatRuleGet200Response> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = pddGoodsCatRuleGetValidateBeforeCall(appid, sign, timestamp, catId, goodsId, sellerNick, sysid, _callback);
+        Type localVarReturnType = new TypeToken<PddGoodsCatRuleGet200Response>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for pddGoodsCatsGet
+     * @param appid 合作伙伴 AppId (required)
+     * @param sign 请求签名，算法见接入指南 (required)
+     * @param timestamp Unix 时间戳（秒） (required)
+     * @param parentCatId 父类目 ID，默认 0；为 0 时返回一级类目 (optional)
+     * @param sellerNick 拼多多账号，非店铺名称 (optional)
+     * @param sysid 系统 ID：空/默认走拼多多官方；301 云兔打单；304 拼多多上货（商品类接口） (optional)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> 业务响应（HTTP 200，以 code 判断成败） </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td>  </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call pddGoodsCatsGetCall(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nullable String parentCatId, @jakarta.annotation.Nullable String sellerNick, @jakarta.annotation.Nullable String sysid, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/pdd/goods/cats/get";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        if (appid != null) {
+            localVarFormParams.put("appid", appid);
+        }
+
+        if (sign != null) {
+            localVarFormParams.put("sign", sign);
+        }
+
+        if (timestamp != null) {
+            localVarFormParams.put("timestamp", timestamp);
+        }
+
+        if (parentCatId != null) {
+            localVarFormParams.put("parent_cat_id", parentCatId);
+        }
+
+        if (sellerNick != null) {
+            localVarFormParams.put("seller_nick", sellerNick);
+        }
+
+        if (sysid != null) {
+            localVarFormParams.put("sysid", sysid);
+        }
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/x-www-form-urlencoded"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call pddGoodsCatsGetValidateBeforeCall(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nullable String parentCatId, @jakarta.annotation.Nullable String sellerNick, @jakarta.annotation.Nullable String sysid, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'appid' is set
+        if (appid == null) {
+            throw new ApiException("Missing the required parameter 'appid' when calling pddGoodsCatsGet(Async)");
+        }
+
+        // verify the required parameter 'sign' is set
+        if (sign == null) {
+            throw new ApiException("Missing the required parameter 'sign' when calling pddGoodsCatsGet(Async)");
+        }
+
+        // verify the required parameter 'timestamp' is set
+        if (timestamp == null) {
+            throw new ApiException("Missing the required parameter 'timestamp' when calling pddGoodsCatsGet(Async)");
+        }
+
+        return pddGoodsCatsGetCall(appid, sign, timestamp, parentCatId, sellerNick, sysid, _callback);
+
+    }
+
+    /**
+     * 商品标准类目接口
+     * 获取拼多多标准商品类目（可发布类目请用授权类目接口）。  - **sysid 空/默认**：走蜂巢拼多多商品链路 - **sysid&#x3D;304（拼多多上货）**：内部经上游中转接口调用拼多多官方 &#x60;pdd.goods.cats.get&#x60;，data 与默认链路一致（官方响应去掉外层 &#x60;xxx_response&#x60;）；上游成功后才计费  权限标识：&#x60;pdd_goods_cats_get&#x60;。  线上文档：[商品标准类目接口](https://docs.fw199.com/open-platform/pdd-goods-cats-get/)
+     * @param appid 合作伙伴 AppId (required)
+     * @param sign 请求签名，算法见接入指南 (required)
+     * @param timestamp Unix 时间戳（秒） (required)
+     * @param parentCatId 父类目 ID，默认 0；为 0 时返回一级类目 (optional)
+     * @param sellerNick 拼多多账号，非店铺名称 (optional)
+     * @param sysid 系统 ID：空/默认走拼多多官方；301 云兔打单；304 拼多多上货（商品类接口） (optional)
+     * @return PddGoodsCatsGet200Response
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> 业务响应（HTTP 200，以 code 判断成败） </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td>  </td><td>  -  </td></tr>
+     </table>
+     */
+    public PddGoodsCatsGet200Response pddGoodsCatsGet(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nullable String parentCatId, @jakarta.annotation.Nullable String sellerNick, @jakarta.annotation.Nullable String sysid) throws ApiException {
+        ApiResponse<PddGoodsCatsGet200Response> localVarResp = pddGoodsCatsGetWithHttpInfo(appid, sign, timestamp, parentCatId, sellerNick, sysid);
+        return localVarResp.getData();
+    }
+
+    /**
+     * 商品标准类目接口
+     * 获取拼多多标准商品类目（可发布类目请用授权类目接口）。  - **sysid 空/默认**：走蜂巢拼多多商品链路 - **sysid&#x3D;304（拼多多上货）**：内部经上游中转接口调用拼多多官方 &#x60;pdd.goods.cats.get&#x60;，data 与默认链路一致（官方响应去掉外层 &#x60;xxx_response&#x60;）；上游成功后才计费  权限标识：&#x60;pdd_goods_cats_get&#x60;。  线上文档：[商品标准类目接口](https://docs.fw199.com/open-platform/pdd-goods-cats-get/)
+     * @param appid 合作伙伴 AppId (required)
+     * @param sign 请求签名，算法见接入指南 (required)
+     * @param timestamp Unix 时间戳（秒） (required)
+     * @param parentCatId 父类目 ID，默认 0；为 0 时返回一级类目 (optional)
+     * @param sellerNick 拼多多账号，非店铺名称 (optional)
+     * @param sysid 系统 ID：空/默认走拼多多官方；301 云兔打单；304 拼多多上货（商品类接口） (optional)
+     * @return ApiResponse&lt;PddGoodsCatsGet200Response&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> 业务响应（HTTP 200，以 code 判断成败） </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td>  </td><td>  -  </td></tr>
+     </table>
+     */
+    public ApiResponse<PddGoodsCatsGet200Response> pddGoodsCatsGetWithHttpInfo(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nullable String parentCatId, @jakarta.annotation.Nullable String sellerNick, @jakarta.annotation.Nullable String sysid) throws ApiException {
+        okhttp3.Call localVarCall = pddGoodsCatsGetValidateBeforeCall(appid, sign, timestamp, parentCatId, sellerNick, sysid, null);
+        Type localVarReturnType = new TypeToken<PddGoodsCatsGet200Response>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * 商品标准类目接口 (asynchronously)
+     * 获取拼多多标准商品类目（可发布类目请用授权类目接口）。  - **sysid 空/默认**：走蜂巢拼多多商品链路 - **sysid&#x3D;304（拼多多上货）**：内部经上游中转接口调用拼多多官方 &#x60;pdd.goods.cats.get&#x60;，data 与默认链路一致（官方响应去掉外层 &#x60;xxx_response&#x60;）；上游成功后才计费  权限标识：&#x60;pdd_goods_cats_get&#x60;。  线上文档：[商品标准类目接口](https://docs.fw199.com/open-platform/pdd-goods-cats-get/)
+     * @param appid 合作伙伴 AppId (required)
+     * @param sign 请求签名，算法见接入指南 (required)
+     * @param timestamp Unix 时间戳（秒） (required)
+     * @param parentCatId 父类目 ID，默认 0；为 0 时返回一级类目 (optional)
+     * @param sellerNick 拼多多账号，非店铺名称 (optional)
+     * @param sysid 系统 ID：空/默认走拼多多官方；301 云兔打单；304 拼多多上货（商品类接口） (optional)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> 业务响应（HTTP 200，以 code 判断成败） </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td>  </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call pddGoodsCatsGetAsync(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nullable String parentCatId, @jakarta.annotation.Nullable String sellerNick, @jakarta.annotation.Nullable String sysid, final ApiCallback<PddGoodsCatsGet200Response> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = pddGoodsCatsGetValidateBeforeCall(appid, sign, timestamp, parentCatId, sellerNick, sysid, _callback);
+        Type localVarReturnType = new TypeToken<PddGoodsCatsGet200Response>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for pddGoodsCommitDetailGet
+     * @param appid 合作伙伴 AppId (required)
+     * @param sign 请求签名，算法见接入指南 (required)
+     * @param timestamp Unix 时间戳（秒） (required)
+     * @param goodsCommitId 提交申请的序列 ID (optional)
+     * @param goodsId 商品 ID (optional)
+     * @param sellerNick 拼多多账号，非店铺名称 (optional)
+     * @param sysid 系统 ID：空/默认走拼多多官方；301 云兔打单；304 拼多多上货（商品类接口） (optional)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> 业务响应（HTTP 200，以 code 判断成败） </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td>  </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call pddGoodsCommitDetailGetCall(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nullable String goodsCommitId, @jakarta.annotation.Nullable String goodsId, @jakarta.annotation.Nullable String sellerNick, @jakarta.annotation.Nullable String sysid, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/pdd/goods/commit/detail/get";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        if (appid != null) {
+            localVarFormParams.put("appid", appid);
+        }
+
+        if (sign != null) {
+            localVarFormParams.put("sign", sign);
+        }
+
+        if (timestamp != null) {
+            localVarFormParams.put("timestamp", timestamp);
+        }
+
+        if (goodsCommitId != null) {
+            localVarFormParams.put("goods_commit_id", goodsCommitId);
+        }
+
+        if (goodsId != null) {
+            localVarFormParams.put("goods_id", goodsId);
+        }
+
+        if (sellerNick != null) {
+            localVarFormParams.put("seller_nick", sellerNick);
+        }
+
+        if (sysid != null) {
+            localVarFormParams.put("sysid", sysid);
+        }
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/x-www-form-urlencoded"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call pddGoodsCommitDetailGetValidateBeforeCall(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nullable String goodsCommitId, @jakarta.annotation.Nullable String goodsId, @jakarta.annotation.Nullable String sellerNick, @jakarta.annotation.Nullable String sysid, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'appid' is set
+        if (appid == null) {
+            throw new ApiException("Missing the required parameter 'appid' when calling pddGoodsCommitDetailGet(Async)");
+        }
+
+        // verify the required parameter 'sign' is set
+        if (sign == null) {
+            throw new ApiException("Missing the required parameter 'sign' when calling pddGoodsCommitDetailGet(Async)");
+        }
+
+        // verify the required parameter 'timestamp' is set
+        if (timestamp == null) {
+            throw new ApiException("Missing the required parameter 'timestamp' when calling pddGoodsCommitDetailGet(Async)");
+        }
+
+        return pddGoodsCommitDetailGetCall(appid, sign, timestamp, goodsCommitId, goodsId, sellerNick, sysid, _callback);
+
+    }
+
+    /**
+     * 获取商品提交的商品详情
+     * 商品编辑或提交之后，查询提交后的编辑信息。  - **sysid 空/默认**：走蜂巢拼多多商品链路 - **sysid&#x3D;304（拼多多上货）**：内部经上游中转接口调用拼多多官方 &#x60;pdd.goods.commit.detail.get&#x60;，data 与默认链路一致（官方响应去掉外层 &#x60;xxx_response&#x60;）；上游成功后才计费  权限标识：&#x60;pdd_goods_commit_detail&#x60;。  线上文档：[获取商品提交的商品详情](https://docs.fw199.com/open-platform/pdd-goods-commit-detail-get/)
+     * @param appid 合作伙伴 AppId (required)
+     * @param sign 请求签名，算法见接入指南 (required)
+     * @param timestamp Unix 时间戳（秒） (required)
+     * @param goodsCommitId 提交申请的序列 ID (optional)
+     * @param goodsId 商品 ID (optional)
+     * @param sellerNick 拼多多账号，非店铺名称 (optional)
+     * @param sysid 系统 ID：空/默认走拼多多官方；301 云兔打单；304 拼多多上货（商品类接口） (optional)
+     * @return PddGoodsCommitDetailGet200Response
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> 业务响应（HTTP 200，以 code 判断成败） </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td>  </td><td>  -  </td></tr>
+     </table>
+     */
+    public PddGoodsCommitDetailGet200Response pddGoodsCommitDetailGet(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nullable String goodsCommitId, @jakarta.annotation.Nullable String goodsId, @jakarta.annotation.Nullable String sellerNick, @jakarta.annotation.Nullable String sysid) throws ApiException {
+        ApiResponse<PddGoodsCommitDetailGet200Response> localVarResp = pddGoodsCommitDetailGetWithHttpInfo(appid, sign, timestamp, goodsCommitId, goodsId, sellerNick, sysid);
+        return localVarResp.getData();
+    }
+
+    /**
+     * 获取商品提交的商品详情
+     * 商品编辑或提交之后，查询提交后的编辑信息。  - **sysid 空/默认**：走蜂巢拼多多商品链路 - **sysid&#x3D;304（拼多多上货）**：内部经上游中转接口调用拼多多官方 &#x60;pdd.goods.commit.detail.get&#x60;，data 与默认链路一致（官方响应去掉外层 &#x60;xxx_response&#x60;）；上游成功后才计费  权限标识：&#x60;pdd_goods_commit_detail&#x60;。  线上文档：[获取商品提交的商品详情](https://docs.fw199.com/open-platform/pdd-goods-commit-detail-get/)
+     * @param appid 合作伙伴 AppId (required)
+     * @param sign 请求签名，算法见接入指南 (required)
+     * @param timestamp Unix 时间戳（秒） (required)
+     * @param goodsCommitId 提交申请的序列 ID (optional)
+     * @param goodsId 商品 ID (optional)
+     * @param sellerNick 拼多多账号，非店铺名称 (optional)
+     * @param sysid 系统 ID：空/默认走拼多多官方；301 云兔打单；304 拼多多上货（商品类接口） (optional)
+     * @return ApiResponse&lt;PddGoodsCommitDetailGet200Response&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> 业务响应（HTTP 200，以 code 判断成败） </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td>  </td><td>  -  </td></tr>
+     </table>
+     */
+    public ApiResponse<PddGoodsCommitDetailGet200Response> pddGoodsCommitDetailGetWithHttpInfo(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nullable String goodsCommitId, @jakarta.annotation.Nullable String goodsId, @jakarta.annotation.Nullable String sellerNick, @jakarta.annotation.Nullable String sysid) throws ApiException {
+        okhttp3.Call localVarCall = pddGoodsCommitDetailGetValidateBeforeCall(appid, sign, timestamp, goodsCommitId, goodsId, sellerNick, sysid, null);
+        Type localVarReturnType = new TypeToken<PddGoodsCommitDetailGet200Response>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * 获取商品提交的商品详情 (asynchronously)
+     * 商品编辑或提交之后，查询提交后的编辑信息。  - **sysid 空/默认**：走蜂巢拼多多商品链路 - **sysid&#x3D;304（拼多多上货）**：内部经上游中转接口调用拼多多官方 &#x60;pdd.goods.commit.detail.get&#x60;，data 与默认链路一致（官方响应去掉外层 &#x60;xxx_response&#x60;）；上游成功后才计费  权限标识：&#x60;pdd_goods_commit_detail&#x60;。  线上文档：[获取商品提交的商品详情](https://docs.fw199.com/open-platform/pdd-goods-commit-detail-get/)
+     * @param appid 合作伙伴 AppId (required)
+     * @param sign 请求签名，算法见接入指南 (required)
+     * @param timestamp Unix 时间戳（秒） (required)
+     * @param goodsCommitId 提交申请的序列 ID (optional)
+     * @param goodsId 商品 ID (optional)
+     * @param sellerNick 拼多多账号，非店铺名称 (optional)
+     * @param sysid 系统 ID：空/默认走拼多多官方；301 云兔打单；304 拼多多上货（商品类接口） (optional)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> 业务响应（HTTP 200，以 code 判断成败） </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td>  </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call pddGoodsCommitDetailGetAsync(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nullable String goodsCommitId, @jakarta.annotation.Nullable String goodsId, @jakarta.annotation.Nullable String sellerNick, @jakarta.annotation.Nullable String sysid, final ApiCallback<PddGoodsCommitDetailGet200Response> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = pddGoodsCommitDetailGetValidateBeforeCall(appid, sign, timestamp, goodsCommitId, goodsId, sellerNick, sysid, _callback);
+        Type localVarReturnType = new TypeToken<PddGoodsCommitDetailGet200Response>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for pddGoodsCommitListGet
+     * @param appid 合作伙伴 AppId (required)
+     * @param sign 请求签名，算法见接入指南 (required)
+     * @param timestamp Unix 时间戳（秒） (required)
+     * @param page 页码，最多不超过 100 (required)
+     * @param checkStatus 草稿状态：0 编辑中，1 审核中，2 审核通过，3 审核驳回 (optional)
+     * @param goodsId 商品 ID (optional)
+     * @param pageSize 每页数量，最多不超过 100 (optional)
+     * @param sellerNick 拼多多账号，非店铺名称 (optional)
+     * @param sysid 系统 ID：空/默认走拼多多官方；301 云兔打单；304 拼多多上货（商品类接口） (optional)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> 业务响应（HTTP 200，以 code 判断成败） </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td>  </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call pddGoodsCommitListGetCall(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nonnull String page, @jakarta.annotation.Nullable String checkStatus, @jakarta.annotation.Nullable String goodsId, @jakarta.annotation.Nullable String pageSize, @jakarta.annotation.Nullable String sellerNick, @jakarta.annotation.Nullable String sysid, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/pdd/goods/commit/list/get";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        if (appid != null) {
+            localVarFormParams.put("appid", appid);
+        }
+
+        if (sign != null) {
+            localVarFormParams.put("sign", sign);
+        }
+
+        if (timestamp != null) {
+            localVarFormParams.put("timestamp", timestamp);
+        }
+
+        if (checkStatus != null) {
+            localVarFormParams.put("check_status", checkStatus);
+        }
+
+        if (goodsId != null) {
+            localVarFormParams.put("goods_id", goodsId);
+        }
+
+        if (page != null) {
+            localVarFormParams.put("page", page);
+        }
+
+        if (pageSize != null) {
+            localVarFormParams.put("page_size", pageSize);
+        }
+
+        if (sellerNick != null) {
+            localVarFormParams.put("seller_nick", sellerNick);
+        }
+
+        if (sysid != null) {
+            localVarFormParams.put("sysid", sysid);
+        }
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/x-www-form-urlencoded"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call pddGoodsCommitListGetValidateBeforeCall(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nonnull String page, @jakarta.annotation.Nullable String checkStatus, @jakarta.annotation.Nullable String goodsId, @jakarta.annotation.Nullable String pageSize, @jakarta.annotation.Nullable String sellerNick, @jakarta.annotation.Nullable String sysid, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'appid' is set
+        if (appid == null) {
+            throw new ApiException("Missing the required parameter 'appid' when calling pddGoodsCommitListGet(Async)");
+        }
+
+        // verify the required parameter 'sign' is set
+        if (sign == null) {
+            throw new ApiException("Missing the required parameter 'sign' when calling pddGoodsCommitListGet(Async)");
+        }
+
+        // verify the required parameter 'timestamp' is set
+        if (timestamp == null) {
+            throw new ApiException("Missing the required parameter 'timestamp' when calling pddGoodsCommitListGet(Async)");
+        }
+
+        // verify the required parameter 'page' is set
+        if (page == null) {
+            throw new ApiException("Missing the required parameter 'page' when calling pddGoodsCommitListGet(Async)");
+        }
+
+        return pddGoodsCommitListGetCall(appid, sign, timestamp, page, checkStatus, goodsId, pageSize, sellerNick, sysid, _callback);
+
+    }
+
+    /**
+     * 草稿列表接口
+     * 分页查询商品草稿（提交记录）。  - **sysid 空/默认**：走蜂巢拼多多商品链路 - **sysid&#x3D;304（拼多多上货）**：内部经上游中转接口调用拼多多官方 &#x60;pdd.goods.commit.list.get&#x60;，data 与默认链路一致（官方响应去掉外层 &#x60;xxx_response&#x60;）；上游成功后才计费  权限标识：&#x60;pdd_goods_commit_list_get&#x60;。  线上文档：[草稿列表接口](https://docs.fw199.com/open-platform/pdd-goods-commit-list-get/)
+     * @param appid 合作伙伴 AppId (required)
+     * @param sign 请求签名，算法见接入指南 (required)
+     * @param timestamp Unix 时间戳（秒） (required)
+     * @param page 页码，最多不超过 100 (required)
+     * @param checkStatus 草稿状态：0 编辑中，1 审核中，2 审核通过，3 审核驳回 (optional)
+     * @param goodsId 商品 ID (optional)
+     * @param pageSize 每页数量，最多不超过 100 (optional)
+     * @param sellerNick 拼多多账号，非店铺名称 (optional)
+     * @param sysid 系统 ID：空/默认走拼多多官方；301 云兔打单；304 拼多多上货（商品类接口） (optional)
+     * @return PddGoodsCommitListGet200Response
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> 业务响应（HTTP 200，以 code 判断成败） </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td>  </td><td>  -  </td></tr>
+     </table>
+     */
+    public PddGoodsCommitListGet200Response pddGoodsCommitListGet(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nonnull String page, @jakarta.annotation.Nullable String checkStatus, @jakarta.annotation.Nullable String goodsId, @jakarta.annotation.Nullable String pageSize, @jakarta.annotation.Nullable String sellerNick, @jakarta.annotation.Nullable String sysid) throws ApiException {
+        ApiResponse<PddGoodsCommitListGet200Response> localVarResp = pddGoodsCommitListGetWithHttpInfo(appid, sign, timestamp, page, checkStatus, goodsId, pageSize, sellerNick, sysid);
+        return localVarResp.getData();
+    }
+
+    /**
+     * 草稿列表接口
+     * 分页查询商品草稿（提交记录）。  - **sysid 空/默认**：走蜂巢拼多多商品链路 - **sysid&#x3D;304（拼多多上货）**：内部经上游中转接口调用拼多多官方 &#x60;pdd.goods.commit.list.get&#x60;，data 与默认链路一致（官方响应去掉外层 &#x60;xxx_response&#x60;）；上游成功后才计费  权限标识：&#x60;pdd_goods_commit_list_get&#x60;。  线上文档：[草稿列表接口](https://docs.fw199.com/open-platform/pdd-goods-commit-list-get/)
+     * @param appid 合作伙伴 AppId (required)
+     * @param sign 请求签名，算法见接入指南 (required)
+     * @param timestamp Unix 时间戳（秒） (required)
+     * @param page 页码，最多不超过 100 (required)
+     * @param checkStatus 草稿状态：0 编辑中，1 审核中，2 审核通过，3 审核驳回 (optional)
+     * @param goodsId 商品 ID (optional)
+     * @param pageSize 每页数量，最多不超过 100 (optional)
+     * @param sellerNick 拼多多账号，非店铺名称 (optional)
+     * @param sysid 系统 ID：空/默认走拼多多官方；301 云兔打单；304 拼多多上货（商品类接口） (optional)
+     * @return ApiResponse&lt;PddGoodsCommitListGet200Response&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> 业务响应（HTTP 200，以 code 判断成败） </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td>  </td><td>  -  </td></tr>
+     </table>
+     */
+    public ApiResponse<PddGoodsCommitListGet200Response> pddGoodsCommitListGetWithHttpInfo(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nonnull String page, @jakarta.annotation.Nullable String checkStatus, @jakarta.annotation.Nullable String goodsId, @jakarta.annotation.Nullable String pageSize, @jakarta.annotation.Nullable String sellerNick, @jakarta.annotation.Nullable String sysid) throws ApiException {
+        okhttp3.Call localVarCall = pddGoodsCommitListGetValidateBeforeCall(appid, sign, timestamp, page, checkStatus, goodsId, pageSize, sellerNick, sysid, null);
+        Type localVarReturnType = new TypeToken<PddGoodsCommitListGet200Response>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * 草稿列表接口 (asynchronously)
+     * 分页查询商品草稿（提交记录）。  - **sysid 空/默认**：走蜂巢拼多多商品链路 - **sysid&#x3D;304（拼多多上货）**：内部经上游中转接口调用拼多多官方 &#x60;pdd.goods.commit.list.get&#x60;，data 与默认链路一致（官方响应去掉外层 &#x60;xxx_response&#x60;）；上游成功后才计费  权限标识：&#x60;pdd_goods_commit_list_get&#x60;。  线上文档：[草稿列表接口](https://docs.fw199.com/open-platform/pdd-goods-commit-list-get/)
+     * @param appid 合作伙伴 AppId (required)
+     * @param sign 请求签名，算法见接入指南 (required)
+     * @param timestamp Unix 时间戳（秒） (required)
+     * @param page 页码，最多不超过 100 (required)
+     * @param checkStatus 草稿状态：0 编辑中，1 审核中，2 审核通过，3 审核驳回 (optional)
+     * @param goodsId 商品 ID (optional)
+     * @param pageSize 每页数量，最多不超过 100 (optional)
+     * @param sellerNick 拼多多账号，非店铺名称 (optional)
+     * @param sysid 系统 ID：空/默认走拼多多官方；301 云兔打单；304 拼多多上货（商品类接口） (optional)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> 业务响应（HTTP 200，以 code 判断成败） </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td>  </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call pddGoodsCommitListGetAsync(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nonnull String page, @jakarta.annotation.Nullable String checkStatus, @jakarta.annotation.Nullable String goodsId, @jakarta.annotation.Nullable String pageSize, @jakarta.annotation.Nullable String sellerNick, @jakarta.annotation.Nullable String sysid, final ApiCallback<PddGoodsCommitListGet200Response> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = pddGoodsCommitListGetValidateBeforeCall(appid, sign, timestamp, page, checkStatus, goodsId, pageSize, sellerNick, sysid, _callback);
+        Type localVarReturnType = new TypeToken<PddGoodsCommitListGet200Response>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for pddGoodsCountryGet
+     * @param appid 合作伙伴 AppId (required)
+     * @param sign 请求签名，算法见接入指南 (required)
+     * @param timestamp Unix 时间戳（秒） (required)
+     * @param sellerNick 拼多多账号，非店铺名称 (optional)
+     * @param sysid 系统 ID：空/默认走拼多多官方；301 云兔打单；304 拼多多上货（商品类接口） (optional)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> 业务响应（HTTP 200，以 code 判断成败） </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td>  </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call pddGoodsCountryGetCall(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nullable String sellerNick, @jakarta.annotation.Nullable String sysid, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/pdd/goods/country/get";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        if (appid != null) {
+            localVarFormParams.put("appid", appid);
+        }
+
+        if (sign != null) {
+            localVarFormParams.put("sign", sign);
+        }
+
+        if (timestamp != null) {
+            localVarFormParams.put("timestamp", timestamp);
+        }
+
+        if (sellerNick != null) {
+            localVarFormParams.put("seller_nick", sellerNick);
+        }
+
+        if (sysid != null) {
+            localVarFormParams.put("sysid", sysid);
+        }
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/x-www-form-urlencoded"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call pddGoodsCountryGetValidateBeforeCall(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nullable String sellerNick, @jakarta.annotation.Nullable String sysid, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'appid' is set
+        if (appid == null) {
+            throw new ApiException("Missing the required parameter 'appid' when calling pddGoodsCountryGet(Async)");
+        }
+
+        // verify the required parameter 'sign' is set
+        if (sign == null) {
+            throw new ApiException("Missing the required parameter 'sign' when calling pddGoodsCountryGet(Async)");
+        }
+
+        // verify the required parameter 'timestamp' is set
+        if (timestamp == null) {
+            throw new ApiException("Missing the required parameter 'timestamp' when calling pddGoodsCountryGet(Async)");
+        }
+
+        return pddGoodsCountryGetCall(appid, sign, timestamp, sellerNick, sysid, _callback);
+
+    }
+
+    /**
+     * 商品地区/国家接口
+     * 获取商品地区/国家列表。  - **sysid 空/默认**：走蜂巢拼多多商品链路 - **sysid&#x3D;304（拼多多上货）**：内部经上游中转接口调用拼多多官方 &#x60;pdd.goods.country.get&#x60;，data 与默认链路一致（官方响应去掉外层 &#x60;xxx_response&#x60;）；上游成功后才计费  权限标识：&#x60;pdd_goods_country_get&#x60;。  线上文档：[商品地区/国家接口](https://docs.fw199.com/open-platform/pdd-goods-country-get/)
+     * @param appid 合作伙伴 AppId (required)
+     * @param sign 请求签名，算法见接入指南 (required)
+     * @param timestamp Unix 时间戳（秒） (required)
+     * @param sellerNick 拼多多账号，非店铺名称 (optional)
+     * @param sysid 系统 ID：空/默认走拼多多官方；301 云兔打单；304 拼多多上货（商品类接口） (optional)
+     * @return PddGoodsCountryGet200Response
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> 业务响应（HTTP 200，以 code 判断成败） </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td>  </td><td>  -  </td></tr>
+     </table>
+     */
+    public PddGoodsCountryGet200Response pddGoodsCountryGet(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nullable String sellerNick, @jakarta.annotation.Nullable String sysid) throws ApiException {
+        ApiResponse<PddGoodsCountryGet200Response> localVarResp = pddGoodsCountryGetWithHttpInfo(appid, sign, timestamp, sellerNick, sysid);
+        return localVarResp.getData();
+    }
+
+    /**
+     * 商品地区/国家接口
+     * 获取商品地区/国家列表。  - **sysid 空/默认**：走蜂巢拼多多商品链路 - **sysid&#x3D;304（拼多多上货）**：内部经上游中转接口调用拼多多官方 &#x60;pdd.goods.country.get&#x60;，data 与默认链路一致（官方响应去掉外层 &#x60;xxx_response&#x60;）；上游成功后才计费  权限标识：&#x60;pdd_goods_country_get&#x60;。  线上文档：[商品地区/国家接口](https://docs.fw199.com/open-platform/pdd-goods-country-get/)
+     * @param appid 合作伙伴 AppId (required)
+     * @param sign 请求签名，算法见接入指南 (required)
+     * @param timestamp Unix 时间戳（秒） (required)
+     * @param sellerNick 拼多多账号，非店铺名称 (optional)
+     * @param sysid 系统 ID：空/默认走拼多多官方；301 云兔打单；304 拼多多上货（商品类接口） (optional)
+     * @return ApiResponse&lt;PddGoodsCountryGet200Response&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> 业务响应（HTTP 200，以 code 判断成败） </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td>  </td><td>  -  </td></tr>
+     </table>
+     */
+    public ApiResponse<PddGoodsCountryGet200Response> pddGoodsCountryGetWithHttpInfo(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nullable String sellerNick, @jakarta.annotation.Nullable String sysid) throws ApiException {
+        okhttp3.Call localVarCall = pddGoodsCountryGetValidateBeforeCall(appid, sign, timestamp, sellerNick, sysid, null);
+        Type localVarReturnType = new TypeToken<PddGoodsCountryGet200Response>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * 商品地区/国家接口 (asynchronously)
+     * 获取商品地区/国家列表。  - **sysid 空/默认**：走蜂巢拼多多商品链路 - **sysid&#x3D;304（拼多多上货）**：内部经上游中转接口调用拼多多官方 &#x60;pdd.goods.country.get&#x60;，data 与默认链路一致（官方响应去掉外层 &#x60;xxx_response&#x60;）；上游成功后才计费  权限标识：&#x60;pdd_goods_country_get&#x60;。  线上文档：[商品地区/国家接口](https://docs.fw199.com/open-platform/pdd-goods-country-get/)
+     * @param appid 合作伙伴 AppId (required)
+     * @param sign 请求签名，算法见接入指南 (required)
+     * @param timestamp Unix 时间戳（秒） (required)
+     * @param sellerNick 拼多多账号，非店铺名称 (optional)
+     * @param sysid 系统 ID：空/默认走拼多多官方；301 云兔打单；304 拼多多上货（商品类接口） (optional)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> 业务响应（HTTP 200，以 code 判断成败） </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td>  </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call pddGoodsCountryGetAsync(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nullable String sellerNick, @jakarta.annotation.Nullable String sysid, final ApiCallback<PddGoodsCountryGet200Response> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = pddGoodsCountryGetValidateBeforeCall(appid, sign, timestamp, sellerNick, sysid, _callback);
+        Type localVarReturnType = new TypeToken<PddGoodsCountryGet200Response>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for pddGoodsDelete
+     * @param appid 合作伙伴 AppId (required)
+     * @param sign 请求签名，算法见接入指南 (required)
+     * @param timestamp Unix 时间戳（秒） (required)
+     * @param goodsIds 商品 ID，多个用英文逗号隔开，一次小于 50 个 (optional)
+     * @param sellerNick 拼多多账号，非店铺名称 (optional)
+     * @param sysid 系统 ID：空/默认走拼多多官方；301 云兔打单；304 拼多多上货（商品类接口） (optional)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> 业务响应（HTTP 200，以 code 判断成败） </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td>  </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call pddGoodsDeleteCall(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nullable String goodsIds, @jakarta.annotation.Nullable String sellerNick, @jakarta.annotation.Nullable String sysid, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/pdd/goods/delete";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        if (appid != null) {
+            localVarFormParams.put("appid", appid);
+        }
+
+        if (sign != null) {
+            localVarFormParams.put("sign", sign);
+        }
+
+        if (timestamp != null) {
+            localVarFormParams.put("timestamp", timestamp);
+        }
+
+        if (goodsIds != null) {
+            localVarFormParams.put("goods_ids", goodsIds);
+        }
+
+        if (sellerNick != null) {
+            localVarFormParams.put("seller_nick", sellerNick);
+        }
+
+        if (sysid != null) {
+            localVarFormParams.put("sysid", sysid);
+        }
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/x-www-form-urlencoded"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call pddGoodsDeleteValidateBeforeCall(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nullable String goodsIds, @jakarta.annotation.Nullable String sellerNick, @jakarta.annotation.Nullable String sysid, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'appid' is set
+        if (appid == null) {
+            throw new ApiException("Missing the required parameter 'appid' when calling pddGoodsDelete(Async)");
+        }
+
+        // verify the required parameter 'sign' is set
+        if (sign == null) {
+            throw new ApiException("Missing the required parameter 'sign' when calling pddGoodsDelete(Async)");
+        }
+
+        // verify the required parameter 'timestamp' is set
+        if (timestamp == null) {
+            throw new ApiException("Missing the required parameter 'timestamp' when calling pddGoodsDelete(Async)");
+        }
+
+        return pddGoodsDeleteCall(appid, sign, timestamp, goodsIds, sellerNick, sysid, _callback);
+
+    }
+
+    /**
+     * 商品删除接口
+     * 删除商品（一次小于 50 个），成功时 data 为 true。  - **sysid 空/默认**：走蜂巢拼多多商品链路 - **sysid&#x3D;304（拼多多上货）**：内部经上游中转接口调用拼多多官方 &#x60;pdd.delete.goods.commit&#x60;，data 与默认链路一致（官方响应去掉外层 &#x60;xxx_response&#x60;）；上游成功后才计费  权限标识：&#x60;pdd_goods_delete&#x60;。  线上文档：[商品删除接口](https://docs.fw199.com/open-platform/pdd-goods-delete/)
+     * @param appid 合作伙伴 AppId (required)
+     * @param sign 请求签名，算法见接入指南 (required)
+     * @param timestamp Unix 时间戳（秒） (required)
+     * @param goodsIds 商品 ID，多个用英文逗号隔开，一次小于 50 个 (optional)
+     * @param sellerNick 拼多多账号，非店铺名称 (optional)
+     * @param sysid 系统 ID：空/默认走拼多多官方；301 云兔打单；304 拼多多上货（商品类接口） (optional)
+     * @return PddGoodsDelete200Response
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> 业务响应（HTTP 200，以 code 判断成败） </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td>  </td><td>  -  </td></tr>
+     </table>
+     */
+    public PddGoodsDelete200Response pddGoodsDelete(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nullable String goodsIds, @jakarta.annotation.Nullable String sellerNick, @jakarta.annotation.Nullable String sysid) throws ApiException {
+        ApiResponse<PddGoodsDelete200Response> localVarResp = pddGoodsDeleteWithHttpInfo(appid, sign, timestamp, goodsIds, sellerNick, sysid);
+        return localVarResp.getData();
+    }
+
+    /**
+     * 商品删除接口
+     * 删除商品（一次小于 50 个），成功时 data 为 true。  - **sysid 空/默认**：走蜂巢拼多多商品链路 - **sysid&#x3D;304（拼多多上货）**：内部经上游中转接口调用拼多多官方 &#x60;pdd.delete.goods.commit&#x60;，data 与默认链路一致（官方响应去掉外层 &#x60;xxx_response&#x60;）；上游成功后才计费  权限标识：&#x60;pdd_goods_delete&#x60;。  线上文档：[商品删除接口](https://docs.fw199.com/open-platform/pdd-goods-delete/)
+     * @param appid 合作伙伴 AppId (required)
+     * @param sign 请求签名，算法见接入指南 (required)
+     * @param timestamp Unix 时间戳（秒） (required)
+     * @param goodsIds 商品 ID，多个用英文逗号隔开，一次小于 50 个 (optional)
+     * @param sellerNick 拼多多账号，非店铺名称 (optional)
+     * @param sysid 系统 ID：空/默认走拼多多官方；301 云兔打单；304 拼多多上货（商品类接口） (optional)
+     * @return ApiResponse&lt;PddGoodsDelete200Response&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> 业务响应（HTTP 200，以 code 判断成败） </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td>  </td><td>  -  </td></tr>
+     </table>
+     */
+    public ApiResponse<PddGoodsDelete200Response> pddGoodsDeleteWithHttpInfo(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nullable String goodsIds, @jakarta.annotation.Nullable String sellerNick, @jakarta.annotation.Nullable String sysid) throws ApiException {
+        okhttp3.Call localVarCall = pddGoodsDeleteValidateBeforeCall(appid, sign, timestamp, goodsIds, sellerNick, sysid, null);
+        Type localVarReturnType = new TypeToken<PddGoodsDelete200Response>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * 商品删除接口 (asynchronously)
+     * 删除商品（一次小于 50 个），成功时 data 为 true。  - **sysid 空/默认**：走蜂巢拼多多商品链路 - **sysid&#x3D;304（拼多多上货）**：内部经上游中转接口调用拼多多官方 &#x60;pdd.delete.goods.commit&#x60;，data 与默认链路一致（官方响应去掉外层 &#x60;xxx_response&#x60;）；上游成功后才计费  权限标识：&#x60;pdd_goods_delete&#x60;。  线上文档：[商品删除接口](https://docs.fw199.com/open-platform/pdd-goods-delete/)
+     * @param appid 合作伙伴 AppId (required)
+     * @param sign 请求签名，算法见接入指南 (required)
+     * @param timestamp Unix 时间戳（秒） (required)
+     * @param goodsIds 商品 ID，多个用英文逗号隔开，一次小于 50 个 (optional)
+     * @param sellerNick 拼多多账号，非店铺名称 (optional)
+     * @param sysid 系统 ID：空/默认走拼多多官方；301 云兔打单；304 拼多多上货（商品类接口） (optional)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> 业务响应（HTTP 200，以 code 判断成败） </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td>  </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call pddGoodsDeleteAsync(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nullable String goodsIds, @jakarta.annotation.Nullable String sellerNick, @jakarta.annotation.Nullable String sysid, final ApiCallback<PddGoodsDelete200Response> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = pddGoodsDeleteValidateBeforeCall(appid, sign, timestamp, goodsIds, sellerNick, sysid, _callback);
+        Type localVarReturnType = new TypeToken<PddGoodsDelete200Response>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
      * Build call for pddGoodsDetailGet
      * @param appid 合作伙伴 AppId (required)
      * @param sign 请求签名，算法见接入指南 (required)
      * @param timestamp Unix 时间戳（秒） (required)
      * @param goodsId 商品 ID (optional)
      * @param sellerNick 拼多多账号，非店铺名称 (optional)
-     * @param sysid 系统 ID：空/默认走拼多多官方；301 云兔打单 (optional)
+     * @param sysid 系统 ID：空/默认走拼多多官方；301 云兔打单；304 拼多多上货（商品类接口） (optional)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -183,13 +1722,13 @@ public class PddGoodsApi {
 
     /**
      * 拼多多商品明细
-     * 根据商品 ID 获取商品明细。  - **sysid 空/默认**：走拼多多官方商品明细 - **sysid&#x3D;301（云兔打单）**：内部调云兔 &#x60;GET /api/v1/shop/goodsDetail&#x60;，出参仍映射为蜂巢文档结构  权限标识：&#x60;pdd_goods_detail_get&#x60;。  线上文档：[商品明细](https://docs.fw199.com/open-platform/pdd-goods-detail-get/)
+     * 根据商品 ID 获取商品明细。  - **sysid 空/默认**：走拼多多官方商品明细 - **sysid&#x3D;301（云兔打单）**：内部调云兔 &#x60;GET /api/v1/shop/goodsDetail&#x60;，出参仍映射为蜂巢文档结构 - **sysid&#x3D;304（拼多多上货）**：内部经上游中转接口调用拼多多官方 &#x60;pdd.goods.detail.get&#x60;，data 为官方响应对象（与默认链路一致）；上游成功后才计费  权限标识：&#x60;pdd_goods_detail_get&#x60;。  线上文档：[商品明细](https://docs.fw199.com/open-platform/pdd-goods-detail-get/)
      * @param appid 合作伙伴 AppId (required)
      * @param sign 请求签名，算法见接入指南 (required)
      * @param timestamp Unix 时间戳（秒） (required)
      * @param goodsId 商品 ID (optional)
      * @param sellerNick 拼多多账号，非店铺名称 (optional)
-     * @param sysid 系统 ID：空/默认走拼多多官方；301 云兔打单 (optional)
+     * @param sysid 系统 ID：空/默认走拼多多官方；301 云兔打单；304 拼多多上货（商品类接口） (optional)
      * @return PddGoodsDetailGet200Response
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -207,13 +1746,13 @@ public class PddGoodsApi {
 
     /**
      * 拼多多商品明细
-     * 根据商品 ID 获取商品明细。  - **sysid 空/默认**：走拼多多官方商品明细 - **sysid&#x3D;301（云兔打单）**：内部调云兔 &#x60;GET /api/v1/shop/goodsDetail&#x60;，出参仍映射为蜂巢文档结构  权限标识：&#x60;pdd_goods_detail_get&#x60;。  线上文档：[商品明细](https://docs.fw199.com/open-platform/pdd-goods-detail-get/)
+     * 根据商品 ID 获取商品明细。  - **sysid 空/默认**：走拼多多官方商品明细 - **sysid&#x3D;301（云兔打单）**：内部调云兔 &#x60;GET /api/v1/shop/goodsDetail&#x60;，出参仍映射为蜂巢文档结构 - **sysid&#x3D;304（拼多多上货）**：内部经上游中转接口调用拼多多官方 &#x60;pdd.goods.detail.get&#x60;，data 为官方响应对象（与默认链路一致）；上游成功后才计费  权限标识：&#x60;pdd_goods_detail_get&#x60;。  线上文档：[商品明细](https://docs.fw199.com/open-platform/pdd-goods-detail-get/)
      * @param appid 合作伙伴 AppId (required)
      * @param sign 请求签名，算法见接入指南 (required)
      * @param timestamp Unix 时间戳（秒） (required)
      * @param goodsId 商品 ID (optional)
      * @param sellerNick 拼多多账号，非店铺名称 (optional)
-     * @param sysid 系统 ID：空/默认走拼多多官方；301 云兔打单 (optional)
+     * @param sysid 系统 ID：空/默认走拼多多官方；301 云兔打单；304 拼多多上货（商品类接口） (optional)
      * @return ApiResponse&lt;PddGoodsDetailGet200Response&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -232,13 +1771,13 @@ public class PddGoodsApi {
 
     /**
      * 拼多多商品明细 (asynchronously)
-     * 根据商品 ID 获取商品明细。  - **sysid 空/默认**：走拼多多官方商品明细 - **sysid&#x3D;301（云兔打单）**：内部调云兔 &#x60;GET /api/v1/shop/goodsDetail&#x60;，出参仍映射为蜂巢文档结构  权限标识：&#x60;pdd_goods_detail_get&#x60;。  线上文档：[商品明细](https://docs.fw199.com/open-platform/pdd-goods-detail-get/)
+     * 根据商品 ID 获取商品明细。  - **sysid 空/默认**：走拼多多官方商品明细 - **sysid&#x3D;301（云兔打单）**：内部调云兔 &#x60;GET /api/v1/shop/goodsDetail&#x60;，出参仍映射为蜂巢文档结构 - **sysid&#x3D;304（拼多多上货）**：内部经上游中转接口调用拼多多官方 &#x60;pdd.goods.detail.get&#x60;，data 为官方响应对象（与默认链路一致）；上游成功后才计费  权限标识：&#x60;pdd_goods_detail_get&#x60;。  线上文档：[商品明细](https://docs.fw199.com/open-platform/pdd-goods-detail-get/)
      * @param appid 合作伙伴 AppId (required)
      * @param sign 请求签名，算法见接入指南 (required)
      * @param timestamp Unix 时间戳（秒） (required)
      * @param goodsId 商品 ID (optional)
      * @param sellerNick 拼多多账号，非店铺名称 (optional)
-     * @param sysid 系统 ID：空/默认走拼多多官方；301 云兔打单 (optional)
+     * @param sysid 系统 ID：空/默认走拼多多官方；301 云兔打单；304 拼多多上货（商品类接口） (optional)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -258,6 +1797,397 @@ public class PddGoodsApi {
         return localVarCall;
     }
     /**
+     * Build call for pddGoodsFileSpaceImageUpload
+     * @param appid 合作伙伴 AppId (required)
+     * @param sign 请求签名，算法见接入指南 (required)
+     * @param timestamp Unix 时间戳（秒） (required)
+     * @param _file 图片文件（multipart 字段 file），与 img_url 二选一；不超过 3M，不参与签名 (optional)
+     * @param imgUrl 图片 URL，与 file 二选一；不为空时优先使用，蜂巢下载后上传（不超过 3M） (optional)
+     * @param sellerNick 拼多多账号，非店铺名称 (optional)
+     * @param sysid 系统 ID：空/默认走拼多多官方；301 云兔打单；304 拼多多上货（商品类接口） (optional)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> 业务响应（HTTP 200，以 code 判断成败） </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td>  </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call pddGoodsFileSpaceImageUploadCall(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nullable File _file, @jakarta.annotation.Nullable String imgUrl, @jakarta.annotation.Nullable String sellerNick, @jakarta.annotation.Nullable String sysid, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/pdd/goods/file/space/image/upload";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        if (appid != null) {
+            localVarFormParams.put("appid", appid);
+        }
+
+        if (sign != null) {
+            localVarFormParams.put("sign", sign);
+        }
+
+        if (timestamp != null) {
+            localVarFormParams.put("timestamp", timestamp);
+        }
+
+        if (_file != null) {
+            localVarFormParams.put("file", _file);
+        }
+
+        if (imgUrl != null) {
+            localVarFormParams.put("img_url", imgUrl);
+        }
+
+        if (sellerNick != null) {
+            localVarFormParams.put("seller_nick", sellerNick);
+        }
+
+        if (sysid != null) {
+            localVarFormParams.put("sysid", sysid);
+        }
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "multipart/form-data"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call pddGoodsFileSpaceImageUploadValidateBeforeCall(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nullable File _file, @jakarta.annotation.Nullable String imgUrl, @jakarta.annotation.Nullable String sellerNick, @jakarta.annotation.Nullable String sysid, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'appid' is set
+        if (appid == null) {
+            throw new ApiException("Missing the required parameter 'appid' when calling pddGoodsFileSpaceImageUpload(Async)");
+        }
+
+        // verify the required parameter 'sign' is set
+        if (sign == null) {
+            throw new ApiException("Missing the required parameter 'sign' when calling pddGoodsFileSpaceImageUpload(Async)");
+        }
+
+        // verify the required parameter 'timestamp' is set
+        if (timestamp == null) {
+            throw new ApiException("Missing the required parameter 'timestamp' when calling pddGoodsFileSpaceImageUpload(Async)");
+        }
+
+        return pddGoodsFileSpaceImageUploadCall(appid, sign, timestamp, _file, imgUrl, sellerNick, sysid, _callback);
+
+    }
+
+    /**
+     * 图片上传到图片空间
+     * 上传图片到拼多多商家图片空间，请求为 &#x60;multipart/form-data&#x60;。  - &#x60;file&#x60;（文件）与 &#x60;img_url&#x60;（图片地址）二选一，&#x60;img_url&#x60; 不为空时优先；单张不超过 3M，仅支持图片 - 签名只计算文本字段（appid、timestamp、seller_nick、sysid、img_url 等），**文件字段 &#x60;file&#x60; 不参与签名** - **sysid 空/默认**：走蜂巢拼多多图片空间上传 - **sysid&#x3D;304（拼多多上货）**：内部经上游图片空间接口上传，出参为蜂巢文档结构（&#x60;file_id&#x60; / &#x60;url&#x60;）；上游成功后才计费  权限标识：&#x60;pdd_goods_filespace_image_upload&#x60;。  线上文档：[图片上传到图片空间](https://docs.fw199.com/open-platform/pdd-goods-filespace-image-upload/)
+     * @param appid 合作伙伴 AppId (required)
+     * @param sign 请求签名，算法见接入指南 (required)
+     * @param timestamp Unix 时间戳（秒） (required)
+     * @param _file 图片文件（multipart 字段 file），与 img_url 二选一；不超过 3M，不参与签名 (optional)
+     * @param imgUrl 图片 URL，与 file 二选一；不为空时优先使用，蜂巢下载后上传（不超过 3M） (optional)
+     * @param sellerNick 拼多多账号，非店铺名称 (optional)
+     * @param sysid 系统 ID：空/默认走拼多多官方；301 云兔打单；304 拼多多上货（商品类接口） (optional)
+     * @return PddGoodsFileSpaceImageUpload200Response
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> 业务响应（HTTP 200，以 code 判断成败） </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td>  </td><td>  -  </td></tr>
+     </table>
+     */
+    public PddGoodsFileSpaceImageUpload200Response pddGoodsFileSpaceImageUpload(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nullable File _file, @jakarta.annotation.Nullable String imgUrl, @jakarta.annotation.Nullable String sellerNick, @jakarta.annotation.Nullable String sysid) throws ApiException {
+        ApiResponse<PddGoodsFileSpaceImageUpload200Response> localVarResp = pddGoodsFileSpaceImageUploadWithHttpInfo(appid, sign, timestamp, _file, imgUrl, sellerNick, sysid);
+        return localVarResp.getData();
+    }
+
+    /**
+     * 图片上传到图片空间
+     * 上传图片到拼多多商家图片空间，请求为 &#x60;multipart/form-data&#x60;。  - &#x60;file&#x60;（文件）与 &#x60;img_url&#x60;（图片地址）二选一，&#x60;img_url&#x60; 不为空时优先；单张不超过 3M，仅支持图片 - 签名只计算文本字段（appid、timestamp、seller_nick、sysid、img_url 等），**文件字段 &#x60;file&#x60; 不参与签名** - **sysid 空/默认**：走蜂巢拼多多图片空间上传 - **sysid&#x3D;304（拼多多上货）**：内部经上游图片空间接口上传，出参为蜂巢文档结构（&#x60;file_id&#x60; / &#x60;url&#x60;）；上游成功后才计费  权限标识：&#x60;pdd_goods_filespace_image_upload&#x60;。  线上文档：[图片上传到图片空间](https://docs.fw199.com/open-platform/pdd-goods-filespace-image-upload/)
+     * @param appid 合作伙伴 AppId (required)
+     * @param sign 请求签名，算法见接入指南 (required)
+     * @param timestamp Unix 时间戳（秒） (required)
+     * @param _file 图片文件（multipart 字段 file），与 img_url 二选一；不超过 3M，不参与签名 (optional)
+     * @param imgUrl 图片 URL，与 file 二选一；不为空时优先使用，蜂巢下载后上传（不超过 3M） (optional)
+     * @param sellerNick 拼多多账号，非店铺名称 (optional)
+     * @param sysid 系统 ID：空/默认走拼多多官方；301 云兔打单；304 拼多多上货（商品类接口） (optional)
+     * @return ApiResponse&lt;PddGoodsFileSpaceImageUpload200Response&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> 业务响应（HTTP 200，以 code 判断成败） </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td>  </td><td>  -  </td></tr>
+     </table>
+     */
+    public ApiResponse<PddGoodsFileSpaceImageUpload200Response> pddGoodsFileSpaceImageUploadWithHttpInfo(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nullable File _file, @jakarta.annotation.Nullable String imgUrl, @jakarta.annotation.Nullable String sellerNick, @jakarta.annotation.Nullable String sysid) throws ApiException {
+        okhttp3.Call localVarCall = pddGoodsFileSpaceImageUploadValidateBeforeCall(appid, sign, timestamp, _file, imgUrl, sellerNick, sysid, null);
+        Type localVarReturnType = new TypeToken<PddGoodsFileSpaceImageUpload200Response>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * 图片上传到图片空间 (asynchronously)
+     * 上传图片到拼多多商家图片空间，请求为 &#x60;multipart/form-data&#x60;。  - &#x60;file&#x60;（文件）与 &#x60;img_url&#x60;（图片地址）二选一，&#x60;img_url&#x60; 不为空时优先；单张不超过 3M，仅支持图片 - 签名只计算文本字段（appid、timestamp、seller_nick、sysid、img_url 等），**文件字段 &#x60;file&#x60; 不参与签名** - **sysid 空/默认**：走蜂巢拼多多图片空间上传 - **sysid&#x3D;304（拼多多上货）**：内部经上游图片空间接口上传，出参为蜂巢文档结构（&#x60;file_id&#x60; / &#x60;url&#x60;）；上游成功后才计费  权限标识：&#x60;pdd_goods_filespace_image_upload&#x60;。  线上文档：[图片上传到图片空间](https://docs.fw199.com/open-platform/pdd-goods-filespace-image-upload/)
+     * @param appid 合作伙伴 AppId (required)
+     * @param sign 请求签名，算法见接入指南 (required)
+     * @param timestamp Unix 时间戳（秒） (required)
+     * @param _file 图片文件（multipart 字段 file），与 img_url 二选一；不超过 3M，不参与签名 (optional)
+     * @param imgUrl 图片 URL，与 file 二选一；不为空时优先使用，蜂巢下载后上传（不超过 3M） (optional)
+     * @param sellerNick 拼多多账号，非店铺名称 (optional)
+     * @param sysid 系统 ID：空/默认走拼多多官方；301 云兔打单；304 拼多多上货（商品类接口） (optional)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> 业务响应（HTTP 200，以 code 判断成败） </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td>  </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call pddGoodsFileSpaceImageUploadAsync(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nullable File _file, @jakarta.annotation.Nullable String imgUrl, @jakarta.annotation.Nullable String sellerNick, @jakarta.annotation.Nullable String sysid, final ApiCallback<PddGoodsFileSpaceImageUpload200Response> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = pddGoodsFileSpaceImageUploadValidateBeforeCall(appid, sign, timestamp, _file, imgUrl, sellerNick, sysid, _callback);
+        Type localVarReturnType = new TypeToken<PddGoodsFileSpaceImageUpload200Response>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for pddGoodsImageUpload
+     * @param appid 合作伙伴 AppId (required)
+     * @param sign 请求签名，算法见接入指南 (required)
+     * @param timestamp Unix 时间戳（秒） (required)
+     * @param image 图片 base64（jpg/jpeg/png，3M 以内），可带 data:image/png;base64, 前缀 (required)
+     * @param carousel 是否轮播图：1 是（按 1:1、480px、1M 校验，非正方形会缩放为 480x480），默认 0 (optional)
+     * @param sellerNick 拼多多账号，非店铺名称 (optional)
+     * @param sysid 系统 ID：空/默认走拼多多官方；301 云兔打单；304 拼多多上货（商品类接口） (optional)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> 业务响应（HTTP 200，以 code 判断成败） </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td>  </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call pddGoodsImageUploadCall(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nonnull String image, @jakarta.annotation.Nullable String carousel, @jakarta.annotation.Nullable String sellerNick, @jakarta.annotation.Nullable String sysid, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/pdd/goods/image/upload";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        if (appid != null) {
+            localVarFormParams.put("appid", appid);
+        }
+
+        if (sign != null) {
+            localVarFormParams.put("sign", sign);
+        }
+
+        if (timestamp != null) {
+            localVarFormParams.put("timestamp", timestamp);
+        }
+
+        if (carousel != null) {
+            localVarFormParams.put("carousel", carousel);
+        }
+
+        if (image != null) {
+            localVarFormParams.put("image", image);
+        }
+
+        if (sellerNick != null) {
+            localVarFormParams.put("seller_nick", sellerNick);
+        }
+
+        if (sysid != null) {
+            localVarFormParams.put("sysid", sysid);
+        }
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/x-www-form-urlencoded"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call pddGoodsImageUploadValidateBeforeCall(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nonnull String image, @jakarta.annotation.Nullable String carousel, @jakarta.annotation.Nullable String sellerNick, @jakarta.annotation.Nullable String sysid, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'appid' is set
+        if (appid == null) {
+            throw new ApiException("Missing the required parameter 'appid' when calling pddGoodsImageUpload(Async)");
+        }
+
+        // verify the required parameter 'sign' is set
+        if (sign == null) {
+            throw new ApiException("Missing the required parameter 'sign' when calling pddGoodsImageUpload(Async)");
+        }
+
+        // verify the required parameter 'timestamp' is set
+        if (timestamp == null) {
+            throw new ApiException("Missing the required parameter 'timestamp' when calling pddGoodsImageUpload(Async)");
+        }
+
+        // verify the required parameter 'image' is set
+        if (image == null) {
+            throw new ApiException("Missing the required parameter 'image' when calling pddGoodsImageUpload(Async)");
+        }
+
+        return pddGoodsImageUploadCall(appid, sign, timestamp, image, carousel, sellerNick, sysid, _callback);
+
+    }
+
+    /**
+     * 商品图片上传接口
+     * 上传商品图片（base64），返回拼多多图片 url。  - **sysid 空/默认**：走蜂巢拼多多商品链路 - **sysid&#x3D;304（拼多多上货）**：内部经上游中转接口调用拼多多官方 &#x60;pdd.goods.image.upload&#x60;，data 与默认链路一致（官方响应去掉外层 &#x60;xxx_response&#x60;）；上游成功后才计费  权限标识：&#x60;pdd_goods_image_upload&#x60;。  线上文档：[商品图片上传接口](https://docs.fw199.com/open-platform/pdd-goods-image-upload/)
+     * @param appid 合作伙伴 AppId (required)
+     * @param sign 请求签名，算法见接入指南 (required)
+     * @param timestamp Unix 时间戳（秒） (required)
+     * @param image 图片 base64（jpg/jpeg/png，3M 以内），可带 data:image/png;base64, 前缀 (required)
+     * @param carousel 是否轮播图：1 是（按 1:1、480px、1M 校验，非正方形会缩放为 480x480），默认 0 (optional)
+     * @param sellerNick 拼多多账号，非店铺名称 (optional)
+     * @param sysid 系统 ID：空/默认走拼多多官方；301 云兔打单；304 拼多多上货（商品类接口） (optional)
+     * @return PddGoodsImageUpload200Response
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> 业务响应（HTTP 200，以 code 判断成败） </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td>  </td><td>  -  </td></tr>
+     </table>
+     */
+    public PddGoodsImageUpload200Response pddGoodsImageUpload(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nonnull String image, @jakarta.annotation.Nullable String carousel, @jakarta.annotation.Nullable String sellerNick, @jakarta.annotation.Nullable String sysid) throws ApiException {
+        ApiResponse<PddGoodsImageUpload200Response> localVarResp = pddGoodsImageUploadWithHttpInfo(appid, sign, timestamp, image, carousel, sellerNick, sysid);
+        return localVarResp.getData();
+    }
+
+    /**
+     * 商品图片上传接口
+     * 上传商品图片（base64），返回拼多多图片 url。  - **sysid 空/默认**：走蜂巢拼多多商品链路 - **sysid&#x3D;304（拼多多上货）**：内部经上游中转接口调用拼多多官方 &#x60;pdd.goods.image.upload&#x60;，data 与默认链路一致（官方响应去掉外层 &#x60;xxx_response&#x60;）；上游成功后才计费  权限标识：&#x60;pdd_goods_image_upload&#x60;。  线上文档：[商品图片上传接口](https://docs.fw199.com/open-platform/pdd-goods-image-upload/)
+     * @param appid 合作伙伴 AppId (required)
+     * @param sign 请求签名，算法见接入指南 (required)
+     * @param timestamp Unix 时间戳（秒） (required)
+     * @param image 图片 base64（jpg/jpeg/png，3M 以内），可带 data:image/png;base64, 前缀 (required)
+     * @param carousel 是否轮播图：1 是（按 1:1、480px、1M 校验，非正方形会缩放为 480x480），默认 0 (optional)
+     * @param sellerNick 拼多多账号，非店铺名称 (optional)
+     * @param sysid 系统 ID：空/默认走拼多多官方；301 云兔打单；304 拼多多上货（商品类接口） (optional)
+     * @return ApiResponse&lt;PddGoodsImageUpload200Response&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> 业务响应（HTTP 200，以 code 判断成败） </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td>  </td><td>  -  </td></tr>
+     </table>
+     */
+    public ApiResponse<PddGoodsImageUpload200Response> pddGoodsImageUploadWithHttpInfo(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nonnull String image, @jakarta.annotation.Nullable String carousel, @jakarta.annotation.Nullable String sellerNick, @jakarta.annotation.Nullable String sysid) throws ApiException {
+        okhttp3.Call localVarCall = pddGoodsImageUploadValidateBeforeCall(appid, sign, timestamp, image, carousel, sellerNick, sysid, null);
+        Type localVarReturnType = new TypeToken<PddGoodsImageUpload200Response>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * 商品图片上传接口 (asynchronously)
+     * 上传商品图片（base64），返回拼多多图片 url。  - **sysid 空/默认**：走蜂巢拼多多商品链路 - **sysid&#x3D;304（拼多多上货）**：内部经上游中转接口调用拼多多官方 &#x60;pdd.goods.image.upload&#x60;，data 与默认链路一致（官方响应去掉外层 &#x60;xxx_response&#x60;）；上游成功后才计费  权限标识：&#x60;pdd_goods_image_upload&#x60;。  线上文档：[商品图片上传接口](https://docs.fw199.com/open-platform/pdd-goods-image-upload/)
+     * @param appid 合作伙伴 AppId (required)
+     * @param sign 请求签名，算法见接入指南 (required)
+     * @param timestamp Unix 时间戳（秒） (required)
+     * @param image 图片 base64（jpg/jpeg/png，3M 以内），可带 data:image/png;base64, 前缀 (required)
+     * @param carousel 是否轮播图：1 是（按 1:1、480px、1M 校验，非正方形会缩放为 480x480），默认 0 (optional)
+     * @param sellerNick 拼多多账号，非店铺名称 (optional)
+     * @param sysid 系统 ID：空/默认走拼多多官方；301 云兔打单；304 拼多多上货（商品类接口） (optional)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> 业务响应（HTTP 200，以 code 判断成败） </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td>  </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call pddGoodsImageUploadAsync(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nonnull String image, @jakarta.annotation.Nullable String carousel, @jakarta.annotation.Nullable String sellerNick, @jakarta.annotation.Nullable String sysid, final ApiCallback<PddGoodsImageUpload200Response> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = pddGoodsImageUploadValidateBeforeCall(appid, sign, timestamp, image, carousel, sellerNick, sysid, _callback);
+        Type localVarReturnType = new TypeToken<PddGoodsImageUpload200Response>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
      * Build call for pddGoodsListGet
      * @param appid 合作伙伴 AppId (required)
      * @param sign 请求签名，算法见接入指南 (required)
@@ -269,7 +2199,7 @@ public class PddGoodsApi {
      * @param page 页码，从 1 开始，默认 1 (optional)
      * @param pageSize 每页数量，默认 100，最大 100 (optional)
      * @param sellerNick 拼多多账号，非店铺名称 (optional)
-     * @param sysid 系统 ID：空/默认走拼多多官方；301 云兔打单 (optional)
+     * @param sysid 系统 ID：空/默认走拼多多官方；301 云兔打单；304 拼多多上货（商品类接口） (optional)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -393,7 +2323,7 @@ public class PddGoodsApi {
 
     /**
      * 拼多多商品列表
-     * 分页查询店铺商品列表。  - **sysid 空/默认**：走拼多多官方商品列表 - **sysid&#x3D;301（云兔打单）**：内部调云兔 &#x60;GET /api/v1/shop/goodsList&#x60;，出参仍映射为蜂巢文档结构（&#x60;goods_list&#x60; / &#x60;total_count&#x60;）  权限标识：&#x60;pdd_goods_list_get&#x60;。  线上文档：[商品列表接口](https://docs.fw199.com/open-platform/pdd-goods-list-get/)
+     * 分页查询店铺商品列表。  - **sysid 空/默认**：走拼多多官方商品列表 - **sysid&#x3D;301（云兔打单）**：内部调云兔 &#x60;GET /api/v1/shop/goodsList&#x60;，出参仍映射为蜂巢文档结构（&#x60;goods_list&#x60; / &#x60;total_count&#x60;） - **sysid&#x3D;304（拼多多上货）**：内部经上游中转接口调用拼多多官方 &#x60;pdd.goods.list.get&#x60;，出参映射为蜂巢文档结构（&#x60;goods_list&#x60; / &#x60;total_count&#x60; / &#x60;request_id&#x60;，不返回官方 &#x60;created_at&#x60;、&#x60;spec_details&#x60;）；上游成功后才计费  权限标识：&#x60;pdd_goods_list_get&#x60;。  线上文档：[商品列表接口](https://docs.fw199.com/open-platform/pdd-goods-list-get/)
      * @param appid 合作伙伴 AppId (required)
      * @param sign 请求签名，算法见接入指南 (required)
      * @param timestamp Unix 时间戳（秒） (required)
@@ -404,7 +2334,7 @@ public class PddGoodsApi {
      * @param page 页码，从 1 开始，默认 1 (optional)
      * @param pageSize 每页数量，默认 100，最大 100 (optional)
      * @param sellerNick 拼多多账号，非店铺名称 (optional)
-     * @param sysid 系统 ID：空/默认走拼多多官方；301 云兔打单 (optional)
+     * @param sysid 系统 ID：空/默认走拼多多官方；301 云兔打单；304 拼多多上货（商品类接口） (optional)
      * @return PddGoodsListGet200Response
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -422,7 +2352,7 @@ public class PddGoodsApi {
 
     /**
      * 拼多多商品列表
-     * 分页查询店铺商品列表。  - **sysid 空/默认**：走拼多多官方商品列表 - **sysid&#x3D;301（云兔打单）**：内部调云兔 &#x60;GET /api/v1/shop/goodsList&#x60;，出参仍映射为蜂巢文档结构（&#x60;goods_list&#x60; / &#x60;total_count&#x60;）  权限标识：&#x60;pdd_goods_list_get&#x60;。  线上文档：[商品列表接口](https://docs.fw199.com/open-platform/pdd-goods-list-get/)
+     * 分页查询店铺商品列表。  - **sysid 空/默认**：走拼多多官方商品列表 - **sysid&#x3D;301（云兔打单）**：内部调云兔 &#x60;GET /api/v1/shop/goodsList&#x60;，出参仍映射为蜂巢文档结构（&#x60;goods_list&#x60; / &#x60;total_count&#x60;） - **sysid&#x3D;304（拼多多上货）**：内部经上游中转接口调用拼多多官方 &#x60;pdd.goods.list.get&#x60;，出参映射为蜂巢文档结构（&#x60;goods_list&#x60; / &#x60;total_count&#x60; / &#x60;request_id&#x60;，不返回官方 &#x60;created_at&#x60;、&#x60;spec_details&#x60;）；上游成功后才计费  权限标识：&#x60;pdd_goods_list_get&#x60;。  线上文档：[商品列表接口](https://docs.fw199.com/open-platform/pdd-goods-list-get/)
      * @param appid 合作伙伴 AppId (required)
      * @param sign 请求签名，算法见接入指南 (required)
      * @param timestamp Unix 时间戳（秒） (required)
@@ -433,7 +2363,7 @@ public class PddGoodsApi {
      * @param page 页码，从 1 开始，默认 1 (optional)
      * @param pageSize 每页数量，默认 100，最大 100 (optional)
      * @param sellerNick 拼多多账号，非店铺名称 (optional)
-     * @param sysid 系统 ID：空/默认走拼多多官方；301 云兔打单 (optional)
+     * @param sysid 系统 ID：空/默认走拼多多官方；301 云兔打单；304 拼多多上货（商品类接口） (optional)
      * @return ApiResponse&lt;PddGoodsListGet200Response&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -452,7 +2382,7 @@ public class PddGoodsApi {
 
     /**
      * 拼多多商品列表 (asynchronously)
-     * 分页查询店铺商品列表。  - **sysid 空/默认**：走拼多多官方商品列表 - **sysid&#x3D;301（云兔打单）**：内部调云兔 &#x60;GET /api/v1/shop/goodsList&#x60;，出参仍映射为蜂巢文档结构（&#x60;goods_list&#x60; / &#x60;total_count&#x60;）  权限标识：&#x60;pdd_goods_list_get&#x60;。  线上文档：[商品列表接口](https://docs.fw199.com/open-platform/pdd-goods-list-get/)
+     * 分页查询店铺商品列表。  - **sysid 空/默认**：走拼多多官方商品列表 - **sysid&#x3D;301（云兔打单）**：内部调云兔 &#x60;GET /api/v1/shop/goodsList&#x60;，出参仍映射为蜂巢文档结构（&#x60;goods_list&#x60; / &#x60;total_count&#x60;） - **sysid&#x3D;304（拼多多上货）**：内部经上游中转接口调用拼多多官方 &#x60;pdd.goods.list.get&#x60;，出参映射为蜂巢文档结构（&#x60;goods_list&#x60; / &#x60;total_count&#x60; / &#x60;request_id&#x60;，不返回官方 &#x60;created_at&#x60;、&#x60;spec_details&#x60;）；上游成功后才计费  权限标识：&#x60;pdd_goods_list_get&#x60;。  线上文档：[商品列表接口](https://docs.fw199.com/open-platform/pdd-goods-list-get/)
      * @param appid 合作伙伴 AppId (required)
      * @param sign 请求签名，算法见接入指南 (required)
      * @param timestamp Unix 时间戳（秒） (required)
@@ -463,7 +2393,7 @@ public class PddGoodsApi {
      * @param page 页码，从 1 开始，默认 1 (optional)
      * @param pageSize 每页数量，默认 100，最大 100 (optional)
      * @param sellerNick 拼多多账号，非店铺名称 (optional)
-     * @param sysid 系统 ID：空/默认走拼多多官方；301 云兔打单 (optional)
+     * @param sysid 系统 ID：空/默认走拼多多官方；301 云兔打单；304 拼多多上货（商品类接口） (optional)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -479,6 +2409,2192 @@ public class PddGoodsApi {
 
         okhttp3.Call localVarCall = pddGoodsListGetValidateBeforeCall(appid, sign, timestamp, costTemplateId, goodsName, isOnsale, outerGoodsId, page, pageSize, sellerNick, sysid, _callback);
         Type localVarReturnType = new TypeToken<PddGoodsListGet200Response>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for pddGoodsLogisticsTemplateGet
+     * @param appid 合作伙伴 AppId (required)
+     * @param sign 请求签名，算法见接入指南 (required)
+     * @param timestamp Unix 时间戳（秒） (required)
+     * @param page 页码，默认 1，最高 100 (optional)
+     * @param pageSize 每页数量，默认 20，最多 100 (optional)
+     * @param sellerNick 拼多多账号，非店铺名称 (optional)
+     * @param sysid 系统 ID：空/默认走拼多多官方；301 云兔打单；304 拼多多上货（商品类接口） (optional)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> 业务响应（HTTP 200，以 code 判断成败） </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td>  </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call pddGoodsLogisticsTemplateGetCall(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nullable String page, @jakarta.annotation.Nullable String pageSize, @jakarta.annotation.Nullable String sellerNick, @jakarta.annotation.Nullable String sysid, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/pdd/goods/logistics/template/get";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        if (appid != null) {
+            localVarFormParams.put("appid", appid);
+        }
+
+        if (sign != null) {
+            localVarFormParams.put("sign", sign);
+        }
+
+        if (timestamp != null) {
+            localVarFormParams.put("timestamp", timestamp);
+        }
+
+        if (page != null) {
+            localVarFormParams.put("page", page);
+        }
+
+        if (pageSize != null) {
+            localVarFormParams.put("page_size", pageSize);
+        }
+
+        if (sellerNick != null) {
+            localVarFormParams.put("seller_nick", sellerNick);
+        }
+
+        if (sysid != null) {
+            localVarFormParams.put("sysid", sysid);
+        }
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/x-www-form-urlencoded"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call pddGoodsLogisticsTemplateGetValidateBeforeCall(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nullable String page, @jakarta.annotation.Nullable String pageSize, @jakarta.annotation.Nullable String sellerNick, @jakarta.annotation.Nullable String sysid, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'appid' is set
+        if (appid == null) {
+            throw new ApiException("Missing the required parameter 'appid' when calling pddGoodsLogisticsTemplateGet(Async)");
+        }
+
+        // verify the required parameter 'sign' is set
+        if (sign == null) {
+            throw new ApiException("Missing the required parameter 'sign' when calling pddGoodsLogisticsTemplateGet(Async)");
+        }
+
+        // verify the required parameter 'timestamp' is set
+        if (timestamp == null) {
+            throw new ApiException("Missing the required parameter 'timestamp' when calling pddGoodsLogisticsTemplateGet(Async)");
+        }
+
+        return pddGoodsLogisticsTemplateGetCall(appid, sign, timestamp, page, pageSize, sellerNick, sysid, _callback);
+
+    }
+
+    /**
+     * 商品运费模版接口
+     * 分页获取商家运费模板。  - **sysid 空/默认**：走蜂巢拼多多商品链路 - **sysid&#x3D;304（拼多多上货）**：内部经上游中转接口调用拼多多官方 &#x60;pdd.goods.logistics.template.get&#x60;，data 与默认链路一致（官方响应去掉外层 &#x60;xxx_response&#x60;）；上游成功后才计费  权限标识：&#x60;pdd_goods_logistics_template_get&#x60;。  线上文档：[商品运费模版接口](https://docs.fw199.com/open-platform/pdd-goods-logistics-template-get/)
+     * @param appid 合作伙伴 AppId (required)
+     * @param sign 请求签名，算法见接入指南 (required)
+     * @param timestamp Unix 时间戳（秒） (required)
+     * @param page 页码，默认 1，最高 100 (optional)
+     * @param pageSize 每页数量，默认 20，最多 100 (optional)
+     * @param sellerNick 拼多多账号，非店铺名称 (optional)
+     * @param sysid 系统 ID：空/默认走拼多多官方；301 云兔打单；304 拼多多上货（商品类接口） (optional)
+     * @return PddGoodsLogisticsTemplateGet200Response
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> 业务响应（HTTP 200，以 code 判断成败） </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td>  </td><td>  -  </td></tr>
+     </table>
+     */
+    public PddGoodsLogisticsTemplateGet200Response pddGoodsLogisticsTemplateGet(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nullable String page, @jakarta.annotation.Nullable String pageSize, @jakarta.annotation.Nullable String sellerNick, @jakarta.annotation.Nullable String sysid) throws ApiException {
+        ApiResponse<PddGoodsLogisticsTemplateGet200Response> localVarResp = pddGoodsLogisticsTemplateGetWithHttpInfo(appid, sign, timestamp, page, pageSize, sellerNick, sysid);
+        return localVarResp.getData();
+    }
+
+    /**
+     * 商品运费模版接口
+     * 分页获取商家运费模板。  - **sysid 空/默认**：走蜂巢拼多多商品链路 - **sysid&#x3D;304（拼多多上货）**：内部经上游中转接口调用拼多多官方 &#x60;pdd.goods.logistics.template.get&#x60;，data 与默认链路一致（官方响应去掉外层 &#x60;xxx_response&#x60;）；上游成功后才计费  权限标识：&#x60;pdd_goods_logistics_template_get&#x60;。  线上文档：[商品运费模版接口](https://docs.fw199.com/open-platform/pdd-goods-logistics-template-get/)
+     * @param appid 合作伙伴 AppId (required)
+     * @param sign 请求签名，算法见接入指南 (required)
+     * @param timestamp Unix 时间戳（秒） (required)
+     * @param page 页码，默认 1，最高 100 (optional)
+     * @param pageSize 每页数量，默认 20，最多 100 (optional)
+     * @param sellerNick 拼多多账号，非店铺名称 (optional)
+     * @param sysid 系统 ID：空/默认走拼多多官方；301 云兔打单；304 拼多多上货（商品类接口） (optional)
+     * @return ApiResponse&lt;PddGoodsLogisticsTemplateGet200Response&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> 业务响应（HTTP 200，以 code 判断成败） </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td>  </td><td>  -  </td></tr>
+     </table>
+     */
+    public ApiResponse<PddGoodsLogisticsTemplateGet200Response> pddGoodsLogisticsTemplateGetWithHttpInfo(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nullable String page, @jakarta.annotation.Nullable String pageSize, @jakarta.annotation.Nullable String sellerNick, @jakarta.annotation.Nullable String sysid) throws ApiException {
+        okhttp3.Call localVarCall = pddGoodsLogisticsTemplateGetValidateBeforeCall(appid, sign, timestamp, page, pageSize, sellerNick, sysid, null);
+        Type localVarReturnType = new TypeToken<PddGoodsLogisticsTemplateGet200Response>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * 商品运费模版接口 (asynchronously)
+     * 分页获取商家运费模板。  - **sysid 空/默认**：走蜂巢拼多多商品链路 - **sysid&#x3D;304（拼多多上货）**：内部经上游中转接口调用拼多多官方 &#x60;pdd.goods.logistics.template.get&#x60;，data 与默认链路一致（官方响应去掉外层 &#x60;xxx_response&#x60;）；上游成功后才计费  权限标识：&#x60;pdd_goods_logistics_template_get&#x60;。  线上文档：[商品运费模版接口](https://docs.fw199.com/open-platform/pdd-goods-logistics-template-get/)
+     * @param appid 合作伙伴 AppId (required)
+     * @param sign 请求签名，算法见接入指南 (required)
+     * @param timestamp Unix 时间戳（秒） (required)
+     * @param page 页码，默认 1，最高 100 (optional)
+     * @param pageSize 每页数量，默认 20，最多 100 (optional)
+     * @param sellerNick 拼多多账号，非店铺名称 (optional)
+     * @param sysid 系统 ID：空/默认走拼多多官方；301 云兔打单；304 拼多多上货（商品类接口） (optional)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> 业务响应（HTTP 200，以 code 判断成败） </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td>  </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call pddGoodsLogisticsTemplateGetAsync(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nullable String page, @jakarta.annotation.Nullable String pageSize, @jakarta.annotation.Nullable String sellerNick, @jakarta.annotation.Nullable String sysid, final ApiCallback<PddGoodsLogisticsTemplateGet200Response> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = pddGoodsLogisticsTemplateGetValidateBeforeCall(appid, sign, timestamp, page, pageSize, sellerNick, sysid, _callback);
+        Type localVarReturnType = new TypeToken<PddGoodsLogisticsTemplateGet200Response>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for pddGoodsMaterialCreate
+     * @param appid 合作伙伴 AppId (required)
+     * @param sign 请求签名，算法见接入指南 (required)
+     * @param timestamp Unix 时间戳（秒） (required)
+     * @param content 素材内容（一般为图片链接） (required)
+     * @param fileId 图片空间文件 ID（图片上传到图片空间返回） (optional)
+     * @param goodsId 商品 ID (optional)
+     * @param materialType 素材类型：1 白底图，3 长图 (optional)
+     * @param sellerNick 拼多多账号，非店铺名称 (optional)
+     * @param sysid 系统 ID：空/默认走拼多多官方；301 云兔打单；304 拼多多上货（商品类接口） (optional)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> 业务响应（HTTP 200，以 code 判断成败） </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td>  </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call pddGoodsMaterialCreateCall(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nonnull String content, @jakarta.annotation.Nullable String fileId, @jakarta.annotation.Nullable String goodsId, @jakarta.annotation.Nullable String materialType, @jakarta.annotation.Nullable String sellerNick, @jakarta.annotation.Nullable String sysid, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/pdd/goods/material/create";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        if (appid != null) {
+            localVarFormParams.put("appid", appid);
+        }
+
+        if (sign != null) {
+            localVarFormParams.put("sign", sign);
+        }
+
+        if (timestamp != null) {
+            localVarFormParams.put("timestamp", timestamp);
+        }
+
+        if (content != null) {
+            localVarFormParams.put("content", content);
+        }
+
+        if (fileId != null) {
+            localVarFormParams.put("file_id", fileId);
+        }
+
+        if (goodsId != null) {
+            localVarFormParams.put("goods_id", goodsId);
+        }
+
+        if (materialType != null) {
+            localVarFormParams.put("material_type", materialType);
+        }
+
+        if (sellerNick != null) {
+            localVarFormParams.put("seller_nick", sellerNick);
+        }
+
+        if (sysid != null) {
+            localVarFormParams.put("sysid", sysid);
+        }
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/x-www-form-urlencoded"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call pddGoodsMaterialCreateValidateBeforeCall(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nonnull String content, @jakarta.annotation.Nullable String fileId, @jakarta.annotation.Nullable String goodsId, @jakarta.annotation.Nullable String materialType, @jakarta.annotation.Nullable String sellerNick, @jakarta.annotation.Nullable String sysid, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'appid' is set
+        if (appid == null) {
+            throw new ApiException("Missing the required parameter 'appid' when calling pddGoodsMaterialCreate(Async)");
+        }
+
+        // verify the required parameter 'sign' is set
+        if (sign == null) {
+            throw new ApiException("Missing the required parameter 'sign' when calling pddGoodsMaterialCreate(Async)");
+        }
+
+        // verify the required parameter 'timestamp' is set
+        if (timestamp == null) {
+            throw new ApiException("Missing the required parameter 'timestamp' when calling pddGoodsMaterialCreate(Async)");
+        }
+
+        // verify the required parameter 'content' is set
+        if (content == null) {
+            throw new ApiException("Missing the required parameter 'content' when calling pddGoodsMaterialCreate(Async)");
+        }
+
+        return pddGoodsMaterialCreateCall(appid, sign, timestamp, content, fileId, goodsId, materialType, sellerNick, sysid, _callback);
+
+    }
+
+    /**
+     * 商品素材创建接口
+     * 为商品创建白底图/长图素材（file_id 来自图片上传到图片空间）。  - **sysid 空/默认**：走蜂巢拼多多商品链路 - **sysid&#x3D;304（拼多多上货）**：内部经上游中转接口调用拼多多官方 &#x60;pdd.goods.material.create&#x60;，data 与默认链路一致（官方响应去掉外层 &#x60;xxx_response&#x60;）；上游成功后才计费  权限标识：&#x60;pdd_goods_material_create&#x60;。  线上文档：[商品素材创建接口](https://docs.fw199.com/open-platform/pdd-goods-material-create/)
+     * @param appid 合作伙伴 AppId (required)
+     * @param sign 请求签名，算法见接入指南 (required)
+     * @param timestamp Unix 时间戳（秒） (required)
+     * @param content 素材内容（一般为图片链接） (required)
+     * @param fileId 图片空间文件 ID（图片上传到图片空间返回） (optional)
+     * @param goodsId 商品 ID (optional)
+     * @param materialType 素材类型：1 白底图，3 长图 (optional)
+     * @param sellerNick 拼多多账号，非店铺名称 (optional)
+     * @param sysid 系统 ID：空/默认走拼多多官方；301 云兔打单；304 拼多多上货（商品类接口） (optional)
+     * @return PddGoodsMaterialCreate200Response
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> 业务响应（HTTP 200，以 code 判断成败） </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td>  </td><td>  -  </td></tr>
+     </table>
+     */
+    public PddGoodsMaterialCreate200Response pddGoodsMaterialCreate(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nonnull String content, @jakarta.annotation.Nullable String fileId, @jakarta.annotation.Nullable String goodsId, @jakarta.annotation.Nullable String materialType, @jakarta.annotation.Nullable String sellerNick, @jakarta.annotation.Nullable String sysid) throws ApiException {
+        ApiResponse<PddGoodsMaterialCreate200Response> localVarResp = pddGoodsMaterialCreateWithHttpInfo(appid, sign, timestamp, content, fileId, goodsId, materialType, sellerNick, sysid);
+        return localVarResp.getData();
+    }
+
+    /**
+     * 商品素材创建接口
+     * 为商品创建白底图/长图素材（file_id 来自图片上传到图片空间）。  - **sysid 空/默认**：走蜂巢拼多多商品链路 - **sysid&#x3D;304（拼多多上货）**：内部经上游中转接口调用拼多多官方 &#x60;pdd.goods.material.create&#x60;，data 与默认链路一致（官方响应去掉外层 &#x60;xxx_response&#x60;）；上游成功后才计费  权限标识：&#x60;pdd_goods_material_create&#x60;。  线上文档：[商品素材创建接口](https://docs.fw199.com/open-platform/pdd-goods-material-create/)
+     * @param appid 合作伙伴 AppId (required)
+     * @param sign 请求签名，算法见接入指南 (required)
+     * @param timestamp Unix 时间戳（秒） (required)
+     * @param content 素材内容（一般为图片链接） (required)
+     * @param fileId 图片空间文件 ID（图片上传到图片空间返回） (optional)
+     * @param goodsId 商品 ID (optional)
+     * @param materialType 素材类型：1 白底图，3 长图 (optional)
+     * @param sellerNick 拼多多账号，非店铺名称 (optional)
+     * @param sysid 系统 ID：空/默认走拼多多官方；301 云兔打单；304 拼多多上货（商品类接口） (optional)
+     * @return ApiResponse&lt;PddGoodsMaterialCreate200Response&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> 业务响应（HTTP 200，以 code 判断成败） </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td>  </td><td>  -  </td></tr>
+     </table>
+     */
+    public ApiResponse<PddGoodsMaterialCreate200Response> pddGoodsMaterialCreateWithHttpInfo(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nonnull String content, @jakarta.annotation.Nullable String fileId, @jakarta.annotation.Nullable String goodsId, @jakarta.annotation.Nullable String materialType, @jakarta.annotation.Nullable String sellerNick, @jakarta.annotation.Nullable String sysid) throws ApiException {
+        okhttp3.Call localVarCall = pddGoodsMaterialCreateValidateBeforeCall(appid, sign, timestamp, content, fileId, goodsId, materialType, sellerNick, sysid, null);
+        Type localVarReturnType = new TypeToken<PddGoodsMaterialCreate200Response>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * 商品素材创建接口 (asynchronously)
+     * 为商品创建白底图/长图素材（file_id 来自图片上传到图片空间）。  - **sysid 空/默认**：走蜂巢拼多多商品链路 - **sysid&#x3D;304（拼多多上货）**：内部经上游中转接口调用拼多多官方 &#x60;pdd.goods.material.create&#x60;，data 与默认链路一致（官方响应去掉外层 &#x60;xxx_response&#x60;）；上游成功后才计费  权限标识：&#x60;pdd_goods_material_create&#x60;。  线上文档：[商品素材创建接口](https://docs.fw199.com/open-platform/pdd-goods-material-create/)
+     * @param appid 合作伙伴 AppId (required)
+     * @param sign 请求签名，算法见接入指南 (required)
+     * @param timestamp Unix 时间戳（秒） (required)
+     * @param content 素材内容（一般为图片链接） (required)
+     * @param fileId 图片空间文件 ID（图片上传到图片空间返回） (optional)
+     * @param goodsId 商品 ID (optional)
+     * @param materialType 素材类型：1 白底图，3 长图 (optional)
+     * @param sellerNick 拼多多账号，非店铺名称 (optional)
+     * @param sysid 系统 ID：空/默认走拼多多官方；301 云兔打单；304 拼多多上货（商品类接口） (optional)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> 业务响应（HTTP 200，以 code 判断成败） </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td>  </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call pddGoodsMaterialCreateAsync(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nonnull String content, @jakarta.annotation.Nullable String fileId, @jakarta.annotation.Nullable String goodsId, @jakarta.annotation.Nullable String materialType, @jakarta.annotation.Nullable String sellerNick, @jakarta.annotation.Nullable String sysid, final ApiCallback<PddGoodsMaterialCreate200Response> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = pddGoodsMaterialCreateValidateBeforeCall(appid, sign, timestamp, content, fileId, goodsId, materialType, sellerNick, sysid, _callback);
+        Type localVarReturnType = new TypeToken<PddGoodsMaterialCreate200Response>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for pddGoodsOuterCatMappingBatchGet
+     * @param appid 合作伙伴 AppId (required)
+     * @param sign 请求签名，算法见接入指南 (required)
+     * @param timestamp Unix 时间戳（秒） (required)
+     * @param requestData JSON 数组，100 个以内：[{object_id, outer_cat_id, outer_cat_name, outer_goods_name}]，object_id 原样返回 (optional)
+     * @param sellerNick 拼多多账号，非店铺名称 (optional)
+     * @param sysid 系统 ID：空/默认走拼多多官方；301 云兔打单；304 拼多多上货（商品类接口） (optional)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> 业务响应（HTTP 200，以 code 判断成败） </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td>  </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call pddGoodsOuterCatMappingBatchGetCall(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nullable String requestData, @jakarta.annotation.Nullable String sellerNick, @jakarta.annotation.Nullable String sysid, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/pdd/goods/outer/cat/mapping/batchget";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        if (appid != null) {
+            localVarFormParams.put("appid", appid);
+        }
+
+        if (sign != null) {
+            localVarFormParams.put("sign", sign);
+        }
+
+        if (timestamp != null) {
+            localVarFormParams.put("timestamp", timestamp);
+        }
+
+        if (requestData != null) {
+            localVarFormParams.put("request_data", requestData);
+        }
+
+        if (sellerNick != null) {
+            localVarFormParams.put("seller_nick", sellerNick);
+        }
+
+        if (sysid != null) {
+            localVarFormParams.put("sysid", sysid);
+        }
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/x-www-form-urlencoded"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call pddGoodsOuterCatMappingBatchGetValidateBeforeCall(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nullable String requestData, @jakarta.annotation.Nullable String sellerNick, @jakarta.annotation.Nullable String sysid, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'appid' is set
+        if (appid == null) {
+            throw new ApiException("Missing the required parameter 'appid' when calling pddGoodsOuterCatMappingBatchGet(Async)");
+        }
+
+        // verify the required parameter 'sign' is set
+        if (sign == null) {
+            throw new ApiException("Missing the required parameter 'sign' when calling pddGoodsOuterCatMappingBatchGet(Async)");
+        }
+
+        // verify the required parameter 'timestamp' is set
+        if (timestamp == null) {
+            throw new ApiException("Missing the required parameter 'timestamp' when calling pddGoodsOuterCatMappingBatchGet(Async)");
+        }
+
+        return pddGoodsOuterCatMappingBatchGetCall(appid, sign, timestamp, requestData, sellerNick, sysid, _callback);
+
+    }
+
+    /**
+     * 类目预测接口
+     * 按外部类目/商品名批量预测拼多多类目（100 个以内），sysid&#x3D;304 时逐条调用官方接口。  - **sysid 空/默认**：走蜂巢拼多多商品链路 - **sysid&#x3D;304（拼多多上货）**：内部经上游中转接口调用拼多多官方 &#x60;pdd.goods.outer.cat.mapping.get&#x60;，data 与默认链路一致（官方响应去掉外层 &#x60;xxx_response&#x60;）；上游成功后才计费  权限标识：&#x60;pdd_goods_outer_cat_mapping_get&#x60;。  线上文档：[类目预测接口](https://docs.fw199.com/open-platform/pdd-goods-outercat-mapping-get/)
+     * @param appid 合作伙伴 AppId (required)
+     * @param sign 请求签名，算法见接入指南 (required)
+     * @param timestamp Unix 时间戳（秒） (required)
+     * @param requestData JSON 数组，100 个以内：[{object_id, outer_cat_id, outer_cat_name, outer_goods_name}]，object_id 原样返回 (optional)
+     * @param sellerNick 拼多多账号，非店铺名称 (optional)
+     * @param sysid 系统 ID：空/默认走拼多多官方；301 云兔打单；304 拼多多上货（商品类接口） (optional)
+     * @return PddGoodsOuterCatMappingBatchGet200Response
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> 业务响应（HTTP 200，以 code 判断成败） </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td>  </td><td>  -  </td></tr>
+     </table>
+     */
+    public PddGoodsOuterCatMappingBatchGet200Response pddGoodsOuterCatMappingBatchGet(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nullable String requestData, @jakarta.annotation.Nullable String sellerNick, @jakarta.annotation.Nullable String sysid) throws ApiException {
+        ApiResponse<PddGoodsOuterCatMappingBatchGet200Response> localVarResp = pddGoodsOuterCatMappingBatchGetWithHttpInfo(appid, sign, timestamp, requestData, sellerNick, sysid);
+        return localVarResp.getData();
+    }
+
+    /**
+     * 类目预测接口
+     * 按外部类目/商品名批量预测拼多多类目（100 个以内），sysid&#x3D;304 时逐条调用官方接口。  - **sysid 空/默认**：走蜂巢拼多多商品链路 - **sysid&#x3D;304（拼多多上货）**：内部经上游中转接口调用拼多多官方 &#x60;pdd.goods.outer.cat.mapping.get&#x60;，data 与默认链路一致（官方响应去掉外层 &#x60;xxx_response&#x60;）；上游成功后才计费  权限标识：&#x60;pdd_goods_outer_cat_mapping_get&#x60;。  线上文档：[类目预测接口](https://docs.fw199.com/open-platform/pdd-goods-outercat-mapping-get/)
+     * @param appid 合作伙伴 AppId (required)
+     * @param sign 请求签名，算法见接入指南 (required)
+     * @param timestamp Unix 时间戳（秒） (required)
+     * @param requestData JSON 数组，100 个以内：[{object_id, outer_cat_id, outer_cat_name, outer_goods_name}]，object_id 原样返回 (optional)
+     * @param sellerNick 拼多多账号，非店铺名称 (optional)
+     * @param sysid 系统 ID：空/默认走拼多多官方；301 云兔打单；304 拼多多上货（商品类接口） (optional)
+     * @return ApiResponse&lt;PddGoodsOuterCatMappingBatchGet200Response&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> 业务响应（HTTP 200，以 code 判断成败） </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td>  </td><td>  -  </td></tr>
+     </table>
+     */
+    public ApiResponse<PddGoodsOuterCatMappingBatchGet200Response> pddGoodsOuterCatMappingBatchGetWithHttpInfo(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nullable String requestData, @jakarta.annotation.Nullable String sellerNick, @jakarta.annotation.Nullable String sysid) throws ApiException {
+        okhttp3.Call localVarCall = pddGoodsOuterCatMappingBatchGetValidateBeforeCall(appid, sign, timestamp, requestData, sellerNick, sysid, null);
+        Type localVarReturnType = new TypeToken<PddGoodsOuterCatMappingBatchGet200Response>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * 类目预测接口 (asynchronously)
+     * 按外部类目/商品名批量预测拼多多类目（100 个以内），sysid&#x3D;304 时逐条调用官方接口。  - **sysid 空/默认**：走蜂巢拼多多商品链路 - **sysid&#x3D;304（拼多多上货）**：内部经上游中转接口调用拼多多官方 &#x60;pdd.goods.outer.cat.mapping.get&#x60;，data 与默认链路一致（官方响应去掉外层 &#x60;xxx_response&#x60;）；上游成功后才计费  权限标识：&#x60;pdd_goods_outer_cat_mapping_get&#x60;。  线上文档：[类目预测接口](https://docs.fw199.com/open-platform/pdd-goods-outercat-mapping-get/)
+     * @param appid 合作伙伴 AppId (required)
+     * @param sign 请求签名，算法见接入指南 (required)
+     * @param timestamp Unix 时间戳（秒） (required)
+     * @param requestData JSON 数组，100 个以内：[{object_id, outer_cat_id, outer_cat_name, outer_goods_name}]，object_id 原样返回 (optional)
+     * @param sellerNick 拼多多账号，非店铺名称 (optional)
+     * @param sysid 系统 ID：空/默认走拼多多官方；301 云兔打单；304 拼多多上货（商品类接口） (optional)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> 业务响应（HTTP 200，以 code 判断成败） </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td>  </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call pddGoodsOuterCatMappingBatchGetAsync(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nullable String requestData, @jakarta.annotation.Nullable String sellerNick, @jakarta.annotation.Nullable String sysid, final ApiCallback<PddGoodsOuterCatMappingBatchGet200Response> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = pddGoodsOuterCatMappingBatchGetValidateBeforeCall(appid, sign, timestamp, requestData, sellerNick, sysid, _callback);
+        Type localVarReturnType = new TypeToken<PddGoodsOuterCatMappingBatchGet200Response>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for pddGoodsQuantityUpdate
+     * @param appid 合作伙伴 AppId (required)
+     * @param sign 请求签名，算法见接入指南 (required)
+     * @param timestamp Unix 时间戳（秒） (required)
+     * @param quantity 库存修改值：全量更新时 &gt;&#x3D;0；增量更新时为整数 (required)
+     * @param goodsId 商品 ID (optional)
+     * @param outerId sku 商家编码（sku_id 未填时使用） (optional)
+     * @param sellerNick 拼多多账号，非店铺名称 (optional)
+     * @param skuId sku_id 与 outer_id 必填一个，优先 sku_id (optional)
+     * @param sysid 系统 ID：空/默认走拼多多官方；301 云兔打单；304 拼多多上货（商品类接口） (optional)
+     * @param updateType 库存更新方式：1 全量（默认），2 增量 (optional)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> 业务响应（HTTP 200，以 code 判断成败） </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td>  </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call pddGoodsQuantityUpdateCall(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nonnull String quantity, @jakarta.annotation.Nullable String goodsId, @jakarta.annotation.Nullable String outerId, @jakarta.annotation.Nullable String sellerNick, @jakarta.annotation.Nullable String skuId, @jakarta.annotation.Nullable String sysid, @jakarta.annotation.Nullable String updateType, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/pdd/goods/quantity/update";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        if (appid != null) {
+            localVarFormParams.put("appid", appid);
+        }
+
+        if (sign != null) {
+            localVarFormParams.put("sign", sign);
+        }
+
+        if (timestamp != null) {
+            localVarFormParams.put("timestamp", timestamp);
+        }
+
+        if (goodsId != null) {
+            localVarFormParams.put("goods_id", goodsId);
+        }
+
+        if (outerId != null) {
+            localVarFormParams.put("outer_id", outerId);
+        }
+
+        if (quantity != null) {
+            localVarFormParams.put("quantity", quantity);
+        }
+
+        if (sellerNick != null) {
+            localVarFormParams.put("seller_nick", sellerNick);
+        }
+
+        if (skuId != null) {
+            localVarFormParams.put("sku_id", skuId);
+        }
+
+        if (sysid != null) {
+            localVarFormParams.put("sysid", sysid);
+        }
+
+        if (updateType != null) {
+            localVarFormParams.put("update_type", updateType);
+        }
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/x-www-form-urlencoded"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call pddGoodsQuantityUpdateValidateBeforeCall(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nonnull String quantity, @jakarta.annotation.Nullable String goodsId, @jakarta.annotation.Nullable String outerId, @jakarta.annotation.Nullable String sellerNick, @jakarta.annotation.Nullable String skuId, @jakarta.annotation.Nullable String sysid, @jakarta.annotation.Nullable String updateType, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'appid' is set
+        if (appid == null) {
+            throw new ApiException("Missing the required parameter 'appid' when calling pddGoodsQuantityUpdate(Async)");
+        }
+
+        // verify the required parameter 'sign' is set
+        if (sign == null) {
+            throw new ApiException("Missing the required parameter 'sign' when calling pddGoodsQuantityUpdate(Async)");
+        }
+
+        // verify the required parameter 'timestamp' is set
+        if (timestamp == null) {
+            throw new ApiException("Missing the required parameter 'timestamp' when calling pddGoodsQuantityUpdate(Async)");
+        }
+
+        // verify the required parameter 'quantity' is set
+        if (quantity == null) {
+            throw new ApiException("Missing the required parameter 'quantity' when calling pddGoodsQuantityUpdate(Async)");
+        }
+
+        return pddGoodsQuantityUpdateCall(appid, sign, timestamp, quantity, goodsId, outerId, sellerNick, skuId, sysid, updateType, _callback);
+
+    }
+
+    /**
+     * 修改库存
+     * 按 sku_id 或 outer_id 全量/增量修改库存。  - **sysid 空/默认**：走蜂巢拼多多商品链路 - **sysid&#x3D;304（拼多多上货）**：内部经上游中转接口调用拼多多官方 &#x60;pdd.goods.quantity.update&#x60;，data 与默认链路一致（官方响应去掉外层 &#x60;xxx_response&#x60;）；上游成功后才计费  权限标识：&#x60;pdd_goods_quantity_update&#x60;。  线上文档：[修改库存](https://docs.fw199.com/open-platform/pdd-quantity-update/)
+     * @param appid 合作伙伴 AppId (required)
+     * @param sign 请求签名，算法见接入指南 (required)
+     * @param timestamp Unix 时间戳（秒） (required)
+     * @param quantity 库存修改值：全量更新时 &gt;&#x3D;0；增量更新时为整数 (required)
+     * @param goodsId 商品 ID (optional)
+     * @param outerId sku 商家编码（sku_id 未填时使用） (optional)
+     * @param sellerNick 拼多多账号，非店铺名称 (optional)
+     * @param skuId sku_id 与 outer_id 必填一个，优先 sku_id (optional)
+     * @param sysid 系统 ID：空/默认走拼多多官方；301 云兔打单；304 拼多多上货（商品类接口） (optional)
+     * @param updateType 库存更新方式：1 全量（默认），2 增量 (optional)
+     * @return PddGoodsQuantityUpdate200Response
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> 业务响应（HTTP 200，以 code 判断成败） </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td>  </td><td>  -  </td></tr>
+     </table>
+     */
+    public PddGoodsQuantityUpdate200Response pddGoodsQuantityUpdate(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nonnull String quantity, @jakarta.annotation.Nullable String goodsId, @jakarta.annotation.Nullable String outerId, @jakarta.annotation.Nullable String sellerNick, @jakarta.annotation.Nullable String skuId, @jakarta.annotation.Nullable String sysid, @jakarta.annotation.Nullable String updateType) throws ApiException {
+        ApiResponse<PddGoodsQuantityUpdate200Response> localVarResp = pddGoodsQuantityUpdateWithHttpInfo(appid, sign, timestamp, quantity, goodsId, outerId, sellerNick, skuId, sysid, updateType);
+        return localVarResp.getData();
+    }
+
+    /**
+     * 修改库存
+     * 按 sku_id 或 outer_id 全量/增量修改库存。  - **sysid 空/默认**：走蜂巢拼多多商品链路 - **sysid&#x3D;304（拼多多上货）**：内部经上游中转接口调用拼多多官方 &#x60;pdd.goods.quantity.update&#x60;，data 与默认链路一致（官方响应去掉外层 &#x60;xxx_response&#x60;）；上游成功后才计费  权限标识：&#x60;pdd_goods_quantity_update&#x60;。  线上文档：[修改库存](https://docs.fw199.com/open-platform/pdd-quantity-update/)
+     * @param appid 合作伙伴 AppId (required)
+     * @param sign 请求签名，算法见接入指南 (required)
+     * @param timestamp Unix 时间戳（秒） (required)
+     * @param quantity 库存修改值：全量更新时 &gt;&#x3D;0；增量更新时为整数 (required)
+     * @param goodsId 商品 ID (optional)
+     * @param outerId sku 商家编码（sku_id 未填时使用） (optional)
+     * @param sellerNick 拼多多账号，非店铺名称 (optional)
+     * @param skuId sku_id 与 outer_id 必填一个，优先 sku_id (optional)
+     * @param sysid 系统 ID：空/默认走拼多多官方；301 云兔打单；304 拼多多上货（商品类接口） (optional)
+     * @param updateType 库存更新方式：1 全量（默认），2 增量 (optional)
+     * @return ApiResponse&lt;PddGoodsQuantityUpdate200Response&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> 业务响应（HTTP 200，以 code 判断成败） </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td>  </td><td>  -  </td></tr>
+     </table>
+     */
+    public ApiResponse<PddGoodsQuantityUpdate200Response> pddGoodsQuantityUpdateWithHttpInfo(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nonnull String quantity, @jakarta.annotation.Nullable String goodsId, @jakarta.annotation.Nullable String outerId, @jakarta.annotation.Nullable String sellerNick, @jakarta.annotation.Nullable String skuId, @jakarta.annotation.Nullable String sysid, @jakarta.annotation.Nullable String updateType) throws ApiException {
+        okhttp3.Call localVarCall = pddGoodsQuantityUpdateValidateBeforeCall(appid, sign, timestamp, quantity, goodsId, outerId, sellerNick, skuId, sysid, updateType, null);
+        Type localVarReturnType = new TypeToken<PddGoodsQuantityUpdate200Response>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * 修改库存 (asynchronously)
+     * 按 sku_id 或 outer_id 全量/增量修改库存。  - **sysid 空/默认**：走蜂巢拼多多商品链路 - **sysid&#x3D;304（拼多多上货）**：内部经上游中转接口调用拼多多官方 &#x60;pdd.goods.quantity.update&#x60;，data 与默认链路一致（官方响应去掉外层 &#x60;xxx_response&#x60;）；上游成功后才计费  权限标识：&#x60;pdd_goods_quantity_update&#x60;。  线上文档：[修改库存](https://docs.fw199.com/open-platform/pdd-quantity-update/)
+     * @param appid 合作伙伴 AppId (required)
+     * @param sign 请求签名，算法见接入指南 (required)
+     * @param timestamp Unix 时间戳（秒） (required)
+     * @param quantity 库存修改值：全量更新时 &gt;&#x3D;0；增量更新时为整数 (required)
+     * @param goodsId 商品 ID (optional)
+     * @param outerId sku 商家编码（sku_id 未填时使用） (optional)
+     * @param sellerNick 拼多多账号，非店铺名称 (optional)
+     * @param skuId sku_id 与 outer_id 必填一个，优先 sku_id (optional)
+     * @param sysid 系统 ID：空/默认走拼多多官方；301 云兔打单；304 拼多多上货（商品类接口） (optional)
+     * @param updateType 库存更新方式：1 全量（默认），2 增量 (optional)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> 业务响应（HTTP 200，以 code 判断成败） </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td>  </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call pddGoodsQuantityUpdateAsync(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nonnull String quantity, @jakarta.annotation.Nullable String goodsId, @jakarta.annotation.Nullable String outerId, @jakarta.annotation.Nullable String sellerNick, @jakarta.annotation.Nullable String skuId, @jakarta.annotation.Nullable String sysid, @jakarta.annotation.Nullable String updateType, final ApiCallback<PddGoodsQuantityUpdate200Response> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = pddGoodsQuantityUpdateValidateBeforeCall(appid, sign, timestamp, quantity, goodsId, outerId, sellerNick, skuId, sysid, updateType, _callback);
+        Type localVarReturnType = new TypeToken<PddGoodsQuantityUpdate200Response>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for pddGoodsSaleStatusSet
+     * @param appid 合作伙伴 AppId (required)
+     * @param sign 请求签名，算法见接入指南 (required)
+     * @param timestamp Unix 时间戳（秒） (required)
+     * @param goodsId 商品 ID (optional)
+     * @param isOnsale 上下架状态：1 上架，0 下架 (optional)
+     * @param sellerNick 拼多多账号，非店铺名称 (optional)
+     * @param sysid 系统 ID：空/默认走拼多多官方；301 云兔打单；304 拼多多上货（商品类接口） (optional)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> 业务响应（HTTP 200，以 code 判断成败） </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td>  </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call pddGoodsSaleStatusSetCall(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nullable String goodsId, @jakarta.annotation.Nullable String isOnsale, @jakarta.annotation.Nullable String sellerNick, @jakarta.annotation.Nullable String sysid, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/pdd/goods/sale/status/set";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        if (appid != null) {
+            localVarFormParams.put("appid", appid);
+        }
+
+        if (sign != null) {
+            localVarFormParams.put("sign", sign);
+        }
+
+        if (timestamp != null) {
+            localVarFormParams.put("timestamp", timestamp);
+        }
+
+        if (goodsId != null) {
+            localVarFormParams.put("goods_id", goodsId);
+        }
+
+        if (isOnsale != null) {
+            localVarFormParams.put("is_onsale", isOnsale);
+        }
+
+        if (sellerNick != null) {
+            localVarFormParams.put("seller_nick", sellerNick);
+        }
+
+        if (sysid != null) {
+            localVarFormParams.put("sysid", sysid);
+        }
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/x-www-form-urlencoded"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call pddGoodsSaleStatusSetValidateBeforeCall(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nullable String goodsId, @jakarta.annotation.Nullable String isOnsale, @jakarta.annotation.Nullable String sellerNick, @jakarta.annotation.Nullable String sysid, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'appid' is set
+        if (appid == null) {
+            throw new ApiException("Missing the required parameter 'appid' when calling pddGoodsSaleStatusSet(Async)");
+        }
+
+        // verify the required parameter 'sign' is set
+        if (sign == null) {
+            throw new ApiException("Missing the required parameter 'sign' when calling pddGoodsSaleStatusSet(Async)");
+        }
+
+        // verify the required parameter 'timestamp' is set
+        if (timestamp == null) {
+            throw new ApiException("Missing the required parameter 'timestamp' when calling pddGoodsSaleStatusSet(Async)");
+        }
+
+        return pddGoodsSaleStatusSetCall(appid, sign, timestamp, goodsId, isOnsale, sellerNick, sysid, _callback);
+
+    }
+
+    /**
+     * 商品上架状态设置
+     * 设置商品上下架。  - **sysid 空/默认**：走蜂巢拼多多商品链路 - **sysid&#x3D;304（拼多多上货）**：内部经上游中转接口调用拼多多官方 &#x60;pdd.goods.sale.status.set&#x60;，data 与默认链路一致（官方响应去掉外层 &#x60;xxx_response&#x60;）；上游成功后才计费  权限标识：&#x60;pdd_goods_sale_status_set&#x60;。  线上文档：[商品上架状态设置](https://docs.fw199.com/open-platform/pdd-goods-sale-status-set/)
+     * @param appid 合作伙伴 AppId (required)
+     * @param sign 请求签名，算法见接入指南 (required)
+     * @param timestamp Unix 时间戳（秒） (required)
+     * @param goodsId 商品 ID (optional)
+     * @param isOnsale 上下架状态：1 上架，0 下架 (optional)
+     * @param sellerNick 拼多多账号，非店铺名称 (optional)
+     * @param sysid 系统 ID：空/默认走拼多多官方；301 云兔打单；304 拼多多上货（商品类接口） (optional)
+     * @return PddGoodsSaleStatusSet200Response
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> 业务响应（HTTP 200，以 code 判断成败） </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td>  </td><td>  -  </td></tr>
+     </table>
+     */
+    public PddGoodsSaleStatusSet200Response pddGoodsSaleStatusSet(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nullable String goodsId, @jakarta.annotation.Nullable String isOnsale, @jakarta.annotation.Nullable String sellerNick, @jakarta.annotation.Nullable String sysid) throws ApiException {
+        ApiResponse<PddGoodsSaleStatusSet200Response> localVarResp = pddGoodsSaleStatusSetWithHttpInfo(appid, sign, timestamp, goodsId, isOnsale, sellerNick, sysid);
+        return localVarResp.getData();
+    }
+
+    /**
+     * 商品上架状态设置
+     * 设置商品上下架。  - **sysid 空/默认**：走蜂巢拼多多商品链路 - **sysid&#x3D;304（拼多多上货）**：内部经上游中转接口调用拼多多官方 &#x60;pdd.goods.sale.status.set&#x60;，data 与默认链路一致（官方响应去掉外层 &#x60;xxx_response&#x60;）；上游成功后才计费  权限标识：&#x60;pdd_goods_sale_status_set&#x60;。  线上文档：[商品上架状态设置](https://docs.fw199.com/open-platform/pdd-goods-sale-status-set/)
+     * @param appid 合作伙伴 AppId (required)
+     * @param sign 请求签名，算法见接入指南 (required)
+     * @param timestamp Unix 时间戳（秒） (required)
+     * @param goodsId 商品 ID (optional)
+     * @param isOnsale 上下架状态：1 上架，0 下架 (optional)
+     * @param sellerNick 拼多多账号，非店铺名称 (optional)
+     * @param sysid 系统 ID：空/默认走拼多多官方；301 云兔打单；304 拼多多上货（商品类接口） (optional)
+     * @return ApiResponse&lt;PddGoodsSaleStatusSet200Response&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> 业务响应（HTTP 200，以 code 判断成败） </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td>  </td><td>  -  </td></tr>
+     </table>
+     */
+    public ApiResponse<PddGoodsSaleStatusSet200Response> pddGoodsSaleStatusSetWithHttpInfo(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nullable String goodsId, @jakarta.annotation.Nullable String isOnsale, @jakarta.annotation.Nullable String sellerNick, @jakarta.annotation.Nullable String sysid) throws ApiException {
+        okhttp3.Call localVarCall = pddGoodsSaleStatusSetValidateBeforeCall(appid, sign, timestamp, goodsId, isOnsale, sellerNick, sysid, null);
+        Type localVarReturnType = new TypeToken<PddGoodsSaleStatusSet200Response>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * 商品上架状态设置 (asynchronously)
+     * 设置商品上下架。  - **sysid 空/默认**：走蜂巢拼多多商品链路 - **sysid&#x3D;304（拼多多上货）**：内部经上游中转接口调用拼多多官方 &#x60;pdd.goods.sale.status.set&#x60;，data 与默认链路一致（官方响应去掉外层 &#x60;xxx_response&#x60;）；上游成功后才计费  权限标识：&#x60;pdd_goods_sale_status_set&#x60;。  线上文档：[商品上架状态设置](https://docs.fw199.com/open-platform/pdd-goods-sale-status-set/)
+     * @param appid 合作伙伴 AppId (required)
+     * @param sign 请求签名，算法见接入指南 (required)
+     * @param timestamp Unix 时间戳（秒） (required)
+     * @param goodsId 商品 ID (optional)
+     * @param isOnsale 上下架状态：1 上架，0 下架 (optional)
+     * @param sellerNick 拼多多账号，非店铺名称 (optional)
+     * @param sysid 系统 ID：空/默认走拼多多官方；301 云兔打单；304 拼多多上货（商品类接口） (optional)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> 业务响应（HTTP 200，以 code 判断成败） </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td>  </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call pddGoodsSaleStatusSetAsync(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nullable String goodsId, @jakarta.annotation.Nullable String isOnsale, @jakarta.annotation.Nullable String sellerNick, @jakarta.annotation.Nullable String sysid, final ApiCallback<PddGoodsSaleStatusSet200Response> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = pddGoodsSaleStatusSetValidateBeforeCall(appid, sign, timestamp, goodsId, isOnsale, sellerNick, sysid, _callback);
+        Type localVarReturnType = new TypeToken<PddGoodsSaleStatusSet200Response>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for pddGoodsSkusGet
+     * @param appid 合作伙伴 AppId (required)
+     * @param sign 请求签名，算法见接入指南 (required)
+     * @param timestamp Unix 时间戳（秒） (required)
+     * @param goodsId 商品 ID (optional)
+     * @param sellerNick 拼多多账号，非店铺名称 (optional)
+     * @param skuId sku ID（可在商品详情中获取） (optional)
+     * @param sysid 系统 ID：空/默认走拼多多官方；301 云兔打单；304 拼多多上货（商品类接口） (optional)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> 业务响应（HTTP 200，以 code 判断成败） </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td>  </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call pddGoodsSkusGetCall(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nullable String goodsId, @jakarta.annotation.Nullable String sellerNick, @jakarta.annotation.Nullable String skuId, @jakarta.annotation.Nullable String sysid, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/pdd/goods/skus/get";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        if (appid != null) {
+            localVarFormParams.put("appid", appid);
+        }
+
+        if (sign != null) {
+            localVarFormParams.put("sign", sign);
+        }
+
+        if (timestamp != null) {
+            localVarFormParams.put("timestamp", timestamp);
+        }
+
+        if (goodsId != null) {
+            localVarFormParams.put("goods_id", goodsId);
+        }
+
+        if (sellerNick != null) {
+            localVarFormParams.put("seller_nick", sellerNick);
+        }
+
+        if (skuId != null) {
+            localVarFormParams.put("sku_id", skuId);
+        }
+
+        if (sysid != null) {
+            localVarFormParams.put("sysid", sysid);
+        }
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/x-www-form-urlencoded"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call pddGoodsSkusGetValidateBeforeCall(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nullable String goodsId, @jakarta.annotation.Nullable String sellerNick, @jakarta.annotation.Nullable String skuId, @jakarta.annotation.Nullable String sysid, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'appid' is set
+        if (appid == null) {
+            throw new ApiException("Missing the required parameter 'appid' when calling pddGoodsSkusGet(Async)");
+        }
+
+        // verify the required parameter 'sign' is set
+        if (sign == null) {
+            throw new ApiException("Missing the required parameter 'sign' when calling pddGoodsSkusGet(Async)");
+        }
+
+        // verify the required parameter 'timestamp' is set
+        if (timestamp == null) {
+            throw new ApiException("Missing the required parameter 'timestamp' when calling pddGoodsSkusGet(Async)");
+        }
+
+        return pddGoodsSkusGetCall(appid, sign, timestamp, goodsId, sellerNick, skuId, sysid, _callback);
+
+    }
+
+    /**
+     * 获取商品skus信息
+     * 根据 sku_id 查询 sku 详情（库存同步、改价等场景）。  - **sysid 空/默认**：走蜂巢拼多多商品链路 - **sysid&#x3D;304（拼多多上货）**：内部经上游中转接口调用拼多多官方 &#x60;pdd.goods.skus.get&#x60;，data 与默认链路一致（官方响应去掉外层 &#x60;xxx_response&#x60;）；上游成功后才计费  权限标识：&#x60;pdd_goods_skus_get&#x60;。  线上文档：[获取商品skus信息](https://docs.fw199.com/open-platform/pdd-get-skus/)
+     * @param appid 合作伙伴 AppId (required)
+     * @param sign 请求签名，算法见接入指南 (required)
+     * @param timestamp Unix 时间戳（秒） (required)
+     * @param goodsId 商品 ID (optional)
+     * @param sellerNick 拼多多账号，非店铺名称 (optional)
+     * @param skuId sku ID（可在商品详情中获取） (optional)
+     * @param sysid 系统 ID：空/默认走拼多多官方；301 云兔打单；304 拼多多上货（商品类接口） (optional)
+     * @return PddGoodsSkusGet200Response
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> 业务响应（HTTP 200，以 code 判断成败） </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td>  </td><td>  -  </td></tr>
+     </table>
+     */
+    public PddGoodsSkusGet200Response pddGoodsSkusGet(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nullable String goodsId, @jakarta.annotation.Nullable String sellerNick, @jakarta.annotation.Nullable String skuId, @jakarta.annotation.Nullable String sysid) throws ApiException {
+        ApiResponse<PddGoodsSkusGet200Response> localVarResp = pddGoodsSkusGetWithHttpInfo(appid, sign, timestamp, goodsId, sellerNick, skuId, sysid);
+        return localVarResp.getData();
+    }
+
+    /**
+     * 获取商品skus信息
+     * 根据 sku_id 查询 sku 详情（库存同步、改价等场景）。  - **sysid 空/默认**：走蜂巢拼多多商品链路 - **sysid&#x3D;304（拼多多上货）**：内部经上游中转接口调用拼多多官方 &#x60;pdd.goods.skus.get&#x60;，data 与默认链路一致（官方响应去掉外层 &#x60;xxx_response&#x60;）；上游成功后才计费  权限标识：&#x60;pdd_goods_skus_get&#x60;。  线上文档：[获取商品skus信息](https://docs.fw199.com/open-platform/pdd-get-skus/)
+     * @param appid 合作伙伴 AppId (required)
+     * @param sign 请求签名，算法见接入指南 (required)
+     * @param timestamp Unix 时间戳（秒） (required)
+     * @param goodsId 商品 ID (optional)
+     * @param sellerNick 拼多多账号，非店铺名称 (optional)
+     * @param skuId sku ID（可在商品详情中获取） (optional)
+     * @param sysid 系统 ID：空/默认走拼多多官方；301 云兔打单；304 拼多多上货（商品类接口） (optional)
+     * @return ApiResponse&lt;PddGoodsSkusGet200Response&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> 业务响应（HTTP 200，以 code 判断成败） </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td>  </td><td>  -  </td></tr>
+     </table>
+     */
+    public ApiResponse<PddGoodsSkusGet200Response> pddGoodsSkusGetWithHttpInfo(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nullable String goodsId, @jakarta.annotation.Nullable String sellerNick, @jakarta.annotation.Nullable String skuId, @jakarta.annotation.Nullable String sysid) throws ApiException {
+        okhttp3.Call localVarCall = pddGoodsSkusGetValidateBeforeCall(appid, sign, timestamp, goodsId, sellerNick, skuId, sysid, null);
+        Type localVarReturnType = new TypeToken<PddGoodsSkusGet200Response>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * 获取商品skus信息 (asynchronously)
+     * 根据 sku_id 查询 sku 详情（库存同步、改价等场景）。  - **sysid 空/默认**：走蜂巢拼多多商品链路 - **sysid&#x3D;304（拼多多上货）**：内部经上游中转接口调用拼多多官方 &#x60;pdd.goods.skus.get&#x60;，data 与默认链路一致（官方响应去掉外层 &#x60;xxx_response&#x60;）；上游成功后才计费  权限标识：&#x60;pdd_goods_skus_get&#x60;。  线上文档：[获取商品skus信息](https://docs.fw199.com/open-platform/pdd-get-skus/)
+     * @param appid 合作伙伴 AppId (required)
+     * @param sign 请求签名，算法见接入指南 (required)
+     * @param timestamp Unix 时间戳（秒） (required)
+     * @param goodsId 商品 ID (optional)
+     * @param sellerNick 拼多多账号，非店铺名称 (optional)
+     * @param skuId sku ID（可在商品详情中获取） (optional)
+     * @param sysid 系统 ID：空/默认走拼多多官方；301 云兔打单；304 拼多多上货（商品类接口） (optional)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> 业务响应（HTTP 200，以 code 判断成败） </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td>  </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call pddGoodsSkusGetAsync(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nullable String goodsId, @jakarta.annotation.Nullable String sellerNick, @jakarta.annotation.Nullable String skuId, @jakarta.annotation.Nullable String sysid, final ApiCallback<PddGoodsSkusGet200Response> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = pddGoodsSkusGetValidateBeforeCall(appid, sign, timestamp, goodsId, sellerNick, skuId, sysid, _callback);
+        Type localVarReturnType = new TypeToken<PddGoodsSkusGet200Response>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for pddGoodsSpecGet
+     * @param appid 合作伙伴 AppId (required)
+     * @param sign 请求签名，算法见接入指南 (required)
+     * @param timestamp Unix 时间戳（秒） (required)
+     * @param catId 叶子类目 ID (optional)
+     * @param sellerNick 拼多多账号，非店铺名称 (optional)
+     * @param sysid 系统 ID：空/默认走拼多多官方；301 云兔打单；304 拼多多上货（商品类接口） (optional)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> 业务响应（HTTP 200，以 code 判断成败） </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td>  </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call pddGoodsSpecGetCall(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nullable String catId, @jakarta.annotation.Nullable String sellerNick, @jakarta.annotation.Nullable String sysid, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/pdd/goods/spec/get";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        if (appid != null) {
+            localVarFormParams.put("appid", appid);
+        }
+
+        if (sign != null) {
+            localVarFormParams.put("sign", sign);
+        }
+
+        if (timestamp != null) {
+            localVarFormParams.put("timestamp", timestamp);
+        }
+
+        if (catId != null) {
+            localVarFormParams.put("cat_id", catId);
+        }
+
+        if (sellerNick != null) {
+            localVarFormParams.put("seller_nick", sellerNick);
+        }
+
+        if (sysid != null) {
+            localVarFormParams.put("sysid", sysid);
+        }
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/x-www-form-urlencoded"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call pddGoodsSpecGetValidateBeforeCall(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nullable String catId, @jakarta.annotation.Nullable String sellerNick, @jakarta.annotation.Nullable String sysid, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'appid' is set
+        if (appid == null) {
+            throw new ApiException("Missing the required parameter 'appid' when calling pddGoodsSpecGet(Async)");
+        }
+
+        // verify the required parameter 'sign' is set
+        if (sign == null) {
+            throw new ApiException("Missing the required parameter 'sign' when calling pddGoodsSpecGet(Async)");
+        }
+
+        // verify the required parameter 'timestamp' is set
+        if (timestamp == null) {
+            throw new ApiException("Missing the required parameter 'timestamp' when calling pddGoodsSpecGet(Async)");
+        }
+
+        return pddGoodsSpecGetCall(appid, sign, timestamp, catId, sellerNick, sysid, _callback);
+
+    }
+
+    /**
+     * 商品属性类目接口
+     * 按叶子类目获取规格列表。  - **sysid 空/默认**：走蜂巢拼多多商品链路 - **sysid&#x3D;304（拼多多上货）**：内部经上游中转接口调用拼多多官方 &#x60;pdd.goods.spec.get&#x60;，data 与默认链路一致（官方响应去掉外层 &#x60;xxx_response&#x60;）；上游成功后才计费  权限标识：&#x60;pdd_goods_spec_get&#x60;。  线上文档：[商品属性类目接口](https://docs.fw199.com/open-platform/pdd-goods-spec-get/)
+     * @param appid 合作伙伴 AppId (required)
+     * @param sign 请求签名，算法见接入指南 (required)
+     * @param timestamp Unix 时间戳（秒） (required)
+     * @param catId 叶子类目 ID (optional)
+     * @param sellerNick 拼多多账号，非店铺名称 (optional)
+     * @param sysid 系统 ID：空/默认走拼多多官方；301 云兔打单；304 拼多多上货（商品类接口） (optional)
+     * @return PddGoodsSpecGet200Response
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> 业务响应（HTTP 200，以 code 判断成败） </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td>  </td><td>  -  </td></tr>
+     </table>
+     */
+    public PddGoodsSpecGet200Response pddGoodsSpecGet(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nullable String catId, @jakarta.annotation.Nullable String sellerNick, @jakarta.annotation.Nullable String sysid) throws ApiException {
+        ApiResponse<PddGoodsSpecGet200Response> localVarResp = pddGoodsSpecGetWithHttpInfo(appid, sign, timestamp, catId, sellerNick, sysid);
+        return localVarResp.getData();
+    }
+
+    /**
+     * 商品属性类目接口
+     * 按叶子类目获取规格列表。  - **sysid 空/默认**：走蜂巢拼多多商品链路 - **sysid&#x3D;304（拼多多上货）**：内部经上游中转接口调用拼多多官方 &#x60;pdd.goods.spec.get&#x60;，data 与默认链路一致（官方响应去掉外层 &#x60;xxx_response&#x60;）；上游成功后才计费  权限标识：&#x60;pdd_goods_spec_get&#x60;。  线上文档：[商品属性类目接口](https://docs.fw199.com/open-platform/pdd-goods-spec-get/)
+     * @param appid 合作伙伴 AppId (required)
+     * @param sign 请求签名，算法见接入指南 (required)
+     * @param timestamp Unix 时间戳（秒） (required)
+     * @param catId 叶子类目 ID (optional)
+     * @param sellerNick 拼多多账号，非店铺名称 (optional)
+     * @param sysid 系统 ID：空/默认走拼多多官方；301 云兔打单；304 拼多多上货（商品类接口） (optional)
+     * @return ApiResponse&lt;PddGoodsSpecGet200Response&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> 业务响应（HTTP 200，以 code 判断成败） </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td>  </td><td>  -  </td></tr>
+     </table>
+     */
+    public ApiResponse<PddGoodsSpecGet200Response> pddGoodsSpecGetWithHttpInfo(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nullable String catId, @jakarta.annotation.Nullable String sellerNick, @jakarta.annotation.Nullable String sysid) throws ApiException {
+        okhttp3.Call localVarCall = pddGoodsSpecGetValidateBeforeCall(appid, sign, timestamp, catId, sellerNick, sysid, null);
+        Type localVarReturnType = new TypeToken<PddGoodsSpecGet200Response>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * 商品属性类目接口 (asynchronously)
+     * 按叶子类目获取规格列表。  - **sysid 空/默认**：走蜂巢拼多多商品链路 - **sysid&#x3D;304（拼多多上货）**：内部经上游中转接口调用拼多多官方 &#x60;pdd.goods.spec.get&#x60;，data 与默认链路一致（官方响应去掉外层 &#x60;xxx_response&#x60;）；上游成功后才计费  权限标识：&#x60;pdd_goods_spec_get&#x60;。  线上文档：[商品属性类目接口](https://docs.fw199.com/open-platform/pdd-goods-spec-get/)
+     * @param appid 合作伙伴 AppId (required)
+     * @param sign 请求签名，算法见接入指南 (required)
+     * @param timestamp Unix 时间戳（秒） (required)
+     * @param catId 叶子类目 ID (optional)
+     * @param sellerNick 拼多多账号，非店铺名称 (optional)
+     * @param sysid 系统 ID：空/默认走拼多多官方；301 云兔打单；304 拼多多上货（商品类接口） (optional)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> 业务响应（HTTP 200，以 code 判断成败） </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td>  </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call pddGoodsSpecGetAsync(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nullable String catId, @jakarta.annotation.Nullable String sellerNick, @jakarta.annotation.Nullable String sysid, final ApiCallback<PddGoodsSpecGet200Response> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = pddGoodsSpecGetValidateBeforeCall(appid, sign, timestamp, catId, sellerNick, sysid, _callback);
+        Type localVarReturnType = new TypeToken<PddGoodsSpecGet200Response>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for pddGoodsSpecIdGet
+     * @param appid 合作伙伴 AppId (required)
+     * @param sign 请求签名，算法见接入指南 (required)
+     * @param timestamp Unix 时间戳（秒） (required)
+     * @param parentSpecId 拼多多标准规格 ID（pdd.goods.spec.get 获取） (optional)
+     * @param sellerNick 拼多多账号，非店铺名称 (optional)
+     * @param specName 商家编辑的规格值，如颜色规格下的白色 (optional)
+     * @param sysid 系统 ID：空/默认走拼多多官方；301 云兔打单；304 拼多多上货（商品类接口） (optional)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> 业务响应（HTTP 200，以 code 判断成败） </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td>  </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call pddGoodsSpecIdGetCall(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nullable String parentSpecId, @jakarta.annotation.Nullable String sellerNick, @jakarta.annotation.Nullable String specName, @jakarta.annotation.Nullable String sysid, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/pdd/goods/spec/id/get";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        if (appid != null) {
+            localVarFormParams.put("appid", appid);
+        }
+
+        if (sign != null) {
+            localVarFormParams.put("sign", sign);
+        }
+
+        if (timestamp != null) {
+            localVarFormParams.put("timestamp", timestamp);
+        }
+
+        if (parentSpecId != null) {
+            localVarFormParams.put("parent_spec_id", parentSpecId);
+        }
+
+        if (sellerNick != null) {
+            localVarFormParams.put("seller_nick", sellerNick);
+        }
+
+        if (specName != null) {
+            localVarFormParams.put("spec_name", specName);
+        }
+
+        if (sysid != null) {
+            localVarFormParams.put("sysid", sysid);
+        }
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/x-www-form-urlencoded"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call pddGoodsSpecIdGetValidateBeforeCall(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nullable String parentSpecId, @jakarta.annotation.Nullable String sellerNick, @jakarta.annotation.Nullable String specName, @jakarta.annotation.Nullable String sysid, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'appid' is set
+        if (appid == null) {
+            throw new ApiException("Missing the required parameter 'appid' when calling pddGoodsSpecIdGet(Async)");
+        }
+
+        // verify the required parameter 'sign' is set
+        if (sign == null) {
+            throw new ApiException("Missing the required parameter 'sign' when calling pddGoodsSpecIdGet(Async)");
+        }
+
+        // verify the required parameter 'timestamp' is set
+        if (timestamp == null) {
+            throw new ApiException("Missing the required parameter 'timestamp' when calling pddGoodsSpecIdGet(Async)");
+        }
+
+        return pddGoodsSpecIdGetCall(appid, sign, timestamp, parentSpecId, sellerNick, specName, sysid, _callback);
+
+    }
+
+    /**
+     * 生成商家自定义的规格
+     * 按标准规格 ID 生成商家自定义规格值。  - **sysid 空/默认**：走蜂巢拼多多商品链路 - **sysid&#x3D;304（拼多多上货）**：内部经上游中转接口调用拼多多官方 &#x60;pdd.goods.spec.id.get&#x60;，data 与默认链路一致（官方响应去掉外层 &#x60;xxx_response&#x60;）；上游成功后才计费  权限标识：&#x60;pdd_goods_spec_id_get&#x60;。  线上文档：[生成商家自定义的规格](https://docs.fw199.com/open-platform/pdd-goods-spec-id-get/)
+     * @param appid 合作伙伴 AppId (required)
+     * @param sign 请求签名，算法见接入指南 (required)
+     * @param timestamp Unix 时间戳（秒） (required)
+     * @param parentSpecId 拼多多标准规格 ID（pdd.goods.spec.get 获取） (optional)
+     * @param sellerNick 拼多多账号，非店铺名称 (optional)
+     * @param specName 商家编辑的规格值，如颜色规格下的白色 (optional)
+     * @param sysid 系统 ID：空/默认走拼多多官方；301 云兔打单；304 拼多多上货（商品类接口） (optional)
+     * @return PddGoodsSpecIdGet200Response
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> 业务响应（HTTP 200，以 code 判断成败） </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td>  </td><td>  -  </td></tr>
+     </table>
+     */
+    public PddGoodsSpecIdGet200Response pddGoodsSpecIdGet(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nullable String parentSpecId, @jakarta.annotation.Nullable String sellerNick, @jakarta.annotation.Nullable String specName, @jakarta.annotation.Nullable String sysid) throws ApiException {
+        ApiResponse<PddGoodsSpecIdGet200Response> localVarResp = pddGoodsSpecIdGetWithHttpInfo(appid, sign, timestamp, parentSpecId, sellerNick, specName, sysid);
+        return localVarResp.getData();
+    }
+
+    /**
+     * 生成商家自定义的规格
+     * 按标准规格 ID 生成商家自定义规格值。  - **sysid 空/默认**：走蜂巢拼多多商品链路 - **sysid&#x3D;304（拼多多上货）**：内部经上游中转接口调用拼多多官方 &#x60;pdd.goods.spec.id.get&#x60;，data 与默认链路一致（官方响应去掉外层 &#x60;xxx_response&#x60;）；上游成功后才计费  权限标识：&#x60;pdd_goods_spec_id_get&#x60;。  线上文档：[生成商家自定义的规格](https://docs.fw199.com/open-platform/pdd-goods-spec-id-get/)
+     * @param appid 合作伙伴 AppId (required)
+     * @param sign 请求签名，算法见接入指南 (required)
+     * @param timestamp Unix 时间戳（秒） (required)
+     * @param parentSpecId 拼多多标准规格 ID（pdd.goods.spec.get 获取） (optional)
+     * @param sellerNick 拼多多账号，非店铺名称 (optional)
+     * @param specName 商家编辑的规格值，如颜色规格下的白色 (optional)
+     * @param sysid 系统 ID：空/默认走拼多多官方；301 云兔打单；304 拼多多上货（商品类接口） (optional)
+     * @return ApiResponse&lt;PddGoodsSpecIdGet200Response&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> 业务响应（HTTP 200，以 code 判断成败） </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td>  </td><td>  -  </td></tr>
+     </table>
+     */
+    public ApiResponse<PddGoodsSpecIdGet200Response> pddGoodsSpecIdGetWithHttpInfo(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nullable String parentSpecId, @jakarta.annotation.Nullable String sellerNick, @jakarta.annotation.Nullable String specName, @jakarta.annotation.Nullable String sysid) throws ApiException {
+        okhttp3.Call localVarCall = pddGoodsSpecIdGetValidateBeforeCall(appid, sign, timestamp, parentSpecId, sellerNick, specName, sysid, null);
+        Type localVarReturnType = new TypeToken<PddGoodsSpecIdGet200Response>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * 生成商家自定义的规格 (asynchronously)
+     * 按标准规格 ID 生成商家自定义规格值。  - **sysid 空/默认**：走蜂巢拼多多商品链路 - **sysid&#x3D;304（拼多多上货）**：内部经上游中转接口调用拼多多官方 &#x60;pdd.goods.spec.id.get&#x60;，data 与默认链路一致（官方响应去掉外层 &#x60;xxx_response&#x60;）；上游成功后才计费  权限标识：&#x60;pdd_goods_spec_id_get&#x60;。  线上文档：[生成商家自定义的规格](https://docs.fw199.com/open-platform/pdd-goods-spec-id-get/)
+     * @param appid 合作伙伴 AppId (required)
+     * @param sign 请求签名，算法见接入指南 (required)
+     * @param timestamp Unix 时间戳（秒） (required)
+     * @param parentSpecId 拼多多标准规格 ID（pdd.goods.spec.get 获取） (optional)
+     * @param sellerNick 拼多多账号，非店铺名称 (optional)
+     * @param specName 商家编辑的规格值，如颜色规格下的白色 (optional)
+     * @param sysid 系统 ID：空/默认走拼多多官方；301 云兔打单；304 拼多多上货（商品类接口） (optional)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> 业务响应（HTTP 200，以 code 判断成败） </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td>  </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call pddGoodsSpecIdGetAsync(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nullable String parentSpecId, @jakarta.annotation.Nullable String sellerNick, @jakarta.annotation.Nullable String specName, @jakarta.annotation.Nullable String sysid, final ApiCallback<PddGoodsSpecIdGet200Response> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = pddGoodsSpecIdGetValidateBeforeCall(appid, sign, timestamp, parentSpecId, sellerNick, specName, sysid, _callback);
+        Type localVarReturnType = new TypeToken<PddGoodsSpecIdGet200Response>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for pddGoodsTemplatePropertyValueSearch
+     * @param appid 合作伙伴 AppId (required)
+     * @param sign 请求签名，算法见接入指南 (required)
+     * @param timestamp Unix 时间戳（秒） (required)
+     * @param value 需要模糊搜索的属性值 (required)
+     * @param catId 类目 ID (optional)
+     * @param pageNum 页码，从 1 开始 (optional)
+     * @param pageSize 每页数量 [1,500]，默认 100 (optional)
+     * @param parentVid 父属性值 ID (optional)
+     * @param refPid 属性 ID (optional)
+     * @param sellerNick 拼多多账号，非店铺名称 (optional)
+     * @param sysid 系统 ID：空/默认走拼多多官方；301 云兔打单；304 拼多多上货（商品类接口） (optional)
+     * @param templatePid 模板属性 ID（废弃中，请传 ref_pid） (optional)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> 业务响应（HTTP 200，以 code 判断成败） </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td>  </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call pddGoodsTemplatePropertyValueSearchCall(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nonnull String value, @jakarta.annotation.Nullable String catId, @jakarta.annotation.Nullable String pageNum, @jakarta.annotation.Nullable String pageSize, @jakarta.annotation.Nullable String parentVid, @jakarta.annotation.Nullable String refPid, @jakarta.annotation.Nullable String sellerNick, @jakarta.annotation.Nullable String sysid, @jakarta.annotation.Nullable String templatePid, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/pdd/goods/template/property/value/search";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        if (appid != null) {
+            localVarFormParams.put("appid", appid);
+        }
+
+        if (sign != null) {
+            localVarFormParams.put("sign", sign);
+        }
+
+        if (timestamp != null) {
+            localVarFormParams.put("timestamp", timestamp);
+        }
+
+        if (catId != null) {
+            localVarFormParams.put("cat_id", catId);
+        }
+
+        if (pageNum != null) {
+            localVarFormParams.put("page_num", pageNum);
+        }
+
+        if (pageSize != null) {
+            localVarFormParams.put("page_size", pageSize);
+        }
+
+        if (parentVid != null) {
+            localVarFormParams.put("parent_vid", parentVid);
+        }
+
+        if (refPid != null) {
+            localVarFormParams.put("ref_pid", refPid);
+        }
+
+        if (sellerNick != null) {
+            localVarFormParams.put("seller_nick", sellerNick);
+        }
+
+        if (sysid != null) {
+            localVarFormParams.put("sysid", sysid);
+        }
+
+        if (templatePid != null) {
+            localVarFormParams.put("template_pid", templatePid);
+        }
+
+        if (value != null) {
+            localVarFormParams.put("value", value);
+        }
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/x-www-form-urlencoded"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call pddGoodsTemplatePropertyValueSearchValidateBeforeCall(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nonnull String value, @jakarta.annotation.Nullable String catId, @jakarta.annotation.Nullable String pageNum, @jakarta.annotation.Nullable String pageSize, @jakarta.annotation.Nullable String parentVid, @jakarta.annotation.Nullable String refPid, @jakarta.annotation.Nullable String sellerNick, @jakarta.annotation.Nullable String sysid, @jakarta.annotation.Nullable String templatePid, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'appid' is set
+        if (appid == null) {
+            throw new ApiException("Missing the required parameter 'appid' when calling pddGoodsTemplatePropertyValueSearch(Async)");
+        }
+
+        // verify the required parameter 'sign' is set
+        if (sign == null) {
+            throw new ApiException("Missing the required parameter 'sign' when calling pddGoodsTemplatePropertyValueSearch(Async)");
+        }
+
+        // verify the required parameter 'timestamp' is set
+        if (timestamp == null) {
+            throw new ApiException("Missing the required parameter 'timestamp' when calling pddGoodsTemplatePropertyValueSearch(Async)");
+        }
+
+        // verify the required parameter 'value' is set
+        if (value == null) {
+            throw new ApiException("Missing the required parameter 'value' when calling pddGoodsTemplatePropertyValueSearch(Async)");
+        }
+
+        return pddGoodsTemplatePropertyValueSearchCall(appid, sign, timestamp, value, catId, pageNum, pageSize, parentVid, refPid, sellerNick, sysid, templatePid, _callback);
+
+    }
+
+    /**
+     * 模板属性值搜索接口
+     * 按类目和属性模糊搜索属性值。  - **sysid 空/默认**：走蜂巢拼多多商品链路 - **sysid&#x3D;304（拼多多上货）**：内部经上游中转接口调用拼多多官方 &#x60;pdd.goods.template.property.value.search&#x60;，data 与默认链路一致（官方响应去掉外层 &#x60;xxx_response&#x60;）；上游成功后才计费  权限标识：&#x60;pdd_goods_template_property_value_search&#x60;。  线上文档：[模板属性值搜索接口](https://docs.fw199.com/open-platform/pdd-goods-tpl-property-value-search/)
+     * @param appid 合作伙伴 AppId (required)
+     * @param sign 请求签名，算法见接入指南 (required)
+     * @param timestamp Unix 时间戳（秒） (required)
+     * @param value 需要模糊搜索的属性值 (required)
+     * @param catId 类目 ID (optional)
+     * @param pageNum 页码，从 1 开始 (optional)
+     * @param pageSize 每页数量 [1,500]，默认 100 (optional)
+     * @param parentVid 父属性值 ID (optional)
+     * @param refPid 属性 ID (optional)
+     * @param sellerNick 拼多多账号，非店铺名称 (optional)
+     * @param sysid 系统 ID：空/默认走拼多多官方；301 云兔打单；304 拼多多上货（商品类接口） (optional)
+     * @param templatePid 模板属性 ID（废弃中，请传 ref_pid） (optional)
+     * @return PddGoodsTemplatePropertyValueSearch200Response
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> 业务响应（HTTP 200，以 code 判断成败） </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td>  </td><td>  -  </td></tr>
+     </table>
+     */
+    public PddGoodsTemplatePropertyValueSearch200Response pddGoodsTemplatePropertyValueSearch(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nonnull String value, @jakarta.annotation.Nullable String catId, @jakarta.annotation.Nullable String pageNum, @jakarta.annotation.Nullable String pageSize, @jakarta.annotation.Nullable String parentVid, @jakarta.annotation.Nullable String refPid, @jakarta.annotation.Nullable String sellerNick, @jakarta.annotation.Nullable String sysid, @jakarta.annotation.Nullable String templatePid) throws ApiException {
+        ApiResponse<PddGoodsTemplatePropertyValueSearch200Response> localVarResp = pddGoodsTemplatePropertyValueSearchWithHttpInfo(appid, sign, timestamp, value, catId, pageNum, pageSize, parentVid, refPid, sellerNick, sysid, templatePid);
+        return localVarResp.getData();
+    }
+
+    /**
+     * 模板属性值搜索接口
+     * 按类目和属性模糊搜索属性值。  - **sysid 空/默认**：走蜂巢拼多多商品链路 - **sysid&#x3D;304（拼多多上货）**：内部经上游中转接口调用拼多多官方 &#x60;pdd.goods.template.property.value.search&#x60;，data 与默认链路一致（官方响应去掉外层 &#x60;xxx_response&#x60;）；上游成功后才计费  权限标识：&#x60;pdd_goods_template_property_value_search&#x60;。  线上文档：[模板属性值搜索接口](https://docs.fw199.com/open-platform/pdd-goods-tpl-property-value-search/)
+     * @param appid 合作伙伴 AppId (required)
+     * @param sign 请求签名，算法见接入指南 (required)
+     * @param timestamp Unix 时间戳（秒） (required)
+     * @param value 需要模糊搜索的属性值 (required)
+     * @param catId 类目 ID (optional)
+     * @param pageNum 页码，从 1 开始 (optional)
+     * @param pageSize 每页数量 [1,500]，默认 100 (optional)
+     * @param parentVid 父属性值 ID (optional)
+     * @param refPid 属性 ID (optional)
+     * @param sellerNick 拼多多账号，非店铺名称 (optional)
+     * @param sysid 系统 ID：空/默认走拼多多官方；301 云兔打单；304 拼多多上货（商品类接口） (optional)
+     * @param templatePid 模板属性 ID（废弃中，请传 ref_pid） (optional)
+     * @return ApiResponse&lt;PddGoodsTemplatePropertyValueSearch200Response&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> 业务响应（HTTP 200，以 code 判断成败） </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td>  </td><td>  -  </td></tr>
+     </table>
+     */
+    public ApiResponse<PddGoodsTemplatePropertyValueSearch200Response> pddGoodsTemplatePropertyValueSearchWithHttpInfo(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nonnull String value, @jakarta.annotation.Nullable String catId, @jakarta.annotation.Nullable String pageNum, @jakarta.annotation.Nullable String pageSize, @jakarta.annotation.Nullable String parentVid, @jakarta.annotation.Nullable String refPid, @jakarta.annotation.Nullable String sellerNick, @jakarta.annotation.Nullable String sysid, @jakarta.annotation.Nullable String templatePid) throws ApiException {
+        okhttp3.Call localVarCall = pddGoodsTemplatePropertyValueSearchValidateBeforeCall(appid, sign, timestamp, value, catId, pageNum, pageSize, parentVid, refPid, sellerNick, sysid, templatePid, null);
+        Type localVarReturnType = new TypeToken<PddGoodsTemplatePropertyValueSearch200Response>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * 模板属性值搜索接口 (asynchronously)
+     * 按类目和属性模糊搜索属性值。  - **sysid 空/默认**：走蜂巢拼多多商品链路 - **sysid&#x3D;304（拼多多上货）**：内部经上游中转接口调用拼多多官方 &#x60;pdd.goods.template.property.value.search&#x60;，data 与默认链路一致（官方响应去掉外层 &#x60;xxx_response&#x60;）；上游成功后才计费  权限标识：&#x60;pdd_goods_template_property_value_search&#x60;。  线上文档：[模板属性值搜索接口](https://docs.fw199.com/open-platform/pdd-goods-tpl-property-value-search/)
+     * @param appid 合作伙伴 AppId (required)
+     * @param sign 请求签名，算法见接入指南 (required)
+     * @param timestamp Unix 时间戳（秒） (required)
+     * @param value 需要模糊搜索的属性值 (required)
+     * @param catId 类目 ID (optional)
+     * @param pageNum 页码，从 1 开始 (optional)
+     * @param pageSize 每页数量 [1,500]，默认 100 (optional)
+     * @param parentVid 父属性值 ID (optional)
+     * @param refPid 属性 ID (optional)
+     * @param sellerNick 拼多多账号，非店铺名称 (optional)
+     * @param sysid 系统 ID：空/默认走拼多多官方；301 云兔打单；304 拼多多上货（商品类接口） (optional)
+     * @param templatePid 模板属性 ID（废弃中，请传 ref_pid） (optional)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> 业务响应（HTTP 200，以 code 判断成败） </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td>  </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call pddGoodsTemplatePropertyValueSearchAsync(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nonnull String value, @jakarta.annotation.Nullable String catId, @jakarta.annotation.Nullable String pageNum, @jakarta.annotation.Nullable String pageSize, @jakarta.annotation.Nullable String parentVid, @jakarta.annotation.Nullable String refPid, @jakarta.annotation.Nullable String sellerNick, @jakarta.annotation.Nullable String sysid, @jakarta.annotation.Nullable String templatePid, final ApiCallback<PddGoodsTemplatePropertyValueSearch200Response> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = pddGoodsTemplatePropertyValueSearchValidateBeforeCall(appid, sign, timestamp, value, catId, pageNum, pageSize, parentVid, refPid, sellerNick, sysid, templatePid, _callback);
+        Type localVarReturnType = new TypeToken<PddGoodsTemplatePropertyValueSearch200Response>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for pddGoodsUpdate
+     * @param appid 合作伙伴 AppId (required)
+     * @param sign 请求签名，算法见接入指南 (required)
+     * @param timestamp Unix 时间戳（秒） (required)
+     * @param requestData 商品数据 JSON 对象（字段同拼多多官方 pdd.goods.add / pdd.goods.information.update） (optional)
+     * @param sellerNick 拼多多账号，非店铺名称 (optional)
+     * @param sysid 系统 ID：空/默认走拼多多官方；301 云兔打单；304 拼多多上货（商品类接口） (optional)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> 业务响应（HTTP 200，以 code 判断成败） </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td>  </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call pddGoodsUpdateCall(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nullable String requestData, @jakarta.annotation.Nullable String sellerNick, @jakarta.annotation.Nullable String sysid, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/pdd/goods/update";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        if (appid != null) {
+            localVarFormParams.put("appid", appid);
+        }
+
+        if (sign != null) {
+            localVarFormParams.put("sign", sign);
+        }
+
+        if (timestamp != null) {
+            localVarFormParams.put("timestamp", timestamp);
+        }
+
+        if (requestData != null) {
+            localVarFormParams.put("request_data", requestData);
+        }
+
+        if (sellerNick != null) {
+            localVarFormParams.put("seller_nick", sellerNick);
+        }
+
+        if (sysid != null) {
+            localVarFormParams.put("sysid", sysid);
+        }
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/x-www-form-urlencoded"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call pddGoodsUpdateValidateBeforeCall(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nullable String requestData, @jakarta.annotation.Nullable String sellerNick, @jakarta.annotation.Nullable String sysid, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'appid' is set
+        if (appid == null) {
+            throw new ApiException("Missing the required parameter 'appid' when calling pddGoodsUpdate(Async)");
+        }
+
+        // verify the required parameter 'sign' is set
+        if (sign == null) {
+            throw new ApiException("Missing the required parameter 'sign' when calling pddGoodsUpdate(Async)");
+        }
+
+        // verify the required parameter 'timestamp' is set
+        if (timestamp == null) {
+            throw new ApiException("Missing the required parameter 'timestamp' when calling pddGoodsUpdate(Async)");
+        }
+
+        return pddGoodsUpdateCall(appid, sign, timestamp, requestData, sellerNick, sysid, _callback);
+
+    }
+
+    /**
+     * 商品编辑接口
+     * 编辑商品；&#x60;request_data&#x60; 为拼多多官方 pdd.goods.information.update 入参 JSON（须含 goods_id）。  - **sysid 空/默认**：走蜂巢拼多多商品链路 - **sysid&#x3D;304（拼多多上货）**：内部经上游中转接口调用拼多多官方 &#x60;pdd.goods.information.update&#x60;，data 与默认链路一致（官方响应去掉外层 &#x60;xxx_response&#x60;）；上游成功后才计费  权限标识：&#x60;pdd_goods_add&#x60;。  线上文档：[商品编辑接口](https://docs.fw199.com/open-platform/pdd-goods-update/)
+     * @param appid 合作伙伴 AppId (required)
+     * @param sign 请求签名，算法见接入指南 (required)
+     * @param timestamp Unix 时间戳（秒） (required)
+     * @param requestData 商品数据 JSON 对象（字段同拼多多官方 pdd.goods.add / pdd.goods.information.update） (optional)
+     * @param sellerNick 拼多多账号，非店铺名称 (optional)
+     * @param sysid 系统 ID：空/默认走拼多多官方；301 云兔打单；304 拼多多上货（商品类接口） (optional)
+     * @return PddGoodsUpdate200Response
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> 业务响应（HTTP 200，以 code 判断成败） </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td>  </td><td>  -  </td></tr>
+     </table>
+     */
+    public PddGoodsUpdate200Response pddGoodsUpdate(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nullable String requestData, @jakarta.annotation.Nullable String sellerNick, @jakarta.annotation.Nullable String sysid) throws ApiException {
+        ApiResponse<PddGoodsUpdate200Response> localVarResp = pddGoodsUpdateWithHttpInfo(appid, sign, timestamp, requestData, sellerNick, sysid);
+        return localVarResp.getData();
+    }
+
+    /**
+     * 商品编辑接口
+     * 编辑商品；&#x60;request_data&#x60; 为拼多多官方 pdd.goods.information.update 入参 JSON（须含 goods_id）。  - **sysid 空/默认**：走蜂巢拼多多商品链路 - **sysid&#x3D;304（拼多多上货）**：内部经上游中转接口调用拼多多官方 &#x60;pdd.goods.information.update&#x60;，data 与默认链路一致（官方响应去掉外层 &#x60;xxx_response&#x60;）；上游成功后才计费  权限标识：&#x60;pdd_goods_add&#x60;。  线上文档：[商品编辑接口](https://docs.fw199.com/open-platform/pdd-goods-update/)
+     * @param appid 合作伙伴 AppId (required)
+     * @param sign 请求签名，算法见接入指南 (required)
+     * @param timestamp Unix 时间戳（秒） (required)
+     * @param requestData 商品数据 JSON 对象（字段同拼多多官方 pdd.goods.add / pdd.goods.information.update） (optional)
+     * @param sellerNick 拼多多账号，非店铺名称 (optional)
+     * @param sysid 系统 ID：空/默认走拼多多官方；301 云兔打单；304 拼多多上货（商品类接口） (optional)
+     * @return ApiResponse&lt;PddGoodsUpdate200Response&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> 业务响应（HTTP 200，以 code 判断成败） </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td>  </td><td>  -  </td></tr>
+     </table>
+     */
+    public ApiResponse<PddGoodsUpdate200Response> pddGoodsUpdateWithHttpInfo(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nullable String requestData, @jakarta.annotation.Nullable String sellerNick, @jakarta.annotation.Nullable String sysid) throws ApiException {
+        okhttp3.Call localVarCall = pddGoodsUpdateValidateBeforeCall(appid, sign, timestamp, requestData, sellerNick, sysid, null);
+        Type localVarReturnType = new TypeToken<PddGoodsUpdate200Response>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * 商品编辑接口 (asynchronously)
+     * 编辑商品；&#x60;request_data&#x60; 为拼多多官方 pdd.goods.information.update 入参 JSON（须含 goods_id）。  - **sysid 空/默认**：走蜂巢拼多多商品链路 - **sysid&#x3D;304（拼多多上货）**：内部经上游中转接口调用拼多多官方 &#x60;pdd.goods.information.update&#x60;，data 与默认链路一致（官方响应去掉外层 &#x60;xxx_response&#x60;）；上游成功后才计费  权限标识：&#x60;pdd_goods_add&#x60;。  线上文档：[商品编辑接口](https://docs.fw199.com/open-platform/pdd-goods-update/)
+     * @param appid 合作伙伴 AppId (required)
+     * @param sign 请求签名，算法见接入指南 (required)
+     * @param timestamp Unix 时间戳（秒） (required)
+     * @param requestData 商品数据 JSON 对象（字段同拼多多官方 pdd.goods.add / pdd.goods.information.update） (optional)
+     * @param sellerNick 拼多多账号，非店铺名称 (optional)
+     * @param sysid 系统 ID：空/默认走拼多多官方；301 云兔打单；304 拼多多上货（商品类接口） (optional)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> 业务响应（HTTP 200，以 code 判断成败） </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td>  </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call pddGoodsUpdateAsync(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nullable String requestData, @jakarta.annotation.Nullable String sellerNick, @jakarta.annotation.Nullable String sysid, final ApiCallback<PddGoodsUpdate200Response> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = pddGoodsUpdateValidateBeforeCall(appid, sign, timestamp, requestData, sellerNick, sysid, _callback);
+        Type localVarReturnType = new TypeToken<PddGoodsUpdate200Response>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for pddOneExpressCostTemplate
+     * @param appid 合作伙伴 AppId (required)
+     * @param sign 请求签名，算法见接入指南 (required)
+     * @param timestamp Unix 时间戳（秒） (required)
+     * @param costTemplateId 运费模板 ID (optional)
+     * @param sellerNick 拼多多账号，非店铺名称 (optional)
+     * @param sysid 系统 ID：空/默认走拼多多官方；301 云兔打单；304 拼多多上货（商品类接口） (optional)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> 业务响应（HTTP 200，以 code 判断成败） </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td>  </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call pddOneExpressCostTemplateCall(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nullable String costTemplateId, @jakarta.annotation.Nullable String sellerNick, @jakarta.annotation.Nullable String sysid, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/pdd/one/express/cost/template";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        if (appid != null) {
+            localVarFormParams.put("appid", appid);
+        }
+
+        if (sign != null) {
+            localVarFormParams.put("sign", sign);
+        }
+
+        if (timestamp != null) {
+            localVarFormParams.put("timestamp", timestamp);
+        }
+
+        if (costTemplateId != null) {
+            localVarFormParams.put("cost_template_id", costTemplateId);
+        }
+
+        if (sellerNick != null) {
+            localVarFormParams.put("seller_nick", sellerNick);
+        }
+
+        if (sysid != null) {
+            localVarFormParams.put("sysid", sysid);
+        }
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/x-www-form-urlencoded"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call pddOneExpressCostTemplateValidateBeforeCall(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nullable String costTemplateId, @jakarta.annotation.Nullable String sellerNick, @jakarta.annotation.Nullable String sysid, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'appid' is set
+        if (appid == null) {
+            throw new ApiException("Missing the required parameter 'appid' when calling pddOneExpressCostTemplate(Async)");
+        }
+
+        // verify the required parameter 'sign' is set
+        if (sign == null) {
+            throw new ApiException("Missing the required parameter 'sign' when calling pddOneExpressCostTemplate(Async)");
+        }
+
+        // verify the required parameter 'timestamp' is set
+        if (timestamp == null) {
+            throw new ApiException("Missing the required parameter 'timestamp' when calling pddOneExpressCostTemplate(Async)");
+        }
+
+        return pddOneExpressCostTemplateCall(appid, sign, timestamp, costTemplateId, sellerNick, sysid, _callback);
+
+    }
+
+    /**
+     * 按id获取商品运费模版接口
+     * 按运费模板 ID 获取模板详情。  - **sysid 空/默认**：走蜂巢拼多多商品链路 - **sysid&#x3D;304（拼多多上货）**：内部经上游中转接口调用拼多多官方 &#x60;pdd.one.express.cost.template&#x60;，data 与默认链路一致（官方响应去掉外层 &#x60;xxx_response&#x60;）；上游成功后才计费  权限标识：&#x60;pdd_one_express_cost_template&#x60;。  线上文档：[按id获取商品运费模版接口](https://docs.fw199.com/open-platform/pdd-one-exp-cost-tpl/)
+     * @param appid 合作伙伴 AppId (required)
+     * @param sign 请求签名，算法见接入指南 (required)
+     * @param timestamp Unix 时间戳（秒） (required)
+     * @param costTemplateId 运费模板 ID (optional)
+     * @param sellerNick 拼多多账号，非店铺名称 (optional)
+     * @param sysid 系统 ID：空/默认走拼多多官方；301 云兔打单；304 拼多多上货（商品类接口） (optional)
+     * @return PddOneExpressCostTemplate200Response
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> 业务响应（HTTP 200，以 code 判断成败） </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td>  </td><td>  -  </td></tr>
+     </table>
+     */
+    public PddOneExpressCostTemplate200Response pddOneExpressCostTemplate(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nullable String costTemplateId, @jakarta.annotation.Nullable String sellerNick, @jakarta.annotation.Nullable String sysid) throws ApiException {
+        ApiResponse<PddOneExpressCostTemplate200Response> localVarResp = pddOneExpressCostTemplateWithHttpInfo(appid, sign, timestamp, costTemplateId, sellerNick, sysid);
+        return localVarResp.getData();
+    }
+
+    /**
+     * 按id获取商品运费模版接口
+     * 按运费模板 ID 获取模板详情。  - **sysid 空/默认**：走蜂巢拼多多商品链路 - **sysid&#x3D;304（拼多多上货）**：内部经上游中转接口调用拼多多官方 &#x60;pdd.one.express.cost.template&#x60;，data 与默认链路一致（官方响应去掉外层 &#x60;xxx_response&#x60;）；上游成功后才计费  权限标识：&#x60;pdd_one_express_cost_template&#x60;。  线上文档：[按id获取商品运费模版接口](https://docs.fw199.com/open-platform/pdd-one-exp-cost-tpl/)
+     * @param appid 合作伙伴 AppId (required)
+     * @param sign 请求签名，算法见接入指南 (required)
+     * @param timestamp Unix 时间戳（秒） (required)
+     * @param costTemplateId 运费模板 ID (optional)
+     * @param sellerNick 拼多多账号，非店铺名称 (optional)
+     * @param sysid 系统 ID：空/默认走拼多多官方；301 云兔打单；304 拼多多上货（商品类接口） (optional)
+     * @return ApiResponse&lt;PddOneExpressCostTemplate200Response&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> 业务响应（HTTP 200，以 code 判断成败） </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td>  </td><td>  -  </td></tr>
+     </table>
+     */
+    public ApiResponse<PddOneExpressCostTemplate200Response> pddOneExpressCostTemplateWithHttpInfo(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nullable String costTemplateId, @jakarta.annotation.Nullable String sellerNick, @jakarta.annotation.Nullable String sysid) throws ApiException {
+        okhttp3.Call localVarCall = pddOneExpressCostTemplateValidateBeforeCall(appid, sign, timestamp, costTemplateId, sellerNick, sysid, null);
+        Type localVarReturnType = new TypeToken<PddOneExpressCostTemplate200Response>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * 按id获取商品运费模版接口 (asynchronously)
+     * 按运费模板 ID 获取模板详情。  - **sysid 空/默认**：走蜂巢拼多多商品链路 - **sysid&#x3D;304（拼多多上货）**：内部经上游中转接口调用拼多多官方 &#x60;pdd.one.express.cost.template&#x60;，data 与默认链路一致（官方响应去掉外层 &#x60;xxx_response&#x60;）；上游成功后才计费  权限标识：&#x60;pdd_one_express_cost_template&#x60;。  线上文档：[按id获取商品运费模版接口](https://docs.fw199.com/open-platform/pdd-one-exp-cost-tpl/)
+     * @param appid 合作伙伴 AppId (required)
+     * @param sign 请求签名，算法见接入指南 (required)
+     * @param timestamp Unix 时间戳（秒） (required)
+     * @param costTemplateId 运费模板 ID (optional)
+     * @param sellerNick 拼多多账号，非店铺名称 (optional)
+     * @param sysid 系统 ID：空/默认走拼多多官方；301 云兔打单；304 拼多多上货（商品类接口） (optional)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> 业务响应（HTTP 200，以 code 判断成败） </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td>  </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call pddOneExpressCostTemplateAsync(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nullable String costTemplateId, @jakarta.annotation.Nullable String sellerNick, @jakarta.annotation.Nullable String sysid, final ApiCallback<PddOneExpressCostTemplate200Response> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = pddOneExpressCostTemplateValidateBeforeCall(appid, sign, timestamp, costTemplateId, sellerNick, sysid, _callback);
+        Type localVarReturnType = new TypeToken<PddOneExpressCostTemplate200Response>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }

@@ -13,21 +13,51 @@ FC_ENDPOINT=https://kf.fw199.com/gateway
 # 商家账号（各平台店铺 nick / sellerNick）
 FC_SELLER_NICK=
 
-# 拼多多账号（商品列表/明细等，非店铺名称）
+# 拼多多账号（商品列表/明细等，非店铺名称）；sysid 取 FC_SYSID
 # FC_PDD_SELLER_NICK=
+# 测试商品及 sku：上下架、改库存、素材创建会作用于它，未配置时这些用例跳过
 # FC_PDD_GOODS_ID=
+# FC_PDD_SKU_ID=
+# 叶子类目（规格/发布规则/属性值搜索），默认 8464
+# FC_PDD_CAT_ID=
+# 图片空间图片（素材创建用），未配置时自动上传一张白底图
+# FC_PDD_FILE_ID=
+# FC_PDD_FILE_URL=
 
 # 淘宝店铺 nick + 系统 ID（菜鸟标准模板 cainiao.cloudprint.stdtemplates.get 等；sysid 必填：101 云海 / 104 通天快递 / 109 快乐帮手）
 # FC_TB_SELLER_NICK=
 # FC_TB_SYSID=101
 
+# RPA 绑定码（POST /gateway/rpa/binding-codes）；会真实生成一次性绑定码，未配置则跳过
+# FC_SHOPEE_SHOP_ID=
+# FC_SHOPEE_SHOP_NAME=
+# FC_SHOPEE_REGION=ID
+
 # 快手店铺标识（新增商品预校验等；leafCategoryId 可选）
+# 微信商品（sysid=552）店铺 ownerId
+# FC_WXPRODUCT_SELLER_NICK=
+# FC_WXPRODUCT_PRODUCT_ID=          # 已下架商品：获取商品 + 添加/更新/上架/撤回审核/删除用例的复制模板
+# FC_WXPRODUCT_ONSALE_PRODUCT_ID=   # 在售商品：H5短链/口令/二维码/免审更新（原值回写）
+# FC_WXPRODUCT_CAT_ID=              # 叶子类目 id
+# FC_WXPRODUCT_FROM_APPID=          # 可选：Scheme 码，开放平台绑定的移动应用 appid
+# FC_WXPRODUCT_DELISTING_PRODUCT_ID= # 可选：会真实下架该商品
+# FC_WXPRODUCT_TIMING_PRODUCT_ID=   # 可选：待开售商品
+# FC_WXPRODUCT_TIMING_TASK_ID=
+# FC_WXPRODUCT_THIRD_PARTY_SOURCE=  # 可选：新增第三方货源请求体 JSON
+
 # FC_KS_SELLER_NICK=
 # FC_KS_LEAF_CATEGORY_ID=
 
 # 得物商家标识（国补出价列表等）
 # FC_DEWU_SELLER_NICK=
 # FC_SYSID=
+
+# 抖店（doudian 包）；sysid 取 FC_DOUDIAN_SYSID，默认 207
+# FC_DOUDIAN_SELLER_NICK=
+# FC_DOUDIAN_SYSID=207
+# 素材批量上传：会写入店铺素材中心，未配置图片地址则跳过
+# FC_DOUDIAN_MATERIAL_IMAGE_URL=https://example.com/a.jpg
+# FC_DOUDIAN_MATERIAL_FOLDER_ID=0
 
 # partner/getshopinfo
 # FC_SYSID=301

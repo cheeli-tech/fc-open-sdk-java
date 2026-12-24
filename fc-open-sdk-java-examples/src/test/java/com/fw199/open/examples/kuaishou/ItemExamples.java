@@ -3,9 +3,12 @@ package com.fw199.open.examples.kuaishou;
 import com.fw199.open.examples.ExampleConfig;
 import com.fw199.open.kernel.Signer;
 import com.fw199.openapi.ApiClient;
+import com.fw199.openapi.JSON;
 import com.fw199.openapi.kuaishou.item.KsItemApi;
+import com.fw199.openapi.model.KsItemList200Response;
 import com.fw199.openapi.model.KsItemNewPrecheck200Response;
 import com.fw199.openapi.model.KsItemNewPrecheck200ResponseData;
+import com.fw199.openapi.model.KsItemSkuPriceUpdate200Response;
 import org.junit.jupiter.api.Assumptions;
 import org.junit.jupiter.api.Test;
 
@@ -75,5 +78,125 @@ public class ItemExamples {
         assertEquals(Integer.valueOf(0), resp.getCode(),
                 "message=" + resp.getMessage() + " trace_id=" + resp.getTraceId());
         System.out.println("itemNewPrecheck raw: " + client.getJSON().serialize(resp));
+    }
+
+    /** 更新在线商品价格：POST /ks/item/sku/price/update，权限 ks_item_sku_price_update。 */
+    @Test
+    public void itemSkuPriceUpdate() throws Exception {
+        String appId = ExampleConfig.value("FC_APP_ID", "");
+        String appSecret = ExampleConfig.value("FC_APP_SECRET", "");
+        Assumptions.assumeFalse(appId.isEmpty() || appSecret.isEmpty(),
+                "跳过：未配置 FC_APP_ID / FC_APP_SECRET");
+
+        String sellerNick = ExampleConfig.value("FC_KS_SELLER_NICK",
+                ExampleConfig.value("FC_SELLER_NICK", ""));
+        Assumptions.assumeFalse(sellerNick.isEmpty(),
+                "跳过：未配置 FC_KS_SELLER_NICK / FC_SELLER_NICK");
+
+        String itemId = ExampleConfig.value("FC_KS_ITEM_ID", "");
+        String skuId = ExampleConfig.value("FC_KS_SKU_ID", "");
+        String price = ExampleConfig.value("FC_KS_SKU_PRICE", "");
+        Assumptions.assumeFalse(itemId.isEmpty() || skuId.isEmpty() || price.isEmpty(),
+                "跳过：未配置 FC_KS_ITEM_ID / FC_KS_SKU_ID / FC_KS_SKU_PRICE（price 单位：分）");
+
+        String timestamp = Long.toString(System.currentTimeMillis() / 1000L);
+
+        Map<String, String> form = new LinkedHashMap<String, String>();
+        form.put("appid", appId);
+        form.put("timestamp", timestamp);
+        form.put("seller_nick", sellerNick);
+        form.put("itemId", itemId);
+        form.put("skuId", skuId);
+        form.put("price", price);
+        form.put("sign", Signer.sign(form, appSecret));
+
+        ApiClient client = new ApiClient();
+        client.setBasePath(ExampleConfig.gateway());
+        KsItemApi api = new KsItemApi(client);
+
+        // 参数顺序：appid, sign, timestamp, itemId, price, skuId, sellerNick
+        KsItemSkuPriceUpdate200Response resp = api.ksItemSkuPriceUpdate(
+                form.get("appid"),
+                form.get("sign"),
+                form.get("timestamp"),
+                itemId,
+                price,
+                skuId,
+                sellerNick);
+
+        assertNotNull(resp);
+        System.out.println(JSON.serialize(resp));
+        assertEquals(Integer.valueOf(0), resp.getCode(),
+                "message=" + resp.getMessage() + " trace_id=" + resp.getTraceId());
+    }
+
+    /** 获取商品列表：POST /ks/item/list，权限 ks_open_item_list_get。 */
+    @Test
+    public void itemList() throws Exception {
+        String appId = ExampleConfig.value("FC_APP_ID", "");
+        String appSecret = ExampleConfig.value("FC_APP_SECRET", "");
+        Assumptions.assumeFalse(appId.isEmpty() || appSecret.isEmpty(),
+                "跳过：未配置 FC_APP_ID / FC_APP_SECRET");
+
+        String sellerNick = ExampleConfig.value("FC_KS_SELLER_NICK",
+                ExampleConfig.value("FC_SELLER_NICK", ""));
+        Assumptions.assumeFalse(sellerNick.isEmpty(),
+                "跳过：未配置 FC_KS_SELLER_NICK / FC_SELLER_NICK");
+
+        String pageNumber = emptyToNull(ExampleConfig.value("FC_KS_PAGE_NUMBER", "1"));
+        String pageSize = emptyToNull(ExampleConfig.value("FC_KS_PAGE_SIZE", "20"));
+        String itemStatus = emptyToNull(ExampleConfig.value("FC_KS_ITEM_STATUS", "1"));
+        String itemType = emptyToNull(ExampleConfig.value("FC_KS_ITEM_TYPE", ""));
+        String onOfflineStatus = emptyToNull(ExampleConfig.value("FC_KS_ON_OFFLINE_STATUS", ""));
+        String kwaiItemId = emptyToNull(ExampleConfig.value("FC_KS_ITEM_ID", ""));
+        String relItemId = emptyToNull(ExampleConfig.value("FC_KS_REL_ITEM_ID", ""));
+
+        String timestamp = Long.toString(System.currentTimeMillis() / 1000L);
+
+        Map<String, String> form = new LinkedHashMap<String, String>();
+        form.put("appid", appId);
+        form.put("timestamp", timestamp);
+        form.put("seller_nick", sellerNick);
+        putIfPresent(form, "itemStatus", itemStatus);
+        putIfPresent(form, "itemType", itemType);
+        putIfPresent(form, "kwaiItemId", kwaiItemId);
+        putIfPresent(form, "onOfflineStatus", onOfflineStatus);
+        putIfPresent(form, "pageNumber", pageNumber);
+        putIfPresent(form, "pageSize", pageSize);
+        putIfPresent(form, "relItemId", relItemId);
+        form.put("sign", Signer.sign(form, appSecret));
+
+        ApiClient client = new ApiClient();
+        client.setBasePath(ExampleConfig.gateway());
+        KsItemApi api = new KsItemApi(client);
+
+        // 参数顺序：appid, sign, timestamp, itemStatus, itemType, kwaiItemId, onOfflineStatus, pageNumber, pageSize, relItemId, sellerNick
+        KsItemList200Response resp = api.ksItemList(
+                form.get("appid"),
+                form.get("sign"),
+                form.get("timestamp"),
+                itemStatus,
+                itemType,
+                kwaiItemId,
+                onOfflineStatus,
+                pageNumber,
+                pageSize,
+                relItemId,
+                sellerNick);
+
+        assertNotNull(resp);
+        System.out.println(JSON.serialize(resp));
+        assertEquals(Integer.valueOf(0), resp.getCode(),
+                "message=" + resp.getMessage() + " trace_id=" + resp.getTraceId());
+    }
+
+    private static String emptyToNull(String value) {
+        return (value == null || value.isEmpty()) ? null : value;
+    }
+
+    private static void putIfPresent(Map<String, String> form, String key, String value) {
+        if (value != null) {
+            form.put(key, value);
+        }
     }
 }

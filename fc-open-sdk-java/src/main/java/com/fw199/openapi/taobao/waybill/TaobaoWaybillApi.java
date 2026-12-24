@@ -27,6 +27,7 @@ import java.io.IOException;
 
 
 import com.fw199.openapi.model.TaobaoCainiaoCloudprintStdtemplatesGet200Response;
+import com.fw199.openapi.model.TaobaoCainiaoWaybillIiGetBatchV2200Response;
 import com.fw199.openapi.model.TaobaoCainiaoWaybillIiSearch200Response;
 
 import java.lang.reflect.Type;
@@ -251,6 +252,191 @@ public class TaobaoWaybillApi {
 
         okhttp3.Call localVarCall = taobaoCainiaoCloudprintStdtemplatesGetValidateBeforeCall(appid, sign, timestamp, sysid, tbSellerNick, _callback);
         Type localVarReturnType = new TypeToken<TaobaoCainiaoCloudprintStdtemplatesGet200Response>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for taobaoCainiaoWaybillIiGetBatchV2
+     * @param appid 合作伙伴 AppId (required)
+     * @param sign 请求签名，算法见接入指南 (required)
+     * @param timestamp Unix 时间戳（秒） (required)
+     * @param requestData 取号 JSON 字符串，结构见接口说明；trade_order_info_dtos 一次最多 200 条 (optional)
+     * @param sysid 系统 ID：默认 101 云海；另支持 104 通天快递 / 109 快乐帮手 (optional)
+     * @param tbSellerNick 淘宝店铺 nick (optional)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> 业务响应（HTTP 200，以 code 判断成败） </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td>  </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call taobaoCainiaoWaybillIiGetBatchV2Call(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nullable String requestData, @jakarta.annotation.Nullable String sysid, @jakarta.annotation.Nullable String tbSellerNick, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/taobao/cainiao/waybill/v2/batchget";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        if (appid != null) {
+            localVarFormParams.put("appid", appid);
+        }
+
+        if (sign != null) {
+            localVarFormParams.put("sign", sign);
+        }
+
+        if (timestamp != null) {
+            localVarFormParams.put("timestamp", timestamp);
+        }
+
+        if (requestData != null) {
+            localVarFormParams.put("request_data", requestData);
+        }
+
+        if (sysid != null) {
+            localVarFormParams.put("sysid", sysid);
+        }
+
+        if (tbSellerNick != null) {
+            localVarFormParams.put("tb_seller_nick", tbSellerNick);
+        }
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/x-www-form-urlencoded"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call taobaoCainiaoWaybillIiGetBatchV2ValidateBeforeCall(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nullable String requestData, @jakarta.annotation.Nullable String sysid, @jakarta.annotation.Nullable String tbSellerNick, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'appid' is set
+        if (appid == null) {
+            throw new ApiException("Missing the required parameter 'appid' when calling taobaoCainiaoWaybillIiGetBatchV2(Async)");
+        }
+
+        // verify the required parameter 'sign' is set
+        if (sign == null) {
+            throw new ApiException("Missing the required parameter 'sign' when calling taobaoCainiaoWaybillIiGetBatchV2(Async)");
+        }
+
+        // verify the required parameter 'timestamp' is set
+        if (timestamp == null) {
+            throw new ApiException("Missing the required parameter 'timestamp' when calling taobaoCainiaoWaybillIiGetBatchV2(Async)");
+        }
+
+        return taobaoCainiaoWaybillIiGetBatchV2Call(appid, sign, timestamp, requestData, sysid, tbSellerNick, _callback);
+
+    }
+
+    /**
+     * 电子面单云打印批量取号
+     * 调用淘宝 &#x60;cainiao.waybill.ii.get&#x60;，按订单批量获取电子面单号与云打印数据。一次最多 200 单；部分失败时仍返回成功单，失败单带 &#x60;code&#x60;/&#x60;message&#x60;。  - **sysid**：默认 &#x60;101&#x60; 云海；另支持 &#x60;104&#x60; 通天快递 / &#x60;109&#x60; 快乐帮手 - **request_data**（必填）：JSON 字符串，结构对齐 &#x60;WaybillCloudPrintApplyNewRequest&#x60; - 收件人 &#x60;oaid&#x60; 传订单列表/详情返回的蜂巢加密值，网关会还原后再取号 - 网关会强制 &#x60;need_encrypt&#x3D;true&#x60;，成功时 &#x60;print_data&#x60; 为加密打印报文（&#x60;encryptedData&#x60;/&#x60;signature&#x60;/&#x60;templateURL&#x60;/&#x60;ver&#x60;） - 权限标识：&#x60;tb_cainiao_waybill_ii_get&#x60;；按成功取号数量计费 - 成功时 &#x60;data&#x60; 为数组，每项对应一个 &#x60;object_id&#x60;  &#x60;request_data&#x60; 示例：  &#x60;&#x60;&#x60;json {\&quot;cp_code\&quot;:\&quot;ZTO\&quot;,\&quot;sender\&quot;:{\&quot;name\&quot;:\&quot;张三\&quot;,\&quot;mobile\&quot;:\&quot;13800000000\&quot;,\&quot;address\&quot;:{\&quot;province\&quot;:\&quot;浙江省\&quot;,\&quot;city\&quot;:\&quot;杭州市\&quot;,\&quot;district\&quot;:\&quot;西湖区\&quot;,\&quot;detail\&quot;:\&quot;文一西路1号\&quot;}},\&quot;trade_order_info_dtos\&quot;:[{\&quot;object_id\&quot;:\&quot;1\&quot;,\&quot;template_url\&quot;:\&quot;https://cloudprint.cainiao.com/template/standard/301/230\&quot;,\&quot;order_info\&quot;:{\&quot;order_channels_type\&quot;:\&quot;TB\&quot;,\&quot;trade_order_list\&quot;:[\&quot;1234567890123456789\&quot;]},\&quot;package_info\&quot;:{\&quot;id\&quot;:\&quot;1\&quot;,\&quot;items\&quot;:[{\&quot;name\&quot;:\&quot;衣服\&quot;,\&quot;count\&quot;:1}]},\&quot;recipient\&quot;:{\&quot;name\&quot;:\&quot;李四\&quot;,\&quot;mobile\&quot;:\&quot;13900000000\&quot;,\&quot;oaid\&quot;:\&quot;encrypted_oaid\&quot;,\&quot;address\&quot;:{\&quot;province\&quot;:\&quot;浙江省\&quot;,\&quot;city\&quot;:\&quot;杭州市\&quot;,\&quot;district\&quot;:\&quot;西湖区\&quot;,\&quot;detail\&quot;:\&quot;文二路2号\&quot;}},\&quot;user_id\&quot;:0}]} &#x60;&#x60;&#x60;  详细说明见 [淘宝开放平台 · 电子面单云打印接口](https://open.taobao.com/api.htm?docId&#x3D;26869&amp;docType&#x3D;2)。
+     * @param appid 合作伙伴 AppId (required)
+     * @param sign 请求签名，算法见接入指南 (required)
+     * @param timestamp Unix 时间戳（秒） (required)
+     * @param requestData 取号 JSON 字符串，结构见接口说明；trade_order_info_dtos 一次最多 200 条 (optional)
+     * @param sysid 系统 ID：默认 101 云海；另支持 104 通天快递 / 109 快乐帮手 (optional)
+     * @param tbSellerNick 淘宝店铺 nick (optional)
+     * @return TaobaoCainiaoWaybillIiGetBatchV2200Response
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> 业务响应（HTTP 200，以 code 判断成败） </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td>  </td><td>  -  </td></tr>
+     </table>
+     */
+    public TaobaoCainiaoWaybillIiGetBatchV2200Response taobaoCainiaoWaybillIiGetBatchV2(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nullable String requestData, @jakarta.annotation.Nullable String sysid, @jakarta.annotation.Nullable String tbSellerNick) throws ApiException {
+        ApiResponse<TaobaoCainiaoWaybillIiGetBatchV2200Response> localVarResp = taobaoCainiaoWaybillIiGetBatchV2WithHttpInfo(appid, sign, timestamp, requestData, sysid, tbSellerNick);
+        return localVarResp.getData();
+    }
+
+    /**
+     * 电子面单云打印批量取号
+     * 调用淘宝 &#x60;cainiao.waybill.ii.get&#x60;，按订单批量获取电子面单号与云打印数据。一次最多 200 单；部分失败时仍返回成功单，失败单带 &#x60;code&#x60;/&#x60;message&#x60;。  - **sysid**：默认 &#x60;101&#x60; 云海；另支持 &#x60;104&#x60; 通天快递 / &#x60;109&#x60; 快乐帮手 - **request_data**（必填）：JSON 字符串，结构对齐 &#x60;WaybillCloudPrintApplyNewRequest&#x60; - 收件人 &#x60;oaid&#x60; 传订单列表/详情返回的蜂巢加密值，网关会还原后再取号 - 网关会强制 &#x60;need_encrypt&#x3D;true&#x60;，成功时 &#x60;print_data&#x60; 为加密打印报文（&#x60;encryptedData&#x60;/&#x60;signature&#x60;/&#x60;templateURL&#x60;/&#x60;ver&#x60;） - 权限标识：&#x60;tb_cainiao_waybill_ii_get&#x60;；按成功取号数量计费 - 成功时 &#x60;data&#x60; 为数组，每项对应一个 &#x60;object_id&#x60;  &#x60;request_data&#x60; 示例：  &#x60;&#x60;&#x60;json {\&quot;cp_code\&quot;:\&quot;ZTO\&quot;,\&quot;sender\&quot;:{\&quot;name\&quot;:\&quot;张三\&quot;,\&quot;mobile\&quot;:\&quot;13800000000\&quot;,\&quot;address\&quot;:{\&quot;province\&quot;:\&quot;浙江省\&quot;,\&quot;city\&quot;:\&quot;杭州市\&quot;,\&quot;district\&quot;:\&quot;西湖区\&quot;,\&quot;detail\&quot;:\&quot;文一西路1号\&quot;}},\&quot;trade_order_info_dtos\&quot;:[{\&quot;object_id\&quot;:\&quot;1\&quot;,\&quot;template_url\&quot;:\&quot;https://cloudprint.cainiao.com/template/standard/301/230\&quot;,\&quot;order_info\&quot;:{\&quot;order_channels_type\&quot;:\&quot;TB\&quot;,\&quot;trade_order_list\&quot;:[\&quot;1234567890123456789\&quot;]},\&quot;package_info\&quot;:{\&quot;id\&quot;:\&quot;1\&quot;,\&quot;items\&quot;:[{\&quot;name\&quot;:\&quot;衣服\&quot;,\&quot;count\&quot;:1}]},\&quot;recipient\&quot;:{\&quot;name\&quot;:\&quot;李四\&quot;,\&quot;mobile\&quot;:\&quot;13900000000\&quot;,\&quot;oaid\&quot;:\&quot;encrypted_oaid\&quot;,\&quot;address\&quot;:{\&quot;province\&quot;:\&quot;浙江省\&quot;,\&quot;city\&quot;:\&quot;杭州市\&quot;,\&quot;district\&quot;:\&quot;西湖区\&quot;,\&quot;detail\&quot;:\&quot;文二路2号\&quot;}},\&quot;user_id\&quot;:0}]} &#x60;&#x60;&#x60;  详细说明见 [淘宝开放平台 · 电子面单云打印接口](https://open.taobao.com/api.htm?docId&#x3D;26869&amp;docType&#x3D;2)。
+     * @param appid 合作伙伴 AppId (required)
+     * @param sign 请求签名，算法见接入指南 (required)
+     * @param timestamp Unix 时间戳（秒） (required)
+     * @param requestData 取号 JSON 字符串，结构见接口说明；trade_order_info_dtos 一次最多 200 条 (optional)
+     * @param sysid 系统 ID：默认 101 云海；另支持 104 通天快递 / 109 快乐帮手 (optional)
+     * @param tbSellerNick 淘宝店铺 nick (optional)
+     * @return ApiResponse&lt;TaobaoCainiaoWaybillIiGetBatchV2200Response&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> 业务响应（HTTP 200，以 code 判断成败） </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td>  </td><td>  -  </td></tr>
+     </table>
+     */
+    public ApiResponse<TaobaoCainiaoWaybillIiGetBatchV2200Response> taobaoCainiaoWaybillIiGetBatchV2WithHttpInfo(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nullable String requestData, @jakarta.annotation.Nullable String sysid, @jakarta.annotation.Nullable String tbSellerNick) throws ApiException {
+        okhttp3.Call localVarCall = taobaoCainiaoWaybillIiGetBatchV2ValidateBeforeCall(appid, sign, timestamp, requestData, sysid, tbSellerNick, null);
+        Type localVarReturnType = new TypeToken<TaobaoCainiaoWaybillIiGetBatchV2200Response>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * 电子面单云打印批量取号 (asynchronously)
+     * 调用淘宝 &#x60;cainiao.waybill.ii.get&#x60;，按订单批量获取电子面单号与云打印数据。一次最多 200 单；部分失败时仍返回成功单，失败单带 &#x60;code&#x60;/&#x60;message&#x60;。  - **sysid**：默认 &#x60;101&#x60; 云海；另支持 &#x60;104&#x60; 通天快递 / &#x60;109&#x60; 快乐帮手 - **request_data**（必填）：JSON 字符串，结构对齐 &#x60;WaybillCloudPrintApplyNewRequest&#x60; - 收件人 &#x60;oaid&#x60; 传订单列表/详情返回的蜂巢加密值，网关会还原后再取号 - 网关会强制 &#x60;need_encrypt&#x3D;true&#x60;，成功时 &#x60;print_data&#x60; 为加密打印报文（&#x60;encryptedData&#x60;/&#x60;signature&#x60;/&#x60;templateURL&#x60;/&#x60;ver&#x60;） - 权限标识：&#x60;tb_cainiao_waybill_ii_get&#x60;；按成功取号数量计费 - 成功时 &#x60;data&#x60; 为数组，每项对应一个 &#x60;object_id&#x60;  &#x60;request_data&#x60; 示例：  &#x60;&#x60;&#x60;json {\&quot;cp_code\&quot;:\&quot;ZTO\&quot;,\&quot;sender\&quot;:{\&quot;name\&quot;:\&quot;张三\&quot;,\&quot;mobile\&quot;:\&quot;13800000000\&quot;,\&quot;address\&quot;:{\&quot;province\&quot;:\&quot;浙江省\&quot;,\&quot;city\&quot;:\&quot;杭州市\&quot;,\&quot;district\&quot;:\&quot;西湖区\&quot;,\&quot;detail\&quot;:\&quot;文一西路1号\&quot;}},\&quot;trade_order_info_dtos\&quot;:[{\&quot;object_id\&quot;:\&quot;1\&quot;,\&quot;template_url\&quot;:\&quot;https://cloudprint.cainiao.com/template/standard/301/230\&quot;,\&quot;order_info\&quot;:{\&quot;order_channels_type\&quot;:\&quot;TB\&quot;,\&quot;trade_order_list\&quot;:[\&quot;1234567890123456789\&quot;]},\&quot;package_info\&quot;:{\&quot;id\&quot;:\&quot;1\&quot;,\&quot;items\&quot;:[{\&quot;name\&quot;:\&quot;衣服\&quot;,\&quot;count\&quot;:1}]},\&quot;recipient\&quot;:{\&quot;name\&quot;:\&quot;李四\&quot;,\&quot;mobile\&quot;:\&quot;13900000000\&quot;,\&quot;oaid\&quot;:\&quot;encrypted_oaid\&quot;,\&quot;address\&quot;:{\&quot;province\&quot;:\&quot;浙江省\&quot;,\&quot;city\&quot;:\&quot;杭州市\&quot;,\&quot;district\&quot;:\&quot;西湖区\&quot;,\&quot;detail\&quot;:\&quot;文二路2号\&quot;}},\&quot;user_id\&quot;:0}]} &#x60;&#x60;&#x60;  详细说明见 [淘宝开放平台 · 电子面单云打印接口](https://open.taobao.com/api.htm?docId&#x3D;26869&amp;docType&#x3D;2)。
+     * @param appid 合作伙伴 AppId (required)
+     * @param sign 请求签名，算法见接入指南 (required)
+     * @param timestamp Unix 时间戳（秒） (required)
+     * @param requestData 取号 JSON 字符串，结构见接口说明；trade_order_info_dtos 一次最多 200 条 (optional)
+     * @param sysid 系统 ID：默认 101 云海；另支持 104 通天快递 / 109 快乐帮手 (optional)
+     * @param tbSellerNick 淘宝店铺 nick (optional)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> 业务响应（HTTP 200，以 code 判断成败） </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td>  </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call taobaoCainiaoWaybillIiGetBatchV2Async(@jakarta.annotation.Nonnull String appid, @jakarta.annotation.Nonnull String sign, @jakarta.annotation.Nonnull String timestamp, @jakarta.annotation.Nullable String requestData, @jakarta.annotation.Nullable String sysid, @jakarta.annotation.Nullable String tbSellerNick, final ApiCallback<TaobaoCainiaoWaybillIiGetBatchV2200Response> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = taobaoCainiaoWaybillIiGetBatchV2ValidateBeforeCall(appid, sign, timestamp, requestData, sysid, tbSellerNick, _callback);
+        Type localVarReturnType = new TypeToken<TaobaoCainiaoWaybillIiGetBatchV2200Response>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
